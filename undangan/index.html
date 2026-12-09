@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Template Undangan Nikah — noorpyz.cv</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Marcellus&family=Amiri:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#faf7f2; --bg2:#f3ede3; --ink:#2b2118; --ink2:#6d5f4f; --line:#e2d7c6;
+        --card:#ffffff; --accent:#9a7b2d; --accent-ink:#7c611f; --chip:#efe7d8;
+        --shadow:0 18px 40px rgba(60,44,20,.12);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#171310; --bg2:#1f1915; --ink:#f0e7da; --ink2:#bfae97; --line:#3a2f24;
+          --card:#221b16; --accent:#d4af5f; --accent-ink:#e5c87e; --chip:#2c231b;
+          --shadow:0 18px 40px rgba(0,0,0,.45);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost",system-ui,sans-serif;line-height:1.55}
+      a{color:inherit}
+      .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+      /* ---------- top bar ---------- */
+      .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+      .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+      .brand{font-family:"Marcellus",serif;font-size:1.15rem;letter-spacing:.04em;text-decoration:none}
+      .brand b{color:var(--accent-ink);font-weight:400}
+      .topnav{display:flex;gap:4px;flex-wrap:wrap}
+      .topnav a{text-decoration:none;font-size:.92rem;padding:10px 12px;border-radius:999px;color:var(--ink2)}
+      .topnav a:hover{background:var(--chip);color:var(--ink)}
+
+      /* ---------- hero ---------- */
+      .hero{padding:64px 0 30px;text-align:center;background:
+        radial-gradient(600px 260px at 15% 0%, rgba(154,123,45,.10), transparent 60%),
+        radial-gradient(700px 300px at 85% 10%, rgba(154,123,45,.08), transparent 60%), var(--bg)}
+      .hero .rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--accent);margin-bottom:18px}
+      .hero .rule::before,.hero .rule::after{content:"";height:1px;width:64px;background:var(--accent);opacity:.55}
+      .hero .rule span{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase}
+      h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;margin:0 0 14px}
+      h1 em{font-family:"Great Vibes",cursive;font-weight:400;font-style:normal;color:var(--accent-ink);font-size:1.18em}
+      .hero p{max-width:620px;margin:0 auto 26px;color:var(--ink2);font-size:1.05rem;font-weight:300}
+      .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 26px;font:inherit;font-size:.95rem;cursor:pointer;text-decoration:none;border:1px solid transparent;min-height:48px}
+      .btn-solid{background:var(--accent);color:#fff}
+      .btn-solid:hover{background:var(--accent-ink)}
+      .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+      .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+      .hero-stats{display:flex;gap:34px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+      .hero-stats div{text-align:center}
+      .hero-stats strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600}
+      .hero-stats span{font-size:.82rem;color:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+
+      /* ---------- filters ---------- */
+      .filters{position:sticky;top:57px;z-index:30;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);padding:14px 0 10px}
+      .filters-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+      .chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:9px 18px;font:inherit;font-size:.9rem;cursor:pointer;min-height:40px}
+      .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .search{margin-left:auto;flex:1 1 180px;max-width:300px}
+      .search input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:inherit;font-size:.92rem;min-height:40px}
+      .search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+
+      /* ---------- template grid ---------- */
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;padding:26px 0 10px}
+      .tpl-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+      .tpl-card:hover{box-shadow:var(--shadow)}
+      .preview{aspect-ratio:3/4.1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 20px;overflow:hidden}
+      .preview .p-frame{position:absolute;inset:12px;border:1px solid currentColor;opacity:.4;pointer-events:none}
+      .preview .p-frame::after{content:"";position:absolute;inset:5px;border:1px solid currentColor;opacity:.6}
+      .preview .p-top{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+      .preview .p-script{font-size:2rem;line-height:1.25}
+      .preview .p-names{font-size:1.28rem;line-height:1.3;margin-top:6px}
+      .preview .p-date{margin-top:14px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase}
+      .preview .p-orn{font-size:1rem;margin:10px 0 2px;opacity:.8}
+      .preview .p-guest{position:absolute;bottom:20px;left:0;right:0;font-size:.66rem;opacity:.7;padding:0 18px}
+      .badge{position:absolute;top:16px;left:16px;z-index:2;background:rgba(20,14,8,.72);color:#f5ead2;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+      .card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+      .card-body h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600}
+      .card-body p{margin:0;color:var(--ink2);font-size:.9rem;font-weight:300;flex:1}
+      .card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+      .tag{font-size:.72rem;background:var(--chip);color:var(--ink2);padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+      .card-actions{display:flex;gap:8px;margin-top:14px}
+      .card-actions .btn{flex:1;padding:10px 12px;font-size:.88rem;min-height:44px}
+      .empty{display:none;text-align:center;color:var(--ink2);padding:50px 0;font-weight:300}
+
+      /* ---------- per-template preview themes ---------- */
+      .th-aurum{background:linear-gradient(165deg,#fdf9ef,#f4e9d2);color:#6d5518}
+      .th-aurum .p-script,.th-aurum .p-names{font-family:"Great Vibes",cursive;color:#8a6d1f}
+      .th-aurum .p-names{font-size:1.7rem}
+      .th-blush{background:linear-gradient(170deg,#fff5f6,#fbe3e6);color:#9c5560}
+      .th-blush .p-script{font-family:"Great Vibes",cursive;color:#b46572}
+      .th-blush .p-names{font-family:"Cormorant Garamond",serif;font-weight:600}
+      .th-sage{background:linear-gradient(170deg,#f4f6ee,#e3ead6);color:#4c5c3a}
+      .th-sage .p-script{font-family:"Great Vibes",cursive;color:#5c7046}
+      .th-sage .p-names{font-family:"Fraunces",serif}
+      .th-jawa{background:linear-gradient(170deg,#f7ecd9,#ecd9b8);color:#5d3d1e}
+      .th-jawa .p-script{font-family:"Great Vibes",cursive;color:#7a5225}
+      .th-jawa .p-names{font-family:"Marcellus",serif}
+      .th-noor{background:linear-gradient(170deg,#0e3d2e,#14503c);color:#e9d9a8}
+      .th-noor .p-script{font-family:"Amiri",serif;color:#ecd9a0}
+      .th-noor .p-names{font-family:"Cormorant Garamond",serif;font-weight:600;color:#f4e9c8}
+      .th-mono{background:#fcfcfc;color:#191919}
+      .th-mono .p-script{font-family:"Jost",sans-serif;font-weight:300;letter-spacing:.34em;text-transform:uppercase;font-size:.95rem}
+      .th-mono .p-names{font-family:"Jost",sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:1.15rem}
+      .th-terra{background:linear-gradient(170deg,#fdf1e7,#f6ddc6);color:#8f4f2a}
+      .th-terra .p-script{font-family:"Great Vibes",cursive;color:#a85f33}
+      .th-terra .p-names{font-family:"Fraunces",serif}
+      .th-navy{background:linear-gradient(170deg,#101f3c,#1b3260);color:#d9c08a}
+      .th-navy .p-script{font-family:"Great Vibes",cursive;color:#e3cb96}
+      .th-navy .p-names{font-family:"Marcellus",serif;color:#f2e7cd}
+
+      /* ---------- info sections ---------- */
+      section.block{padding:56px 0 8px}
+      .sec-head{text-align:center;max-width:560px;margin:0 auto 30px}
+      .sec-head h2{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:600;margin:0 0 8px}
+      .sec-head p{color:var(--ink2);font-weight:300;margin:0}
+      .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+      .feat div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+      .feat svg{width:26px;height:26px;stroke:var(--accent-ink);fill:none;stroke-width:1.6;margin-bottom:8px}
+      .feat h3{margin:0 0 4px;font-size:1rem;font-weight:500}
+      .feat p{margin:0;font-size:.86rem;color:var(--ink2);font-weight:300}
+      .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+      .step{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+      .step .n{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--accent-ink);line-height:1}
+      .step h3{margin:8px 0 4px;font-size:1.02rem;font-weight:500}
+      .step p{margin:0;font-size:.9rem;color:var(--ink2);font-weight:300}
+      .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:820px;margin:0 auto}
+      .price{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--card);text-align:center}
+      .price.hot{border-color:var(--accent);box-shadow:var(--shadow)}
+      .price h3{margin:0;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+      .price .amt{font-family:"Cormorant Garamond",serif;font-size:2.3rem;font-weight:600;margin:10px 0 2px}
+      .price .amt small{font-size:.95rem;color:var(--ink2);font-family:"Jost",sans-serif;font-weight:300}
+      .price ul{list-style:none;margin:14px 0 20px;padding:0;font-size:.9rem;color:var(--ink2);font-weight:300;display:grid;gap:7px}
+      footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));text-align:center;color:var(--ink2);font-size:.88rem;font-weight:300}
+      footer .brand{font-size:1rem}
+
+      /* ---------- demo overlay ---------- */
+      .demo{position:fixed;inset:0;z-index:100;display:none;background:rgba(12,9,6,.66);backdrop-filter:blur(4px)}
+      .demo.open{display:flex;align-items:stretch;justify-content:center}
+      .demo-sheet{width:min(480px,100%);margin:0 auto;background:#fff;overflow-y:auto;overscroll-behavior:contain;position:relative}
+      @media(min-width:640px){.demo-sheet{margin:22px auto;border-radius:22px;max-height:calc(100dvh - 44px);box-shadow:0 30px 80px rgba(0,0,0,.5)}}
+      .demo-close{position:sticky;top:12px;margin-left:calc(100% - 56px);z-index:60;width:44px;height:44px;border-radius:50%;border:none;background:rgba(20,14,8,.78);color:#fff;font-size:1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+      .demo-music{position:sticky;top:12px;float:left;margin-left:12px;z-index:60;width:44px;height:44px;border-radius:50%;border:none;background:rgba(20,14,8,.78);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center}
+      .demo-music.show{display:flex}
+      .demo-music svg{width:20px;height:20px;fill:#fff}
+      .demo-music.off svg{opacity:.45}
+
+      /* invitation inner */
+      .inv{--ibg:#fff;--iink:#333;--iacc:#9a7b2d;--icard:#faf6ee;--iline:#e4d9c3;font-family:"Jost",sans-serif;color:var(--iink);background:var(--ibg);text-align:center;margin-top:-56px}
+      .inv-cover{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 30px 46px;position:relative}
+      .inv-cover .frame{position:absolute;inset:16px;border:1px solid var(--iacc);opacity:.45;pointer-events:none}
+      .inv-cover .frame::after{content:"";position:absolute;inset:6px;border:1px solid var(--iacc);opacity:.6}
+      .inv-top{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
+      .inv-script{font-family:"Great Vibes",cursive;font-size:2.5rem;line-height:1.3;color:var(--iacc);margin:16px 0 2px}
+      .inv-names{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.9rem;line-height:1.3}
+      .inv-date{margin-top:16px;letter-spacing:.24em;text-transform:uppercase;font-size:.8rem}
+      .inv-orn{color:var(--iacc);margin:18px 0;font-size:1.05rem;letter-spacing:.4em}
+      .inv-guest{margin-top:26px;font-size:.86rem;font-weight:300;line-height:1.7}
+      .inv-guest b{display:block;font-size:1rem;font-weight:500;margin-top:2px}
+      .inv-open{margin-top:20px;background:var(--iacc);color:#fff;border:none;border-radius:999px;padding:13px 30px;font:inherit;font-size:.93rem;cursor:pointer;min-height:48px;display:inline-flex;gap:8px;align-items:center}
+      .inv-body{display:none;padding:0 26px 10px}
+      .inv.opened .inv-body{display:block}
+      .inv-sec{padding:38px 0 6px}
+      .inv-sec h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.65rem;margin:0 0 10px;color:var(--iink)}
+      .inv-sec .script-h{font-family:"Great Vibes",cursive;font-size:2rem;color:var(--iacc);margin:0 0 6px}
+      .inv-sec p{font-weight:300;font-size:.94rem;line-height:1.75;margin:0 0 10px}
+      .inv-quote{font-family:"Amiri",serif;font-size:1.12rem;line-height:2;padding:6px 4px}
+      .inv-quote small{display:block;font-family:"Jost",sans-serif;font-size:.78rem;opacity:.7;margin-top:6px}
+      .person{margin:26px 0}
+      .monogram{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;border:1px solid var(--iacc);display:flex;align-items:center;justify-content:center;font-family:"Great Vibes",cursive;font-size:2.4rem;color:var(--iacc);background:var(--icard)}
+      .person h3{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600;margin:0 0 4px}
+      .person p{font-size:.86rem}
+      .amp{font-family:"Great Vibes",cursive;font-size:2rem;color:var(--iacc)}
+      .count{display:flex;gap:8px;justify-content:center;margin:18px 0 6px}
+      .count div{background:var(--iacc);color:#fff;border-radius:12px;min-width:64px;padding:10px 4px}
+      .count strong{display:block;font-size:1.3rem;font-weight:600;line-height:1.1}
+      .count span{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+      .evcard{border:1px solid var(--iline);background:var(--icard);border-radius:16px;padding:24px 18px;margin:14px 0;text-align:center}
+      .evcard h3{font-family:"Great Vibes",cursive;font-weight:400;font-size:1.8rem;color:var(--iacc);margin:0 0 6px}
+      .evcard .d{font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:600}
+      .evcard p{margin:4px 0;font-size:.9rem}
+      .mapbtn{display:inline-flex;margin-top:12px;border:1px solid var(--iacc);color:var(--iacc);border-radius:999px;padding:10px 22px;text-decoration:none;font-size:.88rem;min-height:44px;align-items:center}
+      .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+      .gal div{aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:"Great Vibes",cursive;font-size:1.9rem;color:var(--iacc);background:var(--icard);border:1px solid var(--iline)}
+      .gal div.wide{grid-column:span 2;aspect-ratio:2/1}
+      .bank{border:1px solid var(--iline);background:var(--icard);border-radius:16px;padding:20px 18px;margin:12px 0}
+      .bank .bname{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem}
+      .bank .bnum{font-size:1.25rem;letter-spacing:.12em;margin:6px 0 2px;font-weight:500}
+      .bank .bown{font-size:.84rem;font-weight:300}
+      .copybtn{margin-top:12px;background:var(--iink);color:var(--ibg);border:none;border-radius:999px;padding:10px 22px;font:inherit;font-size:.85rem;cursor:pointer;min-height:42px}
+      .rsvp-form{display:grid;gap:10px;text-align:left;margin-top:14px}
+      .rsvp-form label{font-size:.82rem;letter-spacing:.06em}
+      .rsvp-form input,.rsvp-form select,.rsvp-form textarea{width:100%;border:1px solid var(--iline);background:var(--ibg);color:var(--iink);border-radius:12px;padding:12px 14px;font:inherit;font-size:.93rem;min-height:46px}
+      .rsvp-form textarea{min-height:84px;resize:vertical}
+      .wish{border:1px solid var(--iline);border-radius:14px;padding:14px 16px;margin:10px 0;text-align:left;background:var(--icard)}
+      .wish b{font-size:.92rem}
+      .wish .st{font-size:.72rem;color:var(--iacc);letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
+      .wish p{margin:4px 0 0;font-size:.9rem}
+      .inv-foot{padding:40px 0 54px}
+      .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));transform:translateX(-50%) translateY(20px);background:#241b10;color:#f7ecd4;padding:13px 24px;border-radius:999px;font-size:.9rem;z-index:200;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      body.locked{overflow:hidden}
+      @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#atas">noorpyz<b>.cv</b></a>
+        <nav class="topnav">
+          <a href="#template">Template</a>
+          <a href="#fitur">Fitur</a>
+          <a href="#harga">Harga</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero" id="atas">
+      <div class="wrap">
+        <div class="rule"><span>Undangan Digital</span></div>
+        <h1>Template Undangan Nikah<br /><em>untuk hari bahagiamu</em></h1>
+        <p>Pilih gaya yang paling cocok dengan cerita kalian — klasik emas, adat Jawa, islami, sampai minimal modern. Klik <b>Lihat Demo</b> untuk membuka undangan contohnya persis seperti yang diterima tamu.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#template">Lihat Semua Template</a>
+          <a class="btn btn-ghost" href="#cara">Cara Pesan</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>8</strong><span>Gaya Template</span></div>
+          <div><strong>3 Hari</strong><span>Proses Pengerjaan</span></div>
+          <div><strong>∞</strong><span>Tamu Undangan</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="wrap filters-in" id="filters">
+        <button class="chip" data-filter="semua" aria-pressed="true">Semua</button>
+        <button class="chip" data-filter="klasik" aria-pressed="false">Klasik</button>
+        <button class="chip" data-filter="romantis" aria-pressed="false">Romantis</button>
+        <button class="chip" data-filter="islami" aria-pressed="false">Islami</button>
+        <button class="chip" data-filter="tradisional" aria-pressed="false">Tradisional</button>
+        <button class="chip" data-filter="rustic" aria-pressed="false">Rustic &amp; Boho</button>
+        <button class="chip" data-filter="modern" aria-pressed="false">Modern</button>
+        <div class="search"><input type="search" id="search" placeholder="Cari template…" aria-label="Cari template" /></div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty">Tidak ada template yang cocok dengan pencarianmu. Coba kata kunci lain ya.</p>
+
+      <section class="block" id="fitur">
+        <div class="sec-head">
+          <h2>Sudah Termasuk di Setiap Undangan</h2>
+          <p>Fitur lengkap di semua template, tanpa biaya tambahan per fitur.</p>
+        </div>
+        <div class="feat">
+          <div>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3>Hitung Mundur</h3><p>Countdown otomatis ke hari akad &amp; resepsi kalian.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <h3>RSVP &amp; Ucapan</h3><p>Tamu konfirmasi hadir dan kirim doa langsung di undangan.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
+            <h3>Amplop Digital</h3><p>Nomor rekening &amp; e-wallet dengan tombol salin sekali ketuk.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <h3>Peta Lokasi</h3><p>Tombol petunjuk arah ke venue, langsung ke Google Maps.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>
+            <h3>Galeri Foto</h3><p>Foto prewedding kalian tampil manis di tengah undangan.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+            <h3>Musik Latar</h3><p>Lagu pilihan kalian mengalun saat undangan dibuka.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg>
+            <h3>Nama Tamu Personal</h3><p>Sampul undangan menyapa tiap tamu dengan namanya.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+            <h3>Tanpa Batas Sebar</h3><p>Satu link untuk semua tamu, kirim lewat WhatsApp sepuasnya.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="cara">
+        <div class="sec-head">
+          <h2>Cara Pesan</h2>
+          <p>Tiga langkah, undanganmu siap disebar.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="n">01</div><h3>Pilih Template</h3><p>Buka demo di atas, tentukan gaya yang paling kalian suka, lalu klik tombol pesan di dalam demo.</p></div>
+          <div class="step"><div class="n">02</div><h3>Kirim Data &amp; Foto</h3><p>Nama mempelai, tanggal, lokasi acara, foto prewedding, dan nomor rekening untuk amplop digital.</p></div>
+          <div class="step"><div class="n">03</div><h3>Terima Link &amp; Sebar</h3><p>Dalam maksimal 3 hari kerja link undangan jadi dan bisa langsung disebar ke semua tamu.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="harga">
+        <div class="sec-head">
+          <h2>Harga</h2>
+          <p>Sekali bayar, aktif sampai hari acara + 30 hari.</p>
+        </div>
+        <div class="prices">
+          <div class="price">
+            <h3>Basic</h3>
+            <div class="amt">Rp49<small> ribu</small></div>
+            <ul>
+              <li>Semua fitur standar</li>
+              <li>Galeri maks. 5 foto</li>
+              <li>1x revisi minor</li>
+              <li>Musik dari katalog</li>
+            </ul>
+            <button class="btn btn-ghost" data-order="Basic">Pesan Basic</button>
+          </div>
+          <div class="price hot">
+            <h3>Premium</h3>
+            <div class="amt">Rp79<small> ribu</small></div>
+            <ul>
+              <li>Semua fitur standar</li>
+              <li>Galeri maks. 15 foto</li>
+              <li>3x revisi minor</li>
+              <li>Musik lagu pilihan sendiri</li>
+              <li>Nama tamu personal per link</li>
+            </ul>
+            <button class="btn btn-solid" data-order="Premium">Pesan Premium</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#atas">noorpyz<b>.cv</b></a>
+        <p>Template undangan nikah digital — pilih gaya, kami yang kerjakan.<br />Nama, tanggal, dan rekening di dalam demo adalah contoh tampilan.</p>
+      </div>
+    </footer>
+
+    <!-- ===== Demo overlay ===== -->
+    <div class="demo" id="demo" role="dialog" aria-modal="true" aria-label="Demo undangan">
+      <div class="demo-sheet" id="demoSheet">
+        <button class="demo-music off" id="musicBtn" aria-label="Nyalakan atau matikan musik">
+          <svg viewBox="0 0 24 24"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.6c0-.4.27-.74.65-.84l10-2.4A1 1 0 0 1 19.9 3.34V15.5a2.5 2.5 0 1 1-2-2.45V6.07L10 7.98v10.52z"/></svg>
+        </button>
+        <button class="demo-close" id="demoClose" aria-label="Tutup demo">✕</button>
+        <div class="inv" id="inv"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      var TEMPLATES = [
+        {
+          id:"aurum", name:"Aurum Klasik", cat:"klasik", theme:"th-aurum",
+          desc:"Emas dan ivory dengan kaligrafi nama yang anggun — pilihan aman untuk acara formal di gedung atau hotel.",
+          tags:["Elegan","Formal","Gedung"],
+          bride:"Aisyah Putri Maharani, S.E.", brideNick:"Aisyah", brideParents:"Putri kedua dari Bpk. H. Mahmud Syarif & Ibu Hj. Siti Rohmah",
+          groom:"Rizky Ramadhan Pratama, S.T.", groomNick:"Rizky", groomParents:"Putra pertama dari Bpk. Ir. Bambang Pratama & Ibu Ratna Dewi",
+          dateLabel:"Sabtu, 20 Maret 2027", target:"2027-03-20T08:00:00+07:00",
+          akad:{time:"Pukul 08.00 – 10.00 WIB", venue:"Masjid Agung Al-Azhar", addr:"Jl. Sisingamangaraja, Kebayoran Baru, Jakarta Selatan"},
+          resepsi:{time:"Pukul 11.00 – 13.00 WIB", venue:"Balai Kartini, Rafflesia Ballroom", addr:"Jl. Gatot Subroto Kav. 37, Jakarta Selatan"},
+          quote:"“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”",
+          quoteSrc:"QS. Ar-Rum ayat 21",
+          bank:{name:"BCA", num:"872 014 5567", own:"a.n. Aisyah Putri Maharani"},
+          wallet:{name:"DANA", num:"0812 3456 7890", own:"a.n. Rizky Ramadhan Pratama"},
+          vars:{"--ibg":"#fdf9ef","--iink":"#4a3a14","--iacc":"#9a7b2d","--icard":"#faf3df","--iline":"#e7d9b4"},
+          namesFont:"'Great Vibes',cursive"
+        },
+        {
+          id:"blush", name:"Sakura Blush", cat:"romantis", theme:"th-blush",
+          desc:"Pink lembut dengan aksen bunga — manis untuk tema garden party dan pernikahan outdoor.",
+          tags:["Garden","Outdoor","Manis"],
+          bride:"Nabila Zahra Anindya", brideNick:"Nabila", brideParents:"Putri pertama dari Bpk. Andi Wijaya & Ibu Dewi Lestari",
+          groom:"Fajar Nugroho Saputra", groomNick:"Fajar", groomParents:"Putra kedua dari Bpk. Sapto Nugroho & Ibu Endang Susanti",
+          dateLabel:"Minggu, 14 Februari 2027", target:"2027-02-14T09:00:00+07:00",
+          akad:{time:"Pukul 09.00 – 10.30 WIB", venue:"Taman Kajoe, Area Pendopo", addr:"Jl. Melati No. 12, Ampera, Jakarta Selatan"},
+          resepsi:{time:"Pukul 11.00 – 14.00 WIB", venue:"Taman Kajoe, Garden Hall", addr:"Jl. Melati No. 12, Ampera, Jakarta Selatan"},
+          quote:"“Cinta tidak berupa tatapan satu sama lain, tetapi memandang ke luar bersama ke arah yang sama.”",
+          quoteSrc:"Antoine de Saint-Exupéry",
+          bank:{name:"Mandiri", num:"137 001 998 2210", own:"a.n. Nabila Zahra Anindya"},
+          wallet:{name:"OVO", num:"0857 1122 3344", own:"a.n. Fajar Nugroho Saputra"},
+          vars:{"--ibg":"#fff7f7","--iink":"#5c3540","--iacc":"#b46572","--icard":"#fdeef0","--iline":"#f2d3d8"},
+          namesFont:"'Cormorant Garamond',serif"
+        },
+        {
+          id:"sage", name:"Daun Rambat", cat:"rustic", theme:"th-sage",
+          desc:"Hijau sage dan krem tanah dengan ilustrasi dedaunan — tenang, natural, cocok untuk venue kebun dan villa.",
+          tags:["Botanical","Natural","Villa"],
+          bride:"Sekar Ayu Kinasih", brideNick:"Sekar", brideParents:"Putri kedua dari Bpk. Joko Santosa & Ibu Sri Wahyuni",
+          groom:"Bagas Prasetyo Aji", groomNick:"Bagas", groomParents:"Putra pertama dari Bpk. Prasetyo Hadi & Ibu Ani Kusuma",
+          dateLabel:"Sabtu, 17 April 2027", target:"2027-04-17T08:30:00+07:00",
+          akad:{time:"Pukul 08.30 – 10.00 WIB", venue:"Villa Ombak Biru, Pendopo Utama", addr:"Jl. Pantai Indah No. 8, Anyer, Banten"},
+          resepsi:{time:"Pukul 11.00 – 14.00 WIB", venue:"Villa Ombak Biru, Taman Belakang", addr:"Jl. Pantai Indah No. 8, Anyer, Banten"},
+          quote:"“Seperti daun yang tumbuh ke arah cahaya, cinta kami tumbuh ke arah yang sama — pulang.”",
+          quoteSrc:"— Sekar & Bagas",
+          bank:{name:"BRI", num:"0341 0100 7789 535", own:"a.n. Sekar Ayu Kinasih"},
+          wallet:{name:"GoPay", num:"0813 9988 7766", own:"a.n. Bagas Prasetyo Aji"},
+          vars:{"--ibg":"#f6f8f0","--iink":"#39472c","--iacc":"#5c7046","--icard":"#eef2e2","--iline":"#d6dfc2"},
+          namesFont:"'Fraunces',serif"
+        },
+        {
+          id:"jawa", name:"Larung Jawa", cat:"tradisional", theme:"th-jawa",
+          desc:"Cokelat sogan dan motif kawung untuk prosesi adat Jawa yang lengkap — dari midodareni sampai panggih.",
+          tags:["Adat Jawa","Sogan","Kawung"],
+          bride:"Rr. Larasati Wulandari", brideNick:"Laras", brideParents:"Putri pertama dari Bpk. R. Haryo Sutrisno & Ibu R.Ay. Sri Mulyani",
+          groom:"Bimo Aditama Nugraha", groomNick:"Bimo", groomParents:"Putra kedua dari Bpk. Nugraha Wijaya & Ibu Retno Palupi",
+          dateLabel:"Sabtu, 8 Mei 2027", target:"2027-05-08T07:00:00+07:00",
+          akad:{time:"Pukul 07.00 – 09.00 WIB", venue:"Pendopo Agung Ambarrukmo", addr:"Jl. Laksda Adisucipto No. 81, Yogyakarta"},
+          resepsi:{time:"Pukul 10.00 – 13.00 WIB", venue:"Pendopo Agung Ambarrukmo", addr:"Jl. Laksda Adisucipto No. 81, Yogyakarta"},
+          quote:"“Wong loro dadi siji, siji rasa siji karsa — dua insan menjadi satu rasa dan satu kehendak.”",
+          quoteSrc:"Pepatah Jawa",
+          bank:{name:"BNI", num:"0899 221 445", own:"a.n. Larasati Wulandari"},
+          wallet:{name:"DANA", num:"0821 4455 6677", own:"a.n. Bimo Aditama Nugraha"},
+          vars:{"--ibg":"#f9f0dd","--iink":"#4a3016","--iacc":"#8a5a24","--icard":"#f3e5c8","--iline":"#e0cda1"},
+          namesFont:"'Marcellus',serif"
+        },
+        {
+          id:"noor", name:"Noor Islami", cat:"islami", theme:"th-noor",
+          desc:"Emerald dan emas dengan kutipan ayat suci — syar'i, khidmat, dan tetap mewah.",
+          tags:["Syar'i","Khidmat","Emerald"],
+          bride:"Fatimah Az-Zahra, S.Pd.", brideNick:"Fatimah", brideParents:"Putri ketiga dari Bpk. H. Abdullah Syafiq & Ibu Hj. Maryam Zahra",
+          groom:"Muhammad Ilham Fauzi, Lc.", groomNick:"Ilham", groomParents:"Putra pertama dari Bpk. H. Fauzi Rahman & Ibu Hj. Nur Hidayah",
+          dateLabel:"Sabtu, 12 Juni 2027", target:"2027-06-12T08:00:00+07:00",
+          akad:{time:"Pukul 08.00 – 10.00 WIB", venue:"Masjid Istiqlal, Ruang Utama", addr:"Jl. Taman Wijaya Kusuma, Jakarta Pusat"},
+          resepsi:{time:"Pukul 11.00 – 13.00 WIB", venue:"Aula Serbaguna Istiqlal", addr:"Jl. Taman Wijaya Kusuma, Jakarta Pusat"},
+          quote:"“Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat (kebesaran Allah).”",
+          quoteSrc:"QS. Az-Zariyat ayat 49",
+          bank:{name:"BSI", num:"721 4455 889", own:"a.n. Fatimah Az-Zahra"},
+          wallet:{name:"DANA", num:"0852 3344 5566", own:"a.n. Muhammad Ilham Fauzi"},
+          vars:{"--ibg":"#0e3d2e","--iink":"#f2e8c9","--iacc":"#d4af5f","--icard":"#124231","--iline":"#2c5f4b"},
+          namesFont:"'Cormorant Garamond',serif",
+          dark:true
+        },
+        {
+          id:"mono", name:"Monokrom Modern", cat:"modern", theme:"th-mono",
+          desc:"Hitam-putih bersih, tipografi tegas, tanpa ornamen berlebih — untuk pasangan yang suka desain masa kini.",
+          tags:["Minimal","Clean","Urban"],
+          bride:"Kirana Prameswari", brideNick:"Kirana", brideParents:"Putri pertama dari Bpk. Pramudya Ananda & Ibu Sari Wulandari",
+          groom:"Damar Wicaksono", groomNick:"Damar", groomParents:"Putra kedua dari Bpk. Wicaksono Adi & Ibu Maya Anggraini",
+          dateLabel:"Sabtu, 24 Juli 2027", target:"2027-07-24T10:00:00+07:00",
+          akad:{time:"Pukul 10.00 – 11.30 WIB", venue:"The Glass House, Lantai 12", addr:"Jl. Sudirman Kav. 52, Jakarta Selatan"},
+          resepsi:{time:"Pukul 18.30 – 21.00 WIB", venue:"The Glass House, Rooftop", addr:"Jl. Sudirman Kav. 52, Jakarta Selatan"},
+          quote:"“Less, but better. Sesederhana itu cara kami mencintai — tanpa ramai, tanpa ragu.”",
+          quoteSrc:"— Kirana & Damar",
+          bank:{name:"Jenius / BTPN", num:"9001 2233 4455", own:"a.n. Kirana Prameswari"},
+          wallet:{name:"OVO", num:"0819 8877 6655", own:"a.n. Damar Wicaksono"},
+          vars:{"--ibg":"#fcfcfc","--iink":"#191919","--iacc":"#191919","--icard":"#f2f2f2","--iline":"#dedede"},
+          namesFont:"'Jost',sans-serif"
+        },
+        {
+          id:"terra", name:"Senja Terracotta", cat:"rustic", theme:"th-terra",
+          desc:"Warna tanah bakar dan krem dengan nuansa boho — hangat untuk pesta sore menjelang senja.",
+          tags:["Boho","Senja","Hangat"],
+          bride:"Anya Larasati Putri", brideNick:"Anya", brideParents:"Putri kedua dari Bpk. Putra Mahesa & Ibu Laras Ayu",
+          groom:"Galih Pradana Kusuma", groomNick:"Galih", groomParents:"Putra pertama dari Bpk. Kusuma Wijaya & Ibu Pradani Sari",
+          dateLabel:"Sabtu, 21 Agustus 2027", target:"2027-08-21T15:30:00+07:00",
+          akad:{time:"Pukul 15.30 – 17.00 WIB", venue:"Kala Senja Venue, Area Tebing", addr:"Jl. Raya Puncak Km. 77, Bogor, Jawa Barat"},
+          resepsi:{time:"Pukul 18.00 – 21.00 WIB", venue:"Kala Senja Venue, Amfiteater", addr:"Jl. Raya Puncak Km. 77, Bogor, Jawa Barat"},
+          quote:"“Kita adalah dua orang yang memutuskan untuk menua bersama, satu senja dalam satu waktu.”",
+          quoteSrc:"— Anya & Galih",
+          bank:{name:"BCA", num:"731 025 8891", own:"a.n. Anya Larasati Putri"},
+          wallet:{name:"ShopeePay", num:"0878 6655 4433", own:"a.n. Galih Pradana Kusuma"},
+          vars:{"--ibg":"#fdf3ea","--iink":"#5e3319","--iacc":"#a85f33","--icard":"#fae8d7","--iline":"#eccdb2"},
+          namesFont:"'Fraunces',serif"
+        },
+        {
+          id:"navy", name:"Navy Royal", cat:"klasik", theme:"th-navy",
+          desc:"Biru malam dan emas untuk resepsi malam yang glamor — ballroom, lampu kristal, dan gaun panjang.",
+          tags:["Glamor","Malam","Ballroom"],
+          bride:"Clarissa Nathania Halim", brideNick:"Clarissa", brideParents:"Putri pertama dari Bpk. Halim Wijaya & Ibu Nathania Chen",
+          groom:"Vincent Alexander Tan", groomNick:"Vincent", groomParents:"Putra kedua dari Bpk. Tan Kian Seng & Ibu Lanny Wijaya",
+          dateLabel:"Sabtu, 18 September 2027", target:"2027-09-18T18:00:00+07:00",
+          akad:{time:"Pukul 16.00 – 17.30 WIB", venue:"Hotel Mulia, Harmony Chapel", addr:"Jl. Asia Afrika, Senayan, Jakarta Pusat"},
+          resepsi:{time:"Pukul 18.30 – 21.30 WIB", venue:"Hotel Mulia, Grand Ballroom", addr:"Jl. Asia Afrika, Senayan, Jakarta Pusat"},
+          quote:"“Whatever our souls are made of, his and mine are the same.”",
+          quoteSrc:"Emily Brontë, Wuthering Heights",
+          bank:{name:"BCA", num:"884 556 2210", own:"a.n. Clarissa Nathania Halim"},
+          wallet:{name:"DANA", num:"0816 2233 4455", own:"a.n. Vincent Alexander Tan"},
+          vars:{"--ibg":"#122544","--iink":"#f0e6cb","--iacc":"#d4af5f","--icard":"#1a3055","--iline":"#33497a"},
+          namesFont:"'Marcellus',serif",
+          dark:true
+        }
+      ];
+
+      var wishes = {};
+      TEMPLATES.forEach(function(t){
+        wishes[t.id] = [
+          {name:"Keluarga Besar Pratama", status:"Hadir", text:"Selamat ya! Semoga lancar sampai hari H dan menjadi keluarga yang sakinah, mawaddah, warahmah."},
+          {name:"Rani & Dimas", status:"Hadir", text:"Akhirnya! Turut bahagia untuk kalian berdua. Sampai jumpa di hari bahagia!"}
+        ];
+      });
+
+      /* ---------- render cards ---------- */
+      var grid = document.getElementById("grid");
+      var emptyEl = document.getElementById("empty");
+
+      function cardHTML(t){
+        return '' +
+        '<article class="tpl-card" data-cat="'+t.cat+'" data-name="'+(t.name+' '+t.desc).toLowerCase()+'">' +
+          '<div class="preview '+t.theme+'">' +
+            '<span class="badge">'+t.cat+'</span>' +
+            '<div class="p-frame"></div>' +
+            '<div class="p-top">The Wedding Of</div>' +
+            '<div class="p-script">'+t.brideNick+'</div>' +
+            '<div class="p-orn">❧ &amp; ❧</div>' +
+            '<div class="p-names">'+t.groomNick+'</div>' +
+            '<div class="p-date">'+t.dateLabel+'</div>' +
+            '<div class="p-guest">Kepada Yth.<br />Bapak/Ibu/Saudara/i Tamu Undangan</div>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<h3>'+t.name+'</h3>' +
+            '<p>'+t.desc+'</p>' +
+            '<div class="card-tags">'+t.tags.map(function(x){return '<span class="tag">'+x+'</span>';}).join("")+'</div>' +
+            '<div class="card-actions">' +
+              '<button class="btn btn-solid" data-demo="'+t.id+'">Lihat Demo</button>' +
+              '<button class="btn btn-ghost" data-order="'+t.name+'">Pilih Ini</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+      grid.innerHTML = TEMPLATES.map(cardHTML).join("");
+
+      /* ---------- filter & search ---------- */
+      var activeFilter = "semua";
+      function applyFilter(){
+        var q = document.getElementById("search").value.trim().toLowerCase();
+        var visible = 0;
+        grid.querySelectorAll(".tpl-card").forEach(function(card){
+          var okCat = activeFilter === "semua" || card.getAttribute("data-cat") === activeFilter;
+          var okQ = !q || card.getAttribute("data-name").indexOf(q) !== -1;
+          var show = okCat && okQ;
+          card.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+        emptyEl.style.display = visible ? "none" : "block";
+      }
+      document.getElementById("filters").addEventListener("click", function(e){
+        var btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeFilter = btn.getAttribute("data-filter");
+        this.querySelectorAll("[data-filter]").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        applyFilter();
+      });
+      document.getElementById("search").addEventListener("input", applyFilter);
+
+      /* ---------- toast ---------- */
+      var toastEl = document.getElementById("toast"), toastTimer = null;
+      function toast(msg){
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+      }
+
+      /* ---------- order buttons ---------- */
+      document.addEventListener("click", function(e){
+        var o = e.target.closest("[data-order]");
+        if (o) toast("Template “" + o.getAttribute("data-order") + "” dipilih — kirim data & foto kalian ke admin noorpyz.cv untuk mulai dibuatkan.");
+      });
+
+      /* ---------- demo overlay ---------- */
+      var demo = document.getElementById("demo");
+      var demoSheet = document.getElementById("demoSheet");
+      var inv = document.getElementById("inv");
+      var musicBtn = document.getElementById("musicBtn");
+      var current = null, cdTimer = null;
+
+      function mapsURL(ev){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ev.venue + ", " + ev.addr); }
+
+      function invHTML(t){
+        var mono = (t.brideNick.charAt(0) + t.groomNick.charAt(0));
+        return '' +
+        '<div class="inv-cover">' +
+          '<div class="frame"></div>' +
+          '<div class="inv-top">The Wedding Of</div>' +
+          '<div class="inv-script">'+t.brideNick+'</div>' +
+          '<div class="amp">&amp;</div>' +
+          '<div class="inv-names" style="font-family:'+t.namesFont+'">'+t.groomNick+'</div>' +
+          '<div class="inv-date">'+t.dateLabel+'</div>' +
+          '<div class="inv-orn">❦</div>' +
+          '<div class="inv-guest">Kepada Yth.<br />Bapak/Ibu/Saudara/i<b>Tamu Undangan</b>di tempat</div>' +
+          '<button class="inv-open" id="openBtn">✉&nbsp; Buka Undangan</button>' +
+        '</div>' +
+        '<div class="inv-body">' +
+          '<div class="inv-sec">' +
+            '<p>Assalamu’alaikum Warahmatullahi Wabarakatuh</p>' +
+            '<p>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>' +
+            '<div class="inv-quote">'+t.quote+'<small>'+t.quoteSrc+'</small></div>' +
+          '</div>' +
+          '<div class="inv-sec">' +
+            '<p class="script-h">Mempelai</p>' +
+            '<div class="person"><div class="monogram">'+t.brideNick.charAt(0)+'</div><h3>'+t.bride+'</h3><p>'+t.brideParents+'</p></div>' +
+            '<div class="amp">&amp;</div>' +
+            '<div class="person"><div class="monogram">'+t.groomNick.charAt(0)+'</div><h3>'+t.groom+'</h3><p>'+t.groomParents+'</p></div>' +
+          '</div>' +
+          '<div class="inv-sec">' +
+            '<p class="script-h">Save the Date</p>' +
+            '<div class="count" id="count">' +
+              '<div><strong data-cd="d">0</strong><span>Hari</span></div>' +
+              '<div><strong data-cd="h">0</strong><span>Jam</span></div>' +
+              '<div><strong data-cd="m">0</strong><span>Menit</span></div>' +
+              '<div><strong data-cd="s">0</strong><span>Detik</span></div>' +
+            '</div>' +
+            '<p>Menuju hari bahagia '+t.brideNick+' &amp; '+t.groomNick+'</p>' +
+          '</div>' +
+          '<div class="inv-sec">' +
+            '<p class="script-h">Rangkaian Acara</p>' +
+            '<div class="evcard"><h3>Akad Nikah</h3><div class="d">'+t.dateLabel+'</div><p>'+t.akad.time+'</p><p><b>'+t.akad.venue+'</b><br />'+t.akad.addr+'</p><a class="mapbtn" target="_blank" rel="noopener" href="'+mapsURL(t.akad)+'">Lihat Lokasi</a></div>' +
+            '<div class="evcard"><h3>Resepsi</h3><div class="d">'+t.dateLabel+'</div><p>'+t.resepsi.time+'</p><p><b>'+t.resepsi.venue+'</b><br />'+t.resepsi.addr+'</p><a class="mapbtn" target="_blank" rel="noopener" href="'+mapsURL(t.resepsi)+'">Lihat Lokasi</a></div>' +
+          '</div>' +
+          '<div class="inv-sec">' +
+            '<p class="script-h">Galeri Kami</p>' +
+            '<p>Di undangan asli, kotak-kotak ini berisi foto prewedding kalian.</p>' +
+            '<div class="gal"><div class="wide">'+mono+'</div><div>'+t.brideNick.charAt(0)+'</div><div>'+t.groomNick.charAt(0)+'</div><div>❦</div><div>'+mono+'</div></div>' +
+          '</div>' +
+          '<div class="inv-sec">' +
+            '<p class="script-h">Amplop Digital</p>' +
+            '<p>Tanda kasih untuk mempelai dapat dikirim melalui:</p>' +
+            '<div class="bank"><div class="bname">'+t.bank.name+'</div><div class="bnum">'+t.bank.num+'</div><div class="bown">'+t.bank.own+'</div><button class="copybtn" data-copy="'+t.bank.num.replace(/\s/g,"")+'">Salin Nomor</button></div>' +
+            '<div class="bank"><div class="bname">'+t.wallet.name+'</div><div class="bnum">'+t.wallet.num+'</div><div class="bown">'+t.wallet.own+'</div><button class="copybtn" data-copy="'+t.wallet.num.replace(/\s/g,"")+'">Salin Nomor</button></div>' +
+          '</div>' +
+          '<div class="inv-sec">' +
+            '<p class="script-h">RSVP &amp; Ucapan</p>' +
+            '<p>Konfirmasi kehadiran dan kirimkan doa terbaikmu untuk kedua mempelai.</p>' +
+            '<form class="rsvp-form" id="rsvpForm">' +
+              '<div><label for="fName">Nama</label><input id="fName" required maxlength="60" placeholder="Nama kamu" /></div>' +
+              '<div><label for="fStatus">Konfirmasi kehadiran</label><select id="fStatus"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select></div>' +
+              '<div><label for="fText">Ucapan &amp; doa</label><textarea id="fText" required maxlength="300" placeholder="Tulis ucapan untuk mempelai…"></textarea></div>' +
+              '<button class="inv-open" type="submit" style="justify-content:center">Kirim Ucapan</button>' +
+            '</form>' +
+            '<div id="wishList"></div>' +
+          '</div>' +
+          '<div class="inv-sec inv-foot">' +
+            '<p>Merupakan suatu kehormatan dan kebahagiaan bagi kami beserta keluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>' +
+            '<p>Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>' +
+            '<div class="inv-orn">❦</div>' +
+            '<div class="inv-names" style="font-family:'+t.namesFont+';font-size:1.5rem">'+t.brideNick+' &amp; '+t.groomNick+'</div>' +
+            '<p style="margin-top:14px">Suka template ini?<br /><button class="inv-open" data-order="'+t.name+'" style="margin-top:10px">Gunakan Template Ini</button></p>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderWishes(t){
+        var list = document.getElementById("wishList");
+        if (!list) return;
+        list.innerHTML = wishes[t.id].map(function(w){
+          return '<div class="wish"><b>'+w.name+'</b><span class="st">'+w.status+'</span><p>'+w.text+'</p></div>';
+        }).join("");
+      }
+      function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+      function startCountdown(t){
+        clearInterval(cdTimer);
+        var target = new Date(t.target).getTime();
+        function tick(){
+          var diff = Math.max(0, target - Date.now());
+          var d = Math.floor(diff/86400000), h = Math.floor(diff%86400000/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+          var box = document.getElementById("count");
+          if (!box) return;
+          box.querySelector('[data-cd="d"]').textContent = d;
+          box.querySelector('[data-cd="h"]').textContent = h;
+          box.querySelector('[data-cd="m"]').textContent = m;
+          box.querySelector('[data-cd="s"]').textContent = s;
+        }
+        tick();
+        cdTimer = setInterval(tick, 1000);
+      }
+
+      /* ---------- music (WebAudio, gentle loop) ---------- */
+      var actx = null, musicOn = false, musicNodes = null;
+      function startMusic(){
+        try{
+          if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === "suspended") actx.resume();
+          var master = actx.createGain(); master.gain.value = 0.12; master.connect(actx.destination);
+          var notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+          var step = 0, oscs = [];
+          var iv = setInterval(function(){
+            if (!musicOn) return;
+            var o = actx.createOscillator(), g = actx.createGain();
+            o.type = "sine"; o.frequency.value = notes[step % notes.length];
+            g.gain.setValueAtTime(0, actx.currentTime);
+            g.gain.linearRampToValueAtTime(0.5, actx.currentTime + 0.15);
+            g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 1.4);
+            o.connect(g); g.connect(master); o.start(); o.stop(actx.currentTime + 1.5);
+            oscs.push(o); step++;
+          }, 620);
+          musicNodes = {master: master, iv: iv};
+        }catch(e){ /* audio unavailable */ }
+      }
+      function stopMusic(){
+        if (musicNodes){ clearInterval(musicNodes.iv); try{ musicNodes.master.disconnect(); }catch(e){} musicNodes = null; }
+      }
+      musicBtn.addEventListener("click", function(){
+        musicOn = !musicOn;
+        musicBtn.classList.toggle("off", !musicOn);
+        if (musicOn) startMusic(); else stopMusic();
+      });
+
+      function openDemo(id){
+        current = TEMPLATES.find(function(t){ return t.id === id; });
+        if (!current) return;
+        Object.keys(current.vars).forEach(function(k){ inv.style.setProperty(k, current.vars[k]); });
+        inv.classList.remove("opened");
+        inv.innerHTML = invHTML(current);
+        demo.classList.add("open");
+        document.body.classList.add("locked");
+        demoSheet.scrollTop = 0;
+        musicBtn.classList.remove("show");
+        musicOn = false; stopMusic(); musicBtn.classList.add("off");
+
+        document.getElementById("openBtn").addEventListener("click", function(){
+          inv.classList.add("opened");
+          renderWishes(current);
+          startCountdown(current);
+          musicBtn.classList.add("show");
+          musicOn = true; musicBtn.classList.remove("off"); startMusic();
+          var body = inv.querySelector(".inv-body");
+          setTimeout(function(){ body.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+        });
+
+        inv.querySelectorAll("[data-copy]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var num = btn.getAttribute("data-copy");
+            function done(){ toast("Nomor " + num + " tersalin."); }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(done, done);
+            else done();
+          });
+        });
+
+        var form = document.getElementById("rsvpForm");
+        if (form) form.addEventListener("submit", function(e){
+          e.preventDefault();
+          var name = document.getElementById("fName").value.trim();
+          var status = document.getElementById("fStatus").value;
+          var text = document.getElementById("fText").value.trim();
+          if (!name || !text) return;
+          wishes[current.id].unshift({name: esc(name), status: status, text: esc(text)});
+          renderWishes(current);
+          form.reset();
+          toast("Terima kasih, ucapanmu sudah terkirim di demo ini.");
+        });
+      }
+      function closeDemo(){
+        demo.classList.remove("open");
+        document.body.classList.remove("locked");
+        clearInterval(cdTimer);
+        musicOn = false; stopMusic();
+      }
+      grid.addEventListener("click", function(e){
+        var b = e.target.closest("[data-demo]");
+        if (b) openDemo(b.getAttribute("data-demo"));
+      });
+      inv.addEventListener("click", function(e){
+        var b = e.target.closest("[data-demo]");
+        if (b) openDemo(b.getAttribute("data-demo"));
+      });
+      document.getElementById("demoClose").addEventListener("click", closeDemo);
+      demo.addEventListener("click", function(e){ if (e.target === demo) closeDemo(); });
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape" && demo.classList.contains("open")) closeDemo(); });
+    </script>
+  </body>
+</html>
