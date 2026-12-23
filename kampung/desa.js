@@ -1,4 +1,4 @@
-import {T,Tumpuk,TANAHLIAT,bola,kapsul,tabung,donat,kotak,kotakB,putar,buang} from './alat.js?v=a7a455af';
+import {T,Tumpuk,TANAHLIAT,bola,kapsul,tabung,donat,kotak,kotakB,putar,buang} from './alat.js?v=6112767e';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
 // ---- denah: alun-alun di tengah, gedung umum di utara, kuliner di timur dan barat, perumahan di selatan, sawah dan kebun di ujung barat
 export const TEMPAT={gapura:[0,60],taman:[0,0],kantor:[-20,-28],balai:[0,-30],bioskop:[22,-26],warung:[-26,-9],angkringan:[-28,8],kafe:[28.5,-9],resto:[28.5,9],rumah4:[-33,31],rumah1:[-19,31],rumah2:[15,30.5],rumah3:[31,31],rumah5:[-20,49.5],rumah6:[23,52],pos:[8,55],showroom:[48,9.5],sawit:[-48,13],sawah:[-48,-10.5],usaha:[-36,-31],alun:[-10.5,10.5]};
@@ -156,7 +156,7 @@ export function buatDesa(){
   t.isi(kotakB(9.8,2,1.3,.12),'#d7261e',{p:[X,5.2,Z]});t.isi(kotakB(10.2,.18,1.6,.06),E,{p:[X,6.25,Z]});t.isi(kotakB(10.2,.18,1.6,.06),E,{p:[X,4.15,Z]});for(let i=0;i<20;i++)for(const y of[4.42,5.98])t.isi(bola(8,6),i%2?'#fff':E,{p:[X-4.65+i*.489,y,Z+.67],s:.075});const p=papan('BIOSKOP NOORPYZ',8.6,1.15,'#d7261e','#ffffff');p.position.set(X,5.2,Z+.672);g.add(p);LAMPU.push([X-3,4,Z+1.2],[X+3,4,Z+1.2]);
   // loket popcorn
   t.dalam(X+5.6,0,Z+2.6,0,()=>{t.isi(kotakB(2.2,1.1,.9,.06),'#fff',{p:[0,.55,0]});for(let i=0;i<5;i++)t.isi(kotakB(.22,1,.04,.01),'#d7261e',{p:[-.88+i*.44,.55,.46]});t.isi(kotakB(1,1,.7,.04),'#ffe9ae',{p:[-.4,1.65,0]});t.isi(kotakB(1.1,.14,.8,.04),'#d7261e',{p:[-.4,2.2,0]});for(let i=0;i<3;i++){t.isi(tabung(.15,.11,.34),'#d7261e',{p:[.4+i*.28,1.28,.1]});t.isi(bola(9,7),'#fff3c4',{p:[.4+i*.28,1.48,.1],s:.16})}});blok(X+5.6,Z+2.6,2.2,.9);
-  for(let r=0;r<4;r++){const z=Z-6.5-r*2.1;for(const s of[-1,1]){blok(X+s*4.05,z,4.7,.6,0,.56);for(let i=0;i<4;i++){const x=X+s*(2.1+i*1.3);t.isi(kotakB(.92,.2,.66,.07),'#c62f4a',{p:[x,.46,z]});t.isi(kotakB(.92,.9,.18,.07),'#d7405a',{p:[x,.92,z+.36],r:[.12,0,0]});t.isi(kotakB(.8,.4,.5,.04),'#2c1a22',{p:[x,.2,z]});for(const q of[-1,1])t.isi(kotakB(.12,.3,.6,.04),'#2c1a22',{p:[x+q*.55,.6,z]});KURSI.push([x,z,PI,.5,'film'])}}}
+  for(let r=0;r<4;r++){const z=Z-6.5-r*2.1;for(const s of[-1,1]){blok(X+s*4.05,z,4.7,.6,0,.56);for(let i=0;i<4;i++){const x=X+s*(2.1+i*1.3);t.isi(kotakB(.92,.2,.66,.07),'#c62f4a',{p:[x,.46,z]});t.isi(kotakB(.92,.62,.18,.07),'#d7405a',{p:[x,.8,z+.36],r:[.12,0,0]});t.isi(kotakB(.8,.4,.5,.04),'#2c1a22',{p:[x,.2,z]});for(const q of[-1,1])t.isi(kotakB(.12,.3,.6,.04),'#2c1a22',{p:[x+q*.55,.6,z]});KURSI.push([x,z,PI,.5,'film'])}}}
   const[lx,ly,lz]=LAYAR;t.isi(kotakB(14.6,9,.6,.12),'#15101c',{p:[lx,ly-.4,lz-.42]});t.isi(kotakB(13.4,7.8,.1,.03),'#2c2233',{p:[lx,ly,lz-.1]});for(const s of[-1,1])for(let i=0;i<9;i++)t.isi(kapsul(.2,7.4),i%2?'#a81d38':'#8f1230',{p:[lx+s*(7+i*.0+(i%3)*.32),ly-.2,lz+.05-(i%2)*.12]});blok(lx,lz-.3,16,1)}
  g.add(t.petak(TANAHLIAT));tumbuhkan(g);
  // air mancur bergerak
