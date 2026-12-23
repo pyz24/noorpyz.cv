@@ -219,6 +219,51 @@ begin
     order by x.id desc limit 60) q join kampung.warga w on w.id=q.dari order by q.id;
 end $$;
 
+-- profil: umur dan foto hanya terlihat oleh diri sendiri, teman, dan orang yang dikirimi permintaan
+create table if not exists kampung.profil(
+  id uuid primary key references kampung.warga(id) on delete cascade,
+  umur int not null check(umur between 13 and 99),
+  foto text check(char_length(foto)<=65000 and foto ~ '^data:image/jpeg;base64,[A-Za-z0-9+/]+=*$'),
+  ubah timestamptz not null default now());
+alter table kampung.profil enable row level security;
+revoke all on kampung.profil from public,anon,authenticated;
+
+create or replace function kampung.boleh_lihat(u uuid,v uuid) returns boolean language sql stable security definer set search_path='' as $$
+select u=v or exists(select 1 from kampung.teman t where (t.a=v and t.b=u) or (t.a=u and t.b=v and t.jadi)) $$;
+
+create or replace function public.kampung_profil(p_kode text default null) returns table(kode text,username text,nama text,jk text,baju text,umur int,foto text,boleh boolean,online boolean,hubungan text,sejak timestamptz) language plpgsql stable security definer set search_path='' as $$
+declare u uuid := kampung.saya();
+begin
+  return query select w.kode,w.username,w.nama,w.jk,w.baju,case when l.b then p.umur end,case when l.b then p.foto end,l.b,w.lihat>now()-interval '150 seconds',
+    case when w.id=u then '' when bl.a is not null then 'blokir' when t.a is null then '' when t.jadi then 'teman' when t.a=u then 'terkirim' else 'masuk' end,w.dibuat
+  from kampung.warga w cross join lateral(select kampung.boleh_lihat(u,w.id) b) l
+  left join kampung.profil p on p.id=w.id
+  left join kampung.teman t on (t.a=u and t.b=w.id) or (t.b=u and t.a=w.id)
+  left join kampung.blokir bl on bl.a=u and bl.b=w.id
+  where case when p_kode is null then w.id=u else w.kode=p_kode end and not exists(select 1 from kampung.blokir x where x.a=w.id and x.b=u);
+end $$;
+
+create or replace function public.kampung_profil_simpan(p_username text,p_umur int,p_foto text default null) returns text language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.saya(); v text;
+begin
+  if p_umur is null or p_umur<13 then raise exception 'Kampung SOSMED untuk umur 13 tahun ke atas'; end if;
+  if p_umur>99 then raise exception 'umurnya tidak masuk akal'; end if;
+  if p_foto<>'' and (char_length(p_foto)>65000 or p_foto !~ '^data:image/jpeg;base64,[A-Za-z0-9+/]+=*$') then raise exception 'foto itu tidak bisa dipakai'; end if;
+  if exists(select 1 from kampung.profil p where p.id=u and p.ubah>now()-interval '3 seconds') then raise exception 'pelan-pelan, tunggu sebentar'; end if;
+  v := public.kampung_username(coalesce(p_username,''));
+  insert into kampung.profil as p(id,umur,foto) values(u,p_umur,nullif(p_foto,''))
+  on conflict(id) do update set umur=excluded.umur,foto=case when p_foto is null then p.foto else excluded.foto end,ubah=now();
+  return v;
+end $$;
+
+create or replace function public.kampung_foto(p_kode text[]) returns table(kode text,foto text) language plpgsql stable security definer set search_path='' as $$
+declare u uuid := kampung.saya();
+begin
+  return query select w.kode,p.foto from kampung.warga w join kampung.profil p on p.id=w.id where w.kode=any(p_kode[1:40]) and p.foto is not null and kampung.boleh_lihat(u,w.id);
+end $$;
+revoke all on function public.kampung_profil(text),public.kampung_profil_simpan(text,int,text),public.kampung_foto(text[]) from public,anon;
+grant execute on function public.kampung_profil(text),public.kampung_profil_simpan(text,int,text),public.kampung_foto(text[]) to authenticated;
+
 revoke all on all functions in schema kampung from public,anon,authenticated;
 revoke all on function public.kampung_daftar(text,text,text),public.kampung_hadir(text),public.kampung_list(text,int),public.kampung_teman_aksi(text,text),public.kampung_keluar(),public.kampung_pesan_kirim(text,text),public.kampung_pesan_baca(text,bigint),public.kampung_teman_daftar(),public.kampung_username(text),public.kampung_teman_username(text),public.kampung_ramai_kirim(text,text),public.kampung_ramai_baca(text) from public,anon;
 grant execute on function public.kampung_daftar(text,text,text),public.kampung_hadir(text),public.kampung_list(text,int),public.kampung_teman_aksi(text,text),public.kampung_keluar(),public.kampung_pesan_kirim(text,text),public.kampung_pesan_baca(text,bigint),public.kampung_teman_daftar(),public.kampung_username(text),public.kampung_teman_username(text),public.kampung_ramai_kirim(text,text),public.kampung_ramai_baca(text) to authenticated;
