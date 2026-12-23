@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Afis (noorpyz), kreator digital dari Tegal</title>
+<title>Kampung SOSMED - Bekerja. Beli Rumah. Berkenalan. Menikah.</title>
 <meta name="claude:search" content="Situs CV dan portofolio Afis (noorpyz), kreator digital dan pembangun web dari Tegal. Berisi jasa, proyek, profil singkat, tanya jawab, dan kontak. Tampilannya seperti warung bercat biru dengan etalase berisi jasa.">
-<meta name="description" content="CV online dan portofolio Afis (noorpyz), kreator digital dan pembangun web dari Tegal, Indonesia. Pengelola 4ever.ai.id dan katalog musik 5.000+ lagu.">
-<meta property="og:title" content="Afis (noorpyz), kreator digital dari Tegal">
-<meta property="og:description" content="Website, video pendek, katalog musik, dan otomasi AI. Lihat proyek dan hubungi Afis.">
+<meta name="description" content="Kampung 3D yang bisa kamu mainkan gratis di browser. Kerja di sawah dan kafe, beli rumah dan kendaraan, lalu ketemu warga lain.">
+<meta property="og:title" content="Kampung SOSMED - Bekerja. Beli Rumah. Berkenalan. Menikah.">
+<meta property="og:description" content="Kampung 3D yang bisa kamu mainkan gratis di browser. Kerja di sawah dan kafe, beli rumah dan kendaraan, lalu ketemu warga lain.">
 <meta property="og:url" content="https://noorpyz.cv/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://noorpyz.cv/og.jpg">
+<meta property="og:image" content="https://noorpyz.cv/kampung/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -59,7 +59,7 @@ nav.open{display:flex}nav a:not(.btn){min-height:48px;font-size:19px}nav .btn{ma
   <a class="logo" href="#atas" aria-label="noorpyz.cv, ke atas">noorpyz.cv</a>
   <button class="btn line" id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Navigasi utama">
-    <a href="/kampung/">Kampung SOSMED</a><a href="#jasa">Jasa</a><a href="#proyek">Proyek</a><a href="#tentang">Tentang</a><a href="#faq">Tanya jawab</a>
+    <a href="/kampung/">Kampung SOSMED</a><a href="#jasa">Jasa</a><a href="#proyek">Proyek</a><a href="#faq">Tanya jawab</a>
     <a class="btn" href="#kontak">Hubungi Afis</a>
   </nav>
 </div></header>
@@ -70,7 +70,7 @@ nav.open{display:flex}nav a:not(.btn){min-height:48px;font-size:19px}nav .btn{ma
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:var(--night)}
 .say{align-self:center;padding-block:48px 40px}
 h1{font-size:clamp(42px,5.3vw,70px);line-height:1.1}
-.say h1 span{display:block;font-size:.62em;line-height:1.18;color:var(--sun);margin-top:.28em}.wrg{align-self:center;padding-block:0 82px}.kpg{align-self:center;display:block;border-radius:6px;overflow:clip;margin-block:48px 40px}.kpg img{display:block;width:100%;height:auto}
+.say h1 span{display:block;font-size:.62em;line-height:1.18;color:var(--sun);margin-top:.28em}.wrg{align-self:center;padding-block:0 82px}.kpg{align-self:center;display:block;border-radius:6px;overflow:clip;margin-block:48px 40px}.kpg video{display:block;width:100%;height:auto;aspect-ratio:1}
 .say p,.wrg p{font-size:19px;margin:22px 0 30px;max-width:30em}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .shop{display:block;width:100%;height:auto;position:relative;z-index:1}
@@ -130,10 +130,10 @@ h1{font-size:clamp(42px,5.3vw,70px);line-height:1.1}
 <div class="w">
   <div class="say">
     <h1>Kampung SOSMED <span>Bekerja. Beli Rumah. Berkenalan. Menikah.</span></h1>
-    <p>Kampung 3D yang bisa kamu mainkan langsung di browser. Gratis, dan ketemu warga lain di dalamnya.</p>
+    <p>Kerja di sawah atau kafe, kumpulkan uang, beli rumah dan motor, lalu nongkrong bareng warga lain. Kampung 3D ini gratis dan dimainkan langsung di browser.</p>
     <div class="acts"><a class="btn" href="/kampung/">Masuk kampung</a><a class="btn line" href="#jasa">Pesan jasa Afis</a></div>
   </div>
-  <a class="kpg" id="kampung" href="/kampung/"><img src="/kampung/og.jpg" width="1200" height="630" alt="Warga di depan gapura Kampung SOSMED"></a>
+  <a class="kpg" id="kampung" href="/kampung/"><video id="hidup" src="/kampung/hidup.mp4" poster="/kampung/hidup.jpg" width="720" height="720" muted loop autoplay playsinline preload="metadata" aria-label="Cuplikan Kampung SOSMED: alun-alun, warga naik motor, dan pulang ke rumah"></video></a>
   <div class="wrg"><h2>Warung Noorpyz</h2>
     <p>Saya Afis, di internet dikenal sebagai noorpyz. Saya bikin website, video, dan katalog musik dari Tegal. Pilih yang kamu butuhkan dari etalase, atau lihat dulu yang sudah saya buat.</p>
     <div class="acts"><a class="btn" href="#kontak">Hubungi Afis</a><a class="btn line" href="#proyek">Lihat proyek</a></div>
@@ -260,12 +260,6 @@ h1{font-size:clamp(42px,5.3vw,70px);line-height:1.1}
 .soc a{font-weight:700;display:block;padding-block:9px}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.me p{font-size:18px}}
 </style>
-<section class="me" id="tentang"><div class="w two">
-  <h2>Tentang Afis</h2>
-  <div><p>Saya tinggal di Kota Tegal, Jawa Tengah, dan bekerja sepenuhnya online. Sehari-hari saya mengelola 4ever.ai.id, membuat klip gaming dan horor, menjalankan Shopee Affiliate, dan merangkai agen AI untuk riset dan produksi konten.</p>
-  <p>Saya lulusan SMK. Selebihnya belajar sendiri dengan membangun, menerbitkan, dan mengukur hasilnya di internet.</p>
-  <ul class="soc"><li><a href="https://www.instagram.com/noorpyz" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@noorpyz" target="_blank" rel="noopener">YouTube</a></li></ul></div>
-</div></section>
 
 <style>
 details{border-bottom:2px solid var(--line)}
@@ -300,11 +294,13 @@ footer span{margin-right:auto}footer a{color:#fff;padding-block:10px}
   <a class="mail" href="mailto:noorpyz@gmail.com?subject=Halo%20Afis%2C%20dari%20noorpyz.cv">noorpyz@gmail.com</a>
   <div class="acts"><button class="btn" id="cp" type="button" aria-live="polite">Salin alamat email</button><a class="btn line" href="https://www.instagram.com/noorpyz" target="_blank" rel="noopener">DM Instagram</a></div>
 </div></section>
-<footer><div class="w"><span>&copy; 2026 Afis, noorpyz.cv</span><a href="/undangan/">Undangan gratis</a><a href="https://4ever.ai.id" target="_blank" rel="noopener">4ever.ai.id</a><a href="#atas">Ke atas</a></div></footer>
+<footer><div class="w"><span>&copy; 2026 noorpyz.cv</span><a href="https://www.instagram.com/noorpyz" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@noorpyz" target="_blank" rel="noopener">YouTube</a><a href="/undangan/">Undangan gratis</a><a href="https://4ever.ai.id" target="_blank" rel="noopener">4ever.ai.id</a><a href="#atas">Ke atas</a></div></footer>
 
 <script>
 {
 const $ = id => document.getElementById(id);
+// cuplikan kampung: berhenti saat tidak terlihat atau pengunjung memilih tanpa animasi
+{const v=$('hidup');if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}else new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v)}
 // Isi nomor WhatsApp usaha dengan format 62..., tanpa tanda + atau spasi. Selama kosong, tombol pesan memakai email.
 const WA = '';
 const pesan = (subjek,isi) => WA ? `https://wa.me/${WA}?text=${encodeURIComponent(isi)}` : `mailto:noorpyz@gmail.com?subject=${encodeURIComponent(subjek)}&body=${encodeURIComponent(isi)}`;
