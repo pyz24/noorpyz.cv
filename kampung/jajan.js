@@ -1,7 +1,7 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=8c21a92f';
-import {Tokoh,AWAL} from './tokoh.js?v=8c21a92f';
-import {halangan} from './desa.js?v=8c21a92f';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=2a9c9c30';
+import {Tokoh,AWAL} from './tokoh.js?v=2a9c9c30';
+import {halangan} from './desa.js?v=2a9c9c30';
 const PI=Math.PI,JARAK=1.12;
 // x, z, arah hadap, sisi kamera, karakter, dandanan
 export const PENJUAL={

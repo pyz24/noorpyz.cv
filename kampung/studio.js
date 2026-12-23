@@ -1,7 +1,7 @@
 // Ruang ganti: pilih baju seperti di toko online, karakter berputar di studio foto.
-import {T} from './alat.js?v=8c21a92f';
-import {Tokoh,siapkanOrang,PILIHAN,AWAL} from './tokoh.js?v=8c21a92f';
-import {bersih} from './jaring.js?v=8c21a92f';
+import {T} from './alat.js?v=2a9c9c30';
+import {Tokoh,siapkanOrang,PILIHAN,AWAL} from './tokoh.js?v=2a9c9c30';
+import {bersih} from './jaring.js?v=2a9c9c30';
 const TAB=[['rambut','Rambut'],['baju','Atasan'],['celana','Bawahan'],['sepatu','Alas kaki'],['kulit','Kulit'],['hp','HP']],WN={kulit:'kulit',rambut:'wRambut',baju:'wBaju',celana:'wCelana',sepatu:'wSepatu',hp:'wHp'},FOK={rambut:[1.5,1.75],kulit:[1.42,2.1],baju:[1.18,2.9],celana:[.62,3.3],sepatu:[.16,2.1],hp:[1.12,2.6],semua:[.88,5.2]};
 const JW={rambut:'Warna rambut',baju:'Warna',celana:'Warna',sepatu:'Warna',kulit:'Warna kulit',hp:'Warna Ipong 18 Promax'},V=new URL(import.meta.url).search;
 export const lengkapi=g=>({cowo:{...AWAL.cowo,...g?.cowo},cewe:{...AWAL.cewe,...g?.cewe}});
