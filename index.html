@@ -10,6 +10,10 @@
 <meta property="og:description" content="Website, video pendek, katalog musik, dan otomasi AI. Lihat proyek dan hubungi Afis.">
 <meta property="og:url" content="https://noorpyz.cv/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://noorpyz.cv/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231450d2'/%3E%3Cpath d='M9 24V8h4l6 9V8h4v16h-4l-6-9v9z' fill='%23ffd028'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +39,7 @@ section{padding-block:clamp(64px,9vw,112px)}
 </style>
 </head>
 <body>
+<script>{const j=new Date().getHours();document.documentElement.classList.toggle("malam",j>=18||j<5)}</script>
 
 <style>
 .wall{background:var(--wall);color:#fff}
@@ -105,10 +110,20 @@ h1{font-size:clamp(42px,5.3vw,70px);line-height:1.1}
 .shop .daun{animation:ayun 5s ease-in-out infinite;transform-origin:26px 505px}
 .awan{position:absolute;left:0;fill:#fff;opacity:.13;width:230px;animation:awan 70s linear infinite}
 .awan+.awan{width:150px;animation-duration:95s;animation-delay:-50s}
+.bulan,.mlm,.bintang{display:none}
+.malam .hero,.malam header{background:#0b1a47}
+.malam .matahari{display:none}.malam .bulan,.malam .mlm{display:inline}
+.malam .isi{opacity:.95}.malam .awan{opacity:.07}
+.malam .bintang{display:block;position:absolute;inset:0;width:100%;height:100%}
+@keyframes kelip{50%{opacity:.25}}
+.bintang circle{fill:#fff;animation:kelip 3.4s ease-in-out infinite}
+@keyframes sinar{to{transform:rotate(45deg)}}
+.shop .sinar{animation:sinar 9s linear infinite;transform-origin:33px 40px}
 .diam *{animation-play-state:paused!important}
 @media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.say{padding-block:36px 40px}.hero .w{padding-inline:20px}.shop{width:calc(100% + 24px);margin-inline:-12px}.hero::after{height:20px}}
 </style>
 <div class="hero wall" id="atas">
+<svg class="bintang" id="bintang" aria-hidden="true"></svg>
 <svg class="awan" style="top:24px;animation-delay:-25s" viewBox="0 0 230 80" aria-hidden="true"><path d="M30 78a24 24 0 0 1 2-48 42 42 0 0 1 78-8 34 34 0 0 1 58 14 22 22 0 0 1 28 42z"/></svg>
 <svg class="awan" style="top:250px" viewBox="0 0 230 80" aria-hidden="true"><path d="M30 78a24 24 0 0 1 2-48 42 42 0 0 1 78-8 34 34 0 0 1 58 14 22 22 0 0 1 28 42z"/></svg>
 <div class="w">
@@ -118,10 +133,14 @@ h1{font-size:clamp(42px,5.3vw,70px);line-height:1.1}
     <div class="acts"><a class="btn" href="#kontak">Hubungi Afis</a><a class="btn line" href="#proyek">Lihat proyek</a></div>
   </div>
   <svg class="shop" viewBox="0 0 640 590" role="group" aria-label="Gambar warung dengan etalase berisi enam jasa Afis">
+    <g class="matahari"><path class="sinar" d="M33 4v72M-3 40h72M7.500 14.500l51 51M58.500 14.500l-51 51" stroke="#ffd028" stroke-width="6" stroke-linecap="round"/><circle cx="33" cy="40" r="22" fill="#ffd028" stroke="#1450d2" stroke-width="5"/></g>
+    <path class="bulan" d="M42 12a29 29 0 1 0 20 44 25 25 0 0 1-20-44z" fill="#fff3c4"/>
     <!-- bangunan -->
     <path d="M30 118h580v438H30z" fill="#f7f3e6"/><path d="M30 440h580v116H30z" fill="#39b7a5"/>
     <path d="M30 440h580v9H30z" fill="#1c8577"/><path d="M30 484h580M30 520h580M80 449v107M130 449v107M180 449v107M230 449v107M280 449v107M330 449v107M380 449v107M430 449v107M480 449v107" stroke="#2fa292" stroke-width="2.500"/>
     <path d="M12 118 44 78h552l32 40z" fill="#8f2a1d"/><path d="M44 78h552l5 7H39z" fill="#c4503c"/>
+    <path class="mlm" d="M12 118 44 78h552l32 40h-18v438H30V118z" fill="#0b1a47" opacity=".5"/>
+    <path class="mlm" d="M52 448h416l34 108H18z" fill="#ffd97a" opacity=".32"/>
     <!-- papan nama -->
     <path d="M110 80V60M530 80V60" stroke="#0e1a33" stroke-width="7"/>
     <rect x="74" y="4" width="492" height="86" rx="5" fill="#ffd028" stroke="#0e1a33" stroke-width="5"/>
@@ -129,7 +148,7 @@ h1{font-size:clamp(42px,5.3vw,70px);line-height:1.1}
     <text x="320" y="64" font-size="49" text-anchor="middle" fill="#d7261e" textLength="410">WARUNG NOORPYZ</text>
     <!-- etalase -->
     <rect x="52" y="186" width="416" height="254" fill="#5b2a16"/>
-    <rect x="52" y="186" width="416" height="254" fill="#ffb84a" opacity=".55"/>
+    <rect x="52" y="186" width="416" height="254" fill="#ffb84a" opacity=".55" class="isi"/>
     <rect x="52" y="306" width="416" height="27" fill="#fff"/><rect x="52" y="421" width="416" height="30" fill="#fff"/>
     <g id="dishes"></g>
     <path d="M52 186h416v262H52z" fill="none" stroke="#0e1a33" stroke-width="7"/>
@@ -281,6 +300,9 @@ footer span{margin-right:auto}footer a{color:#fff;padding-block:10px}
 <script>
 {
 const $ = id => document.getElementById(id);
+// Isi nomor WhatsApp usaha dengan format 62..., tanpa tanda + atau spasi. Selama kosong, tombol pesan memakai email.
+const WA = '';
+const pesan = (subjek,isi) => WA ? `https://wa.me/${WA}?text=${encodeURIComponent(isi)}` : `mailto:noorpyz@gmail.com?subject=${encodeURIComponent(subjek)}&body=${encodeURIComponent(isi)}`;
 // Gambar tiap jasa: digambar di atas piring, titik tengah piring = 0,0
 const jasa = [
  {id:'website',t:'Website',n:'Pembuatan website',d:'Landing page dan portofolio yang cepat dan rapi.',s:'Mau dibuatkan website',a:'Pesan website',
@@ -301,9 +323,10 @@ $('dishes').innerHTML = jasa.map((j,i)=>{const x=122+i%3*138,y=i<3?294:410;
  return `<a href="#jasa-${j.id}" aria-label="${j.n}"><rect x="${x-66}" y="${y-86}" width="132" height="126" fill="transparent"/><g transform="translate(${x} ${y})"><g class="d" ><g transform="scale(.94)">${piring}${j.g}</g></g></g><text class="t" x="${x}" y="${y+(i<3?33:32)}" text-anchor="middle" fill="#0e1a33">${j.t}</text></a>`}).join('');
 $('awn').innerHTML = Array.from({length:12},(_,i)=>{const x=20+i*50;return `<path class="rumbai" style="animation-delay:${-i*.3}s" d="M${x} 118h50v64a25 21 0 0 1-50 0z" fill="${i%2?'#fff':'#d7261e'}"/>`}).join('')+'<path d="M20 118h600v8H20z" fill="#0e1a33" opacity=".25"/>';
 $('lampu').innerHTML = Array.from({length:17},(_,i)=>[88+i*29,14]).concat(Array.from({length:17},(_,i)=>[552-i*29,80])).map(([x,y])=>`<circle class="lp" cx="${x}" cy="${y}" r="4.500" fill="#ff9d1f" stroke="#0e1a33" stroke-width="1.500"/>`).join('');
+$('bintang').innerHTML = Array.from({length:46},(_,i)=>`<circle cx="${(i*61.8+7)%100}%" cy="${(i*37.3+5)%88}%" r="${1+i%3*.6}" style="animation-delay:${-i%7*.5}s"/>`).join('');
 // gerakan berhenti saat warung tidak terlihat, supaya hemat baterai
 new IntersectionObserver(([e])=>$('atas').classList.toggle('diam',!e.isIntersecting)).observe($('atas'));
-$('items').innerHTML = jasa.map(j=>`<article id="jasa-${j.id}"><svg viewBox="-56 -82 112 96" aria-hidden="true">${piring}${j.g}</svg><div><h3>${j.n}</h3><p>${j.d}</p><a href="mailto:noorpyz@gmail.com?subject=${encodeURIComponent(j.s)}">${j.a}</a></div></article>`).join('');
+$('items').innerHTML = jasa.map(j=>`<article id="jasa-${j.id}"><svg viewBox="-56 -82 112 96" aria-hidden="true">${piring}${j.g}</svg><div><h3>${j.n}</h3><p>${j.d}</p><a href="${pesan(j.s,`Halo Afis, saya mau pesan: ${j.n}.`)}">${j.a}</a></div></article>`).join('');
 
 const mb=$('mb'),nav=$('nav');
 const buka=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Tutup':'Menu'};
