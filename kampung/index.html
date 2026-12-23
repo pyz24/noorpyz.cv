@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Kampung Noorpyz</title>
-<meta name="claude:search" content="Permainan 3D di sebuah kampung. Dandani dua karakter, jalan-jalan, kumpulkan koin, beli rumah, pakai HP, kenalan, lalu menikah dan buat undangan online.">
-<meta name="description" content="Dandani karaktermu, jalan-jalan di kampung 3D, beli rumah, kenalan, lalu menikah. Main langsung di browser, gratis.">
-<meta property="og:title" content="Kampung Noorpyz"><meta property="og:description" content="Dandani karaktermu, beli rumah, dan temukan jodohmu di kampung 3D.">
+<meta name="claude:search" content="Permainan 3D di sebuah kampung. Daftar, dandani karaktermu, kerja, beli rumah dan mobil, nongkrong, dan ketemu warga lain.">
+<meta name="description" content="Jadi warga kampung 3D. Kerja, beli rumah dan mobil, nongkrong di kafe, dan ketemu pemain lain. Main langsung di browser, gratis.">
+<meta property="og:title" content="Kampung Noorpyz"><meta property="og:description" content="Kerja, beli rumah dan mobil, lalu ketemu warga lain di kampung 3D.">
 <meta property="og:type" content="website"><meta property="og:image" content="https://noorpyz.cv/kampung/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235fa844'/%3E%3Cpath d='M4 16 16 6l12 10v2H4z' fill='%23d8693f'/%3E%3Cpath d='M8 18h16v9H8z' fill='%23fff3d6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,7 @@ header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:flex-sta
 #lem{position:fixed;z-index:7;background:#fff;right:0;top:0;bottom:0;width:400px;padding:24px 22px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 #lem h1{font-size:34px}
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e8edf7;border-radius:10px;padding:5px;margin:12px 0 10px}.sg button{min-height:44px;border:0;border-radius:7px;background:none;font-weight:700}.sg [aria-pressed=true]{background:var(--wall);color:#fff}
-#nm{width:100%;min-height:46px;border:1.5px solid #8b97b3;border-radius:8px;padding:8px 13px;background:#fff}
+#nmx{color:#b3201a;font-weight:500;margin-top:6px}#nm{width:100%;min-height:46px;border:1.5px solid #8b97b3;border-radius:8px;padding:8px 13px;background:#fff}
 .tb{display:flex;gap:4px;margin-top:12px;overflow-x:auto;border-bottom:2px solid #d5dbe8;flex:none;scrollbar-width:none}.tb button{flex:1 0 auto;min-height:46px;border:0;background:none;padding:4px 9px;font-weight:700;color:#4a556e;border-bottom:4px solid transparent;margin-bottom:-2px}.tb [aria-pressed=true]{color:var(--ink);border-color:var(--sun)}
 #isi{flex:1;overflow-y:auto;padding:14px 2px}
 .md{display:grid;grid-template-columns:1fr 1fr;gap:8px}.md button{min-height:48px;border:0;border-radius:8px;background:#e8edf7;font-weight:700}.md [aria-pressed=true]{background:var(--ink);color:#fff}
@@ -78,13 +78,13 @@ header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:flex-sta
 <div id="misi" hidden></div><div id="stik" hidden><i></i></div>
 <div id="lb"></div><div id="aksi" hidden></div><button class="bl" id="zi" aria-label="Perbesar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button><button class="bl" id="zo" aria-label="Perkecil" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="bl" id="lp" aria-label="Lompat" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="bl" id="mc" aria-label="Nyalakan mic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/><path class="cr" d="M4 4l16 16"/></svg></button><button class="bl" id="sp" aria-label="Sapa warga" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></button><div id="gel" class="an"></div><button id="thp" aria-label="Buka HP" hidden><span></span></button>
 <div id="kabar" role="status" hidden></div><div id="dlg" role="dialog" aria-label="Percakapan" hidden></div>
-<section id="lem" hidden aria-label="Lemari"><h1>Dandani mereka</h1><div class="sg" id="jk"><button data-j="cowo">Cowo</button><button data-j="cewe">Cewe</button></div><input id="nm" maxlength="16" aria-label="Nama karakter"><div class="tb" id="tb"></div><div id="isi"></div><button class="b" id="mulai"></button></section>
+<section id="lem" hidden aria-label="Lemari"><h1>Daftar jadi warga</h1><div class="sg" id="jk"><button data-j="cowo">Cowo</button><button data-j="cewe">Cewe</button></div><input id="nm" maxlength="16" aria-label="Nama kamu" placeholder="Nama panggilanmu" autocomplete="off"><div id="nmx" role="alert" hidden>Isi nama panggilanmu dulu, huruf saja.</div><div class="tb" id="tb"></div><div id="isi"></div><button class="b" id="mulai"></button></section>
 <div id="hp" hidden><div class="ip"><button id="tt">Tutup</button><div class="ly" id="ly"></div></div></div>
 <div id="kam" hidden><button class="b" id="kt">Selesai</button><button id="jp" aria-label="Ambil foto"></button></div>
 <div class="pn" id="pn" hidden></div>
 <script>
 // layar muat: persennya mengikuti unduhan dan pembangunan yang sebenarnya
-(()=>{const V='92af456a',v=V==='VER'+'SI'?'':'?v='+V,F=[['three.core.min.js',381],['three.module.min.js',339],['alat.js'+v,3],['tokoh.js'+v,16],['desa.js'+v,40],['jaring.js'+v,8],['suara.js'+v,5],['main.js'+v,70]],J=F.reduce((a,f)=>a+f[1],0);
+(()=>{const V='f0e17877',v=V==='VER'+'SI'?'':'?v='+V,F=[['three.core.min.js',381],['three.module.min.js',339],['alat.js'+v,3],['tokoh.js'+v,16],['desa.js'+v,40],['jaring.js'+v,8],['suara.js'+v,5],['main.js'+v,70]],J=F.reduce((a,f)=>a+f[1],0);
 let tuju=0,kini=0,buka=null,mati=false;const $=i=>document.getElementById(i),R=document.querySelectorAll('#rm svg');
 const gb=()=>{if(mati)return;if(kini<tuju)kini=Math.min(tuju,kini+Math.max(.6,(tuju-kini)*.12));$('mp').textContent=Math.floor(kini)+'%';$('mb').firstChild.style.transform='scaleX('+kini/100+')';$('mb').setAttribute('aria-valuenow',Math.floor(kini));R.forEach((r,i)=>r.classList.toggle('on',kini>=(i+1)*100/R.length-1));if(kini>=100&&buka){mati=true;setTimeout(()=>{$('muat').classList.add('pergi');setTimeout(()=>$('muat').hidden=true,450);buka()},250);return}setTimeout(gb,16)};gb();
 const m=window.muat=(p,t)=>{if(mati)return;tuju=Math.max(tuju,p);if(t)$('mt').textContent=t};m.selesai=()=>new Promise(r=>{m(100,'Selamat datang');buka=r});
