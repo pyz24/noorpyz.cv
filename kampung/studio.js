@@ -1,7 +1,7 @@
 // Ruang ganti: pilih baju seperti di toko online, karakter berputar di studio foto.
-import {T} from './alat.js?v=488863b7';
-import {Tokoh,siapkanOrang,PILIHAN,AWAL} from './tokoh.js?v=488863b7';
-import {bersih} from './jaring.js?v=488863b7';
+import {T} from './alat.js?v=27431af2';
+import {Tokoh,siapkanOrang,PILIHAN,AWAL} from './tokoh.js?v=27431af2';
+import {bersih as sopan,rapi} from './jaring.js?v=27431af2';
 const TAB=[['rambut','Rambut'],['baju','Atasan'],['celana','Bawahan'],['sepatu','Alas kaki'],['kulit','Kulit'],['hp','HP']],WN={kulit:'kulit',rambut:'wRambut',baju:'wBaju',celana:'wCelana',sepatu:'wSepatu',hp:'wHp'},FOK={rambut:[1.5,1.75],kulit:[1.42,2.1],baju:[1.18,2.9],celana:[.62,3.3],sepatu:[.16,2.1],hp:[1.12,2.6],semua:[.88,5.2]};
 const JW={rambut:'Warna rambut',baju:'Warna',celana:'Warna',sepatu:'Warna',kulit:'Warna kulit',hp:'Warna Ipong 18 Promax'},V=new URL(import.meta.url).search;
 export const lengkapi=g=>({cowo:{...AWAL.cowo,...g?.cowo},cewe:{...AWAL.cewe,...g?.cewe}});
@@ -19,4 +19,4 @@ export async function studio(S,{lapor}={}){await siapkanOrang(lapor);S.gaya=leng
  let W=0,H2=0;const ukur=()=>{const r=kv.getBoundingClientRect();if(r.width===W&&r.height===H2||!r.width)return;W=r.width;H2=r.height;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(W,H2,false);K.aspect=W/H2;K.updateProjectionMatrix()};
  const kp=new T.Vector3(0,1,5.6);let ty=.88,jr=5.6,w0=performance.now(),w=0;const lukis=dt=>{ukur();w+=dt;const[y,j]=FOK[dekat?tab:'semua'],s=Math.max(1,.62/K.aspect),J=j*(dekat?Math.max(1,s*.8):s*1.02),c=jk==='cewe'?.94:1,a=Math.min(1,dt*5);ty+=(y*c-ty)*a;jr+=(J-jr)*a;putar+=(tuju-putar)*Math.min(1,dt*8);const o=O[jk];o.root.rotation.y=putar;o.hp=tab==='hp'&&dekat?1:0;o.gerak(dt,0,w);K.position.set(0,ty+.06*jr*.3,jr);K.lookAt(0,ty,0);R.render(D,K)};
  el.lukis=(n=60)=>{for(let i=0;i<n;i++)lukis(.03)};const putarT=t=>{if(!hidup)return;requestAnimationFrame(putarT);const dt=Math.min(.05,(t-w0)/1000);w0=t;if(dt>0)lukis(dt)};requestAnimationFrame(putarT);await O[jk].siap;el.classList.add('siap');
- return new Promise(ok=>$('mulai').addEventListener('click',()=>{const n=$('nm').value;if(!n.trim()||bersih(n)==='Warga'){$('nmx').hidden=false;$('nm').focus();return}S.jk=jk;S.nama[jk]=bersih(n);S.mulai=true;hidup=false;for(const k in O)O[k].buang();R.dispose();R.forceContextLoss?.();el.remove();ok(S)}))}
+ return new Promise(ok=>$('mulai').addEventListener('click',()=>{const n=$('nm').value,bersih=S.kd?rapi:sopan;if(!n.trim()||bersih(n)==='Warga'){$('nmx').hidden=false;$('nm').focus();return}S.jk=jk;S.nama[jk]=bersih(n);S.mulai=true;hidup=false;for(const k in O)O[k].buang();R.dispose();R.forceContextLoss?.();el.remove();ok(S)}))}

@@ -11,6 +11,8 @@ create table if not exists kampung.warga(
   lihat timestamptz not null default now(),
   dibuat timestamptz not null default now());
 alter table kampung.warga add column if not exists username text;
+alter table kampung.warga add column if not exists kades boolean not null default false;
+alter table kampung.warga add column if not exists sesi text;
 alter table kampung.warga add column if not exists username_ganti timestamptz;
 create unique index if not exists warga_username on kampung.warga(username);
 
@@ -67,32 +69,9 @@ begin
   return u;
 end $$;
 
-create or replace function public.kampung_daftar(p_nama text,p_jk text,p_baju text) returns text language plpgsql security definer set search_path='' as $$
-declare u uuid := auth.uid(); n text; k text;
-begin
-  if u is null then raise exception 'masuk dulu dengan Google' using errcode='28000'; end if;
-  n := left(btrim(regexp_replace(regexp_replace(coalesce(p_nama,''),'[^[:alpha:] ]','','g'),' +',' ','g')),16);
-  if btrim(n)='' or replace(n,' ','') ~* '(anj[ie]ng|bangsat|kontol|memek|ngentot|jancok|tolol|goblok|fuck|bitch|kades|kepaladesa|admin|noorpyz)' then n := 'Warga'; end if;
-  insert into kampung.warga as w(id,username,nama,jk,baju) values(u,kampung.buat_username(n),btrim(n),case when p_jk='cewe' then 'cewe' else 'cowo' end,case when lower(p_baju) ~ '^#[0-9a-f]{6}$' then lower(p_baju) else '#1450d2' end)
-  on conflict(id) do update set nama=excluded.nama,jk=excluded.jk,baju=excluded.baju,lihat=now() returning w.kode into k;
-  return k;
-end $$;
-
 create or replace function public.kampung_hadir(p_ruang text default '') returns void language plpgsql security definer set search_path='' as $$
 begin
   update kampung.warga set lihat=now(),ruang=case when coalesce(p_ruang,'') ~ '^[a-z0-9]{8}$' then p_ruang else '' end where id=kampung.saya();
-end $$;
-
-create or replace function public.kampung_username(p_baru text default null) returns text language plpgsql security definer set search_path='' as $$
-declare u uuid := kampung.saya(); v text := lower(btrim(coalesce(p_baru,''),' @')); w kampung.warga;
-begin
-  select * into w from kampung.warga where id=u for update;
-  if p_baru is null or v=w.username then return w.username; end if;
-  if v !~ '^[a-z0-9_]{3,16}$' then raise exception 'ID harus 3 sampai 16 huruf, angka, atau garis bawah'; end if;
-  if v ~ '(anj[ie]ng|bangsat|kontol|memek|ngentot|jancok|tolol|goblok|fuck|bitch|kades|kepaladesa|admin|noorpyz|sosmed)' then raise exception 'ID itu tidak bisa dipakai'; end if;
-  if w.username_ganti>now()-interval '1 day' then raise exception 'ID hanya bisa diganti sekali sehari'; end if;
-  update kampung.warga set username=v,username_ganti=now() where id=u; return v;
-exception when unique_violation then raise exception 'ID itu sudah dipakai orang lain';
 end $$;
 
 create or replace function public.kampung_teman_username(p_username text) returns table(nama text,hubungan text) language plpgsql security definer set search_path='' as $$
@@ -102,23 +81,6 @@ begin
   if w.id is null then raise exception 'ID itu tidak ditemukan'; end if;
   if w.id=u then raise exception 'itu ID kamu sendiri'; end if;
   return query select w.nama,public.kampung_teman_aksi(w.kode,'tambah');
-end $$;
-
-drop function if exists public.kampung_list(text,int);
-create function public.kampung_list(p_cari text default '',p_lewat int default 0)
-returns table(kode text,username text,nama text,jk text,baju text,saya boolean,online boolean,hubungan text,ruang text,total bigint) language plpgsql stable security definer set search_path='' as $$
-declare u uuid := kampung.saya(); c text := lower(left(btrim(coalesce(p_cari,''),' @'),16));
-begin
-  return query
-  with d as(
-    select w.kode k,w.username us,w.nama n,w.jk j,w.baju bj,w.id=u s,w.lihat>now()-interval '150 seconds' o,w.ruang r,
-      case when bl.a is not null then 'blokir' when t.a is null then '' when t.jadi then 'teman' when t.a=u then 'terkirim' else 'masuk' end h
-    from kampung.warga w
-    left join kampung.teman t on (t.a=u and t.b=w.id) or (t.b=u and t.a=w.id)
-    left join kampung.blokir bl on bl.a=u and bl.b=w.id
-    where not exists(select 1 from kampung.blokir x where x.a=w.id and x.b=u) and (c='' or position(c in lower(w.nama))>0 or position(c in w.username)>0))
-  select d.k,d.us,d.n,d.j,d.bj,d.s,d.o,d.h,case when d.h='teman' and d.o and d.r<>'' then d.r end,count(*) over()
-  from d order by d.s desc,(d.h='masuk') desc,(d.h='teman') desc,d.o desc,lower(d.n),d.k limit 30 offset greatest(0,least(coalesce(p_lewat,0),5000));
 end $$;
 
 create or replace function public.kampung_teman_aksi(p_kode text,p_aksi text) returns text language plpgsql security definer set search_path='' as $$
@@ -210,14 +172,6 @@ begin
   insert into kampung.ramai(dari,ruang,isi) values(u,r,s) returning id into i; return i;
 end $$;
 
-create or replace function public.kampung_ramai_baca(p_ruang text default '') returns table(id bigint,kode text,saya boolean,nama text,isi text,waktu timestamptz) language plpgsql stable security definer set search_path='' as $$
-declare u uuid := kampung.saya();
-begin
-  return query select q.id,w.kode,q.dari=u,w.nama,q.isi,q.dibuat from(
-    select * from kampung.ramai x where x.ruang=coalesce(p_ruang,'') and x.dibuat>now()-interval '7 days'
-      and not exists(select 1 from kampung.blokir b where (b.a=u and b.b=x.dari) or (b.a=x.dari and b.b=u))
-    order by x.id desc limit 60) q join kampung.warga w on w.id=q.dari order by q.id;
-end $$;
 
 -- profil: umur dan foto hanya terlihat oleh diri sendiri, teman, dan orang yang dikirimi permintaan
 create table if not exists kampung.profil(
@@ -231,41 +185,115 @@ revoke all on kampung.profil from public,anon,authenticated;
 create or replace function kampung.boleh_lihat(u uuid,v uuid) returns boolean language sql stable security definer set search_path='' as $$
 select u=v or exists(select 1 from kampung.teman t where (t.a=v and t.b=u) or (t.a=u and t.b=v and t.jadi)) $$;
 
-create or replace function public.kampung_profil(p_kode text default null) returns table(kode text,username text,nama text,jk text,baju text,umur int,foto text,boleh boolean,online boolean,hubungan text,sejak timestamptz) language plpgsql stable security definer set search_path='' as $$
-declare u uuid := kampung.saya();
-begin
-  return query select w.kode,w.username,w.nama,w.jk,w.baju,case when l.b then p.umur end,case when l.b then p.foto end,l.b,w.lihat>now()-interval '150 seconds',
-    case when w.id=u then '' when bl.a is not null then 'blokir' when t.a is null then '' when t.jadi then 'teman' when t.a=u then 'terkirim' else 'masuk' end,w.dibuat
-  from kampung.warga w cross join lateral(select kampung.boleh_lihat(u,w.id) b) l
-  left join kampung.profil p on p.id=w.id
-  left join kampung.teman t on (t.a=u and t.b=w.id) or (t.b=u and t.a=w.id)
-  left join kampung.blokir bl on bl.a=u and bl.b=w.id
-  where case when p_kode is null then w.id=u else w.kode=p_kode end and not exists(select 1 from kampung.blokir x where x.a=w.id and x.b=u);
-end $$;
-
-create or replace function public.kampung_profil_simpan(p_username text,p_umur int,p_foto text default null) returns text language plpgsql security definer set search_path='' as $$
-declare u uuid := kampung.saya(); v text;
-begin
-  if p_umur is null or p_umur<13 then raise exception 'Kampung SOSMED untuk umur 13 tahun ke atas'; end if;
-  if p_umur>99 then raise exception 'umurnya tidak masuk akal'; end if;
-  if p_foto<>'' and (char_length(p_foto)>65000 or p_foto !~ '^data:image/jpeg;base64,[A-Za-z0-9+/]+=*$') then raise exception 'foto itu tidak bisa dipakai'; end if;
-  if exists(select 1 from kampung.profil p where p.id=u and p.ubah>now()-interval '3 seconds') then raise exception 'pelan-pelan, tunggu sebentar'; end if;
-  v := public.kampung_username(coalesce(p_username,''));
-  insert into kampung.profil as p(id,umur,foto) values(u,p_umur,nullif(p_foto,''))
-  on conflict(id) do update set umur=excluded.umur,foto=case when p_foto is null then p.foto else excluded.foto end,ubah=now();
-  return v;
-end $$;
-
 create or replace function public.kampung_foto(p_kode text[]) returns table(kode text,foto text) language plpgsql stable security definer set search_path='' as $$
 declare u uuid := kampung.saya();
 begin
   return query select w.kode,p.foto from kampung.warga w join kampung.profil p on p.id=w.id where w.kode=any(p_kode[1:40]) and p.foto is not null and kampung.boleh_lihat(u,w.id);
 end $$;
-revoke all on function public.kampung_profil(text),public.kampung_profil_simpan(text,int,text),public.kampung_foto(text[]) from public,anon;
-grant execute on function public.kampung_profil(text),public.kampung_profil_simpan(text,int,text),public.kampung_foto(text[]) to authenticated;
+-- nama karakter: huruf dan spasi saja. Nama resmi kampung hanya untuk Kepala Desa. Kosong berarti tidak boleh
+create or replace function kampung.nama_sah(p_nama text,p_kades boolean) returns text language plpgsql immutable set search_path='' as $$
+declare n text := btrim(left(btrim(regexp_replace(regexp_replace(coalesce(p_nama,''),'[^[:alpha:] ]','','g'),' +',' ','g')),16)); r text := replace(n,' ','');
+begin
+if r='' or r ~* '(anj[ie]ng|bangsat|kontol|memek|ngentot|jancok|babi|tolol|goblok|fuck|bitch)' or (not p_kades and r ~* '(kades|kepaladesa|kepalakampung|admin|noorpyz)') then return ''; end if;
+return n;
+end $$;
+
+create or replace function public.kampung_daftar(p_nama text,p_jk text,p_baju text) returns text language plpgsql security definer set search_path='' as $$
+declare u uuid := auth.uid(); n text; k text;
+begin
+if u is null then raise exception 'masuk dulu dengan Google' using errcode='28000'; end if;
+n := coalesce(nullif(kampung.nama_sah(p_nama,exists(select 1 from kampung.warga w where w.id=u and w.kades)),''),'Warga');
+insert into kampung.warga as w(id,username,nama,jk,baju) values(u,kampung.buat_username(n),n,case when p_jk='cewe' then 'cewe' else 'cowo' end,case when lower(p_baju) ~ '^#[0-9a-f]{6}$' then lower(p_baju) else '#1450d2' end)
+on conflict(id) do update set nama=case when excluded.nama='Warga' then w.nama else excluded.nama end,jk=excluded.jk,baju=excluded.baju,lihat=now() returning w.kode into k;
+return k;
+end $$;
+
+create or replace function public.kampung_username(p_baru text default null) returns text language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.saya(); v text := lower(btrim(coalesce(p_baru,''),' @')); w kampung.warga;
+begin
+select * into w from kampung.warga where id=u for update;
+if p_baru is null or v=w.username then return w.username; end if;
+if v !~ '^[a-z0-9_]{3,16}$' then raise exception 'username harus 3 sampai 16 huruf, angka, atau garis bawah'; end if;
+if v ~ '(anj[ie]ng|bangsat|kontol|memek|ngentot|jancok|tolol|goblok|fuck|bitch)' then raise exception 'username itu tidak bisa dipakai'; end if;
+if not w.kades then
+if v ~ '(kades|kepaladesa|kepalakampung|admin|noorpyz|sosmed)' then raise exception 'username itu khusus pengurus kampung, coba yang lain'; end if;
+if w.username_ganti>now()-interval '1 day' then raise exception 'username hanya bisa diganti sekali sehari'; end if;
+end if;
+update kampung.warga set username=v,username_ganti=now() where id=u; return v;
+exception when unique_violation then raise exception 'username itu sudah dipakai orang lain';
+end $$;
+
+drop function if exists public.kampung_list(text,int);
+create function public.kampung_list(p_cari text default '',p_lewat int default 0)
+returns table(kode text,username text,nama text,jk text,baju text,saya boolean,online boolean,hubungan text,ruang text,total bigint,kades boolean) language plpgsql stable security definer set search_path='' as $$
+declare u uuid := kampung.saya(); c text := lower(left(btrim(coalesce(p_cari,''),' @'),16));
+begin
+return query
+with d as(
+select w.kode k,w.username us,w.nama n,w.jk j,w.baju bj,w.id=u s,w.lihat>now()-interval '150 seconds' o,w.ruang r,w.kades kd,
+case when bl.a is not null then 'blokir' when t.a is null then '' when t.jadi then 'teman' when t.a=u then 'terkirim' else 'masuk' end h
+from kampung.warga w
+left join kampung.teman t on (t.a=u and t.b=w.id) or (t.b=u and t.a=w.id)
+left join kampung.blokir bl on bl.a=u and bl.b=w.id
+where not exists(select 1 from kampung.blokir x where x.a=w.id and x.b=u) and (c='' or position(c in lower(w.nama))>0 or position(c in w.username)>0))
+select d.k,d.us,d.n,d.j,d.bj,d.s,d.o,d.h,case when d.h='teman' and d.o and d.r<>'' then d.r end,count(*) over(),d.kd
+from d order by d.s desc,(d.h='masuk') desc,(d.h='teman') desc,d.kd desc,d.o desc,lower(d.n),d.k limit 30 offset greatest(0,least(coalesce(p_lewat,0),5000));
+end $$;
+
+drop function if exists public.kampung_ramai_baca(text);
+create function public.kampung_ramai_baca(p_ruang text default '') returns table(id bigint,kode text,saya boolean,nama text,isi text,waktu timestamptz,kades boolean) language plpgsql stable security definer set search_path='' as $$
+declare u uuid := kampung.saya();
+begin
+return query select q.id,w.kode,q.dari=u,w.nama,q.isi,q.dibuat,w.kades from(
+select * from kampung.ramai x where x.ruang=coalesce(p_ruang,'') and x.dibuat>now()-interval '7 days'
+and not exists(select 1 from kampung.blokir b where (b.a=u and b.b=x.dari) or (b.a=x.dari and b.b=u))
+order by x.id desc limit 60) q join kampung.warga w on w.id=q.dari order by q.id;
+end $$;
+
+drop function if exists public.kampung_profil(text);
+create function public.kampung_profil(p_kode text default null) returns table(kode text,username text,nama text,jk text,baju text,umur int,foto text,boleh boolean,online boolean,hubungan text,sejak timestamptz,kades boolean) language plpgsql stable security definer set search_path='' as $$
+declare u uuid := kampung.saya();
+begin
+return query select w.kode,w.username,w.nama,w.jk,w.baju,case when l.b then p.umur end,case when l.b then p.foto end,l.b,w.lihat>now()-interval '150 seconds',
+case when w.id=u then '' when bl.a is not null then 'blokir' when t.a is null then '' when t.jadi then 'teman' when t.a=u then 'terkirim' else 'masuk' end,w.dibuat,w.kades
+from kampung.warga w cross join lateral(select kampung.boleh_lihat(u,w.id) b) l
+left join kampung.profil p on p.id=w.id
+left join kampung.teman t on (t.a=u and t.b=w.id) or (t.b=u and t.a=w.id)
+left join kampung.blokir bl on bl.a=u and bl.b=w.id
+where case when p_kode is null then w.id=u else w.kode=p_kode end and not exists(select 1 from kampung.blokir x where x.a=w.id and x.b=u);
+end $$;
+
+drop function if exists public.kampung_profil_simpan(text,int,text);
+drop function if exists public.kampung_profil_simpan(text,int,text,text);
+create function public.kampung_profil_simpan(p_username text,p_umur int,p_foto text default null,p_nama text default null) returns text language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.saya(); v text; n text;
+begin
+if p_umur is null or p_umur<13 then raise exception 'Kampung SOSMED untuk umur 13 tahun ke atas'; end if;
+if p_umur>99 then raise exception 'umurnya tidak masuk akal'; end if;
+if p_foto<>'' and (char_length(p_foto)>65000 or p_foto !~ '^data:image/jpeg;base64,[A-Za-z0-9+/]+=*$') then raise exception 'foto itu tidak bisa dipakai'; end if;
+if exists(select 1 from kampung.profil p where p.id=u and p.ubah>now()-interval '3 seconds') then raise exception 'pelan-pelan, tunggu sebentar'; end if;
+if p_nama is not null then
+n := kampung.nama_sah(p_nama,(select w.kades from kampung.warga w where w.id=u));
+if n='' then raise exception 'nama itu tidak bisa dipakai, coba yang lain'; end if;
+update kampung.warga set nama=n where id=u;
+end if;
+v := public.kampung_username(coalesce(p_username,''));
+insert into kampung.profil as p(id,umur,foto) values(u,p_umur,nullif(p_foto,''))
+on conflict(id) do update set umur=excluded.umur,foto=case when p_foto is null then p.foto else excluded.foto end,ubah=now();
+return v;
+end $$;
+
+-- nomor sesi Kepala Desa yang sedang bermain, supaya gelarnya tidak bisa ditiru pemain lain
+create or replace function public.kampung_pimpin(p_sesi text default null) returns text[] language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.saya();
+begin
+if p_sesi ~ '^[a-z0-9]{9}$' then update kampung.warga w set sesi=p_sesi,lihat=now() where w.id=u and w.kades; end if;
+return coalesce((select array_agg(w.sesi) from kampung.warga w where w.kades and w.sesi is not null and w.lihat>now()-interval '150 seconds'),'{}');
+end $$;
+revoke all on function public.kampung_pimpin(text),public.kampung_profil(text),public.kampung_profil_simpan(text,int,text,text),public.kampung_foto(text[]) from public,anon;
+grant execute on function public.kampung_pimpin(text),public.kampung_profil(text),public.kampung_profil_simpan(text,int,text,text),public.kampung_foto(text[]) to authenticated;
 
 -- dana kampung: kas bersama dari hasil sawit, dipakai Kepala Desa untuk pembangunan dan bansos
-alter table kampung.warga add column if not exists kades boolean not null default false;
 create table if not exists kampung.dana(id int primary key default 1 check(id=1),saldo bigint not null default 0 check(saldo>=0),masuk bigint not null default 0);
 insert into kampung.dana(id) values(1) on conflict do nothing;
 create table if not exists kampung.dana_catat(id bigint generated always as identity primary key,oleh uuid references kampung.warga(id) on delete set null,jenis text not null,ket text not null default '',jumlah bigint not null,dibuat timestamptz not null default now());
