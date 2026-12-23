@@ -1,15 +1,15 @@
-import {T,Tumpuk,TANAHLIAT,bola,tabung} from './alat.js?v=07cbf0bd';
-import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=07cbf0bd';
-import {studio} from './studio.js?v=07cbf0bd';
-import {buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LUBANG,MEJA,MOBIL,WMOBIL,LAYAR,JALAN,LAHAN,HALANG_CABANG,buatCabang,buatMobil,bibitSawit} from './desa.js?v=07cbf0bd';
-import {Jaring,SAPAAN,bersih,tandaKades,sahKades,USAHA} from './jaring.js?v=07cbf0bd';
-import {Suara} from './suara.js?v=07cbf0bd';
-import {Film} from './film.js?v=07cbf0bd';
-import {Akun} from './akun.js?v=07cbf0bd';
-import {Alam} from './hewan.js?v=07cbf0bd';
-import {Obrolan} from './obrolan.js?v=07cbf0bd';
-import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=07cbf0bd';
-import {Jajan,minuman} from './jajan.js?v=07cbf0bd';
+import {T,Tumpuk,TANAHLIAT,bola,tabung} from './alat.js?v=7ac9cee2';
+import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=7ac9cee2';
+import {studio} from './studio.js?v=7ac9cee2';
+import {buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LUBANG,MEJA,MOBIL,WMOBIL,LAYAR,JALAN,LAHAN,HALANG_CABANG,buatCabang,buatMobil,bibitSawit} from './desa.js?v=7ac9cee2';
+import {Jaring,SAPAAN,bersih,tandaKades,sahKades,USAHA} from './jaring.js?v=7ac9cee2';
+import {Suara} from './suara.js?v=7ac9cee2';
+import {Film} from './film.js?v=7ac9cee2';
+import {Akun} from './akun.js?v=7ac9cee2';
+import {Alam} from './hewan.js?v=7ac9cee2';
+import {Obrolan} from './obrolan.js?v=7ac9cee2';
+import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=7ac9cee2';
+import {Jajan,minuman} from './jajan.js?v=7ac9cee2';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),UJI=location.search.includes('uji'),LAIN={cowo:'cewe',cewe:'cowo'};
 // ---- simpanan
 const KUNCI='kampung3d';let S={jk:'cowo',nama:{cowo:'',cewe:''},gaya:structuredClone(AWAL),uang:0,like:10,kenyang:80,hari:1,jam:.12,kerja:0,foto:[],pos:{},online:null,tunai:0,menara:0,rumah:{},mobil:[],parkir:null,sawit:0,salam:0,wid:'',izin:{},usaha:{},setor:0,tahap:0,mulai:false};
@@ -80,7 +80,7 @@ const letak=()=>{naik=false;duduk=null;for(const j in O)O[j].duduk=0;pasangMobil
 // ---- cerita
 const mintaNikah=()=>{mode='panel';hud();const l=LAIN[S.jk];panel(`<h2>Adakan pernikahan</h2><p>Tulis nama pasanganmu. Karakternya memakai dandanan ${l==='cewe'?'cewe':'cowo'} di lemarimu.</p><input id="np" class="in" maxlength="16" aria-label="Nama pasangan" value="${esc(S.nama[l])}"><div class="bw"><button class="b" data-a="nikah">Mulai</button><button class="b w" data-a="tutup">Nanti dulu</button></div>`)};
 async function nikah(){mode='nikah';dia().root.visible=true;hud();for(const j in O)O[j].dandan(S.gaya[j],true);vy=0;tapak=true;O.cowo.root.position.set(.62,.33,-29.6);O.cewe.root.position.set(-.62,.33,-29.6);for(const j in O){O[j].root.rotation.y=0;O[j].lambai=3}KF.visible=true;yaw=0;S.tahap=5;simpan();
- setTimeout(()=>{panel(`<h2>Sah!</h2><p>${esc(S.nama.cowo)} dan ${esc(S.nama.cewe)} resmi menikah di Kampung Noorpyz.</p><div class="bw"><a class="b" href="https://noorpyz.cv/undangan/#mulai=${encodeURIComponent(S.nama.cewe).replace(/\./g,'%2E')}.${encodeURIComponent(S.nama.cowo).replace(/\./g,'%2E')}">Buat undangan</a><button class="b w" data-a="lanjut">Lanjut main</button></div>`)},UJI?0:3200)}
+ setTimeout(()=>{panel(`<h2>Sah!</h2><p>${esc(S.nama.cowo)} dan ${esc(S.nama.cewe)} resmi menikah di Kampung SOSMED.</p><div class="bw"><a class="b" href="https://noorpyz.cv/undangan/#mulai=${encodeURIComponent(S.nama.cewe).replace(/\./g,'%2E')}.${encodeURIComponent(S.nama.cowo).replace(/\./g,'%2E')}">Buat undangan</a><button class="b w" data-a="lanjut">Lanjut main</button></div>`)},UJI?0:3200)}
 const panel=h=>{$('pn').innerHTML=h;$('pn').hidden=false},tutup=()=>{$('pn').hidden=true;beli=-1;lihat=null;mode='main';hud()};
 const WD=['#fff3d6','#ffffff','#ffd9c9','#cfe8dc','#cfdcf5','#ffe58a'],WG=['#d8693f','#8f3b26','#4f8fd6','#3f8f63','#5a4a7a','#3a4254'];
 const jualRumah=i=>{beli=i;const r=RUMAH[i];mode='panel';hud();panel(`<h2>${r.n}</h2><p>Harganya <b>${rp(r.h)}</b>. Uangmu ${rp(S.uang)}.${S.uang<r.h?` Kerja ${Math.ceil((r.h-S.uang)/UPAH)} kali lagi, uangnya cukup.`:''}</p><div class="bw"><button class="b" data-a="beli"${S.uang<r.h?' disabled':''}>Beli rumah</button><button class="b w" data-a="tutup">Nanti dulu</button></div>`)};
@@ -95,7 +95,7 @@ $('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  if(a==='nikah'){const n=bersih($('np').value);if(!$('np').value.trim()||n==='Warga'){kabar('Tulis nama pasanganmu dulu');$('np').focus();return}S.nama[LAIN[S.jk]]=n;$('pn').hidden=true;nikah();return}
  if(a==='onya'||a==='onno'){S.online=a==='onya';tutup();if(S.online)jaring.mulai();return}
  if(a==='unggah'){const d=fotoT.dekat;S.foto=[{u:fotoT.u,d:NT[d]||'Jalan kampung',l:fotoT.l},...S.foto].slice(0,3);S.pos[d]=S.hari;S.like+=fotoT.l;tutup();kabar(`Fotomu terunggah. Dapat ${fotoT.l} hati`,3200);return}
- if(a==='unduh'){const l=document.createElement('a');l.href=fotoT.full;l.download='kampung-noorpyz.jpg';l.click();return}
+ if(a==='unduh'){const l=document.createElement('a');l.href=fotoT.full;l.download='kampung-sosmed.jpg';l.click();return}
  if(a==='lanjut'){KF.visible=false;for(const j in O)O[j].dandan(S.gaya[j],false);saya().root.position.set(-.7,0,-23.5);dia().root.position.set(.7,0,-23.5);dia().root.visible=false;yaw=Math.PI;tutup();return}if(!r)return;
  if(a==='beli'&&S.uang>=r.h){S.uang-=r.h;S.rumah[r.id]=[...RW[beli]];simpan();kabar(`${r.n} sekarang milikmu!`,3400);saya().lambai=1.6;catRumah(beli)}
  if(b.dataset.d||b.dataset.g){const p=S.rumah[r.id];if(b.dataset.d)p[0]=b.dataset.d;else p[1]=b.dataset.g;pasangRumah(beli);catRumah(beli)}});
@@ -127,7 +127,7 @@ const terimaIzin=async(j,s)=>{const m=String(s).match(/[A-Za-z0-9+/]{80,90}={0,2
 const aksiUsaha=async v=>{const[a,j]=v.split(':'),u=US[j];if(a==='beli'&&(S.izin[j]||kades)&&S.uang>=u.h){S.uang-=u.h;S.usaha[j]=0;const pm=[...LW.values()].find(w=>w.kades);if(pm)jaring.kirim({t:'b',ke:pm.id,u:j});tutup();tataLahan();if(jaring.siap)jaring.hai(0);saya().lambai=1.6;kabar(`Cabang ${u.n} resmi dibuka! Kamu pemiliknya.`,4200)}
  if(a==='buka'&&S.usaha[j]!==S.hari){S.usaha[j]=S.hari;const n=Math.round((u.a+Math.random()*(u.b-u.a))/5000)*5000,k=j==='showroom'?2+(Math.random()*3|0):30+(Math.random()*50|0);S.uang+=n;saya().lambai=1.2;hud();panel(`<h2>Laku!</h2><p>Terjual ${k} ${u.t}. Untung bersihmu <b>${rp(n)}</b>.</p><div class="bw"><button class="b" data-a="tutup">Mantap</button></div>`)}
  if(a==='minta'){const pm=[...LW.values()].find(w=>w.kades);if(!pm)return cabang(j);jaring.kirim({t:'z',ke:pm.id,u:j,w:S.wid});tutup();kabar('Permintaan terkirim. Tunggu jawaban Pak Afis.',3600)}
- if(a==='chat'){const t=`Halo Pak Afis, saya ${bersih(nSaya())}. Saya mau buka cabang ${u.n} di Kampung Noorpyz. Kode permintaan: ${j}-${S.wid}`,ok=await salinTeks(t);panel(`<h2>Chat Pak Afis</h2><p>${ok?'Pesan ini sudah tersalin. Tempel di chat Instagram Pak Afis.':'Salin pesan ini, lalu kirim ke Instagram Pak Afis.'}</p><p class="ks" style="background:#eef2fb;user-select:text;-webkit-user-select:text">${esc(t)}</p><div class="bw"><a class="b" href="https://www.instagram.com/noorpyz" target="_blank" rel="noopener">Buka Instagram</a><button class="b w" data-us="lihat:${j}">Kembali</button></div>${KP}`)}
+ if(a==='chat'){const t=`Halo Pak Afis, saya ${bersih(nSaya())}. Saya mau buka cabang ${u.n} di Kampung SOSMED. Kode permintaan: ${j}-${S.wid}`,ok=await salinTeks(t);panel(`<h2>Chat Pak Afis</h2><p>${ok?'Pesan ini sudah tersalin. Tempel di chat Instagram Pak Afis.':'Salin pesan ini, lalu kirim ke Instagram Pak Afis.'}</p><p class="ks" style="background:#eef2fb;user-select:text;-webkit-user-select:text">${esc(t)}</p><div class="bw"><a class="b" href="https://www.instagram.com/noorpyz" target="_blank" rel="noopener">Buka Instagram</a><button class="b w" data-us="lihat:${j}">Kembali</button></div>${KP}`)}
  if(a==='lihat')cabang(j);if(a==='kode'){const v=$('kz').value;if(await terimaIzin(j,v)){cabang(j);kabar('Izin diterima!')}else kabar('Kode izin tidak cocok. Pastikan kodenya untuk karakter dan usaha ini.',3600)}};
 const setoran=()=>{S.setor=S.hari;S.uang+=1e6;hud();kabar(`Setoran semua usahamu ${rp(1e6)}`,3400)};
 // sisi pemilik: setujui permintaan yang masuk
@@ -175,7 +175,7 @@ $('ly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  if(p==='usaha')hal('Usaha',halUsaha());if(p==='buatizin'){const q=$('ki').value.match(/(kafe|angkringan|showroom)-([a-z0-9]{9})/);if(!q)$('kih').textContent='Kode permintaannya tidak ditemukan di pesan itu.';else buatIzin(q[1],q[2]).then(s=>{$('kih').textContent=s;salinTeks(s).then(ok=>{b.textContent=ok?'Kode tersalin, kirim ke warga':'Salin kode di bawah'})})}
  if(p==='mobil')hal('Mobil',(S.mobil.map((c,i)=>`<div class="ks"><b>${MOBIL[c.j].n}</b><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${c.w};vertical-align:-2px;box-shadow:0 0 0 1px #0003"></span> Milikmu<button class="b" data-pm="${i}">Panggil ke sini</button></div>`).join('')||'<p style="margin-bottom:12px">Kamu belum punya mobil.</p>')+MOBIL.map(c=>`<div class="ks"><b>${c.n}</b>${rp(c.h)}</div>`).join('')+'<button class="b" data-k="showroom" style="width:100%">Ke showroom</button>');
  if(b.dataset.pm){tutupHp();panggilMobil(+b.dataset.pm);kabar('Mobilmu sudah di sini')}
- if(p==='teman')hal('Teman',halTeman());if(p==='buatruang'){gantiRuang(kodeBaru());hal('Teman',halTeman())}if(p==='keluarruang'){suara.keluar();gantiRuang('');hal('Teman',halTeman())}if(p==='masukkode'){const k=rapiKode($('kr').value);if(k){gantiRuang(k);hal('Teman',halTeman())}else{$('kr').focus();$('kre').hidden=false}}if(p==='salin'){const u='https://noorpyz.cv/kampung/#ruang='+jaring.kode;(navigator.share&&matchMedia('(pointer:coarse)').matches?navigator.share({title:'Kampung Noorpyz',text:'Main bareng di Kampung Noorpyz, yuk.',url:u}):navigator.clipboard.writeText(u).then(()=>{b.textContent='Link tersalin'})).catch(()=>{})}if(p==='mic'){tutupHp();klikMic()}
+ if(p==='teman')hal('Teman',halTeman());if(p==='buatruang'){gantiRuang(kodeBaru());hal('Teman',halTeman())}if(p==='keluarruang'){suara.keluar();gantiRuang('');hal('Teman',halTeman())}if(p==='masukkode'){const k=rapiKode($('kr').value);if(k){gantiRuang(k);hal('Teman',halTeman())}else{$('kr').focus();$('kre').hidden=false}}if(p==='salin'){const u='https://noorpyz.cv/kampung/#ruang='+jaring.kode;(navigator.share&&matchMedia('(pointer:coarse)').matches?navigator.share({title:'Kampung SOSMED',text:'Main bareng di Kampung SOSMED, yuk.',url:u}):navigator.clipboard.writeText(u).then(()=>{b.textContent='Link tersalin'})).catch(()=>{})}if(p==='mic'){tutupHp();klikMic()}
  if(b.dataset.k){turun();bangun();const i=b.dataset.k,t=TITIK[i];saya().root.position.set(t[0],0,t[1]);tabrak(saya().root.position,.4);if(ikut){dia().root.position.set(t[0]+1.2,0,t[1]+.6);tabrak(dia().root.position,.4)}const w=TEMPAT[i]||LAHAN[i.slice(3)];yaw=i==='gapura'||i==='taman'?0:Math.atan2(t[0]-w[0],t[1]-w[1]);saya().root.rotation.y=yaw;tutupHp()}
  if(p==='lemari'){$('hp').hidden=true;saya().hp=0;bukaLemari()}
  if(p==='kamera'){$('hp').hidden=true;mode='foto';mataku=false;pit=.3;fotoYaw=0;const s=saya().root;if(ikut){const r=s.rotation.y;dia().root.position.set(s.position.x+Math.cos(r)*.85,0,s.position.z-Math.sin(r)*.85);dia().root.rotation.y=r}$('kam').hidden=false;ukur();hud()}

@@ -1,6 +1,6 @@
 // Karakter realistis. Bentuk tubuh, baju, dan rambut dari MakeHuman (CC0), diolah ulang; kain, sablon, sarung, hoodie, hijab, dan peci dibuat sendiri.
-import {T,kotakB,Tumpuk,KILAP} from './alat.js?v=07cbf0bd';
-import {poseAksi} from './aksi.js?v=07cbf0bd';
+import {T,kotakB,Tumpuk,KILAP} from './alat.js?v=7ac9cee2';
+import {poseAksi} from './aksi.js?v=7ac9cee2';
 const PI=Math.PI,JALUR=new URL('./orang/',import.meta.url).href,VQ=new URL(import.meta.url).search;
 export const PILIHAN={
  kulit:['#ffe0c4','#f6cfae','#e9b48a','#c98d62','#9a6440','#6d4329'],
