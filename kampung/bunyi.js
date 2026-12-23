@@ -4,7 +4,9 @@ const nada=n=>440*2**((n-69)/12);
 export class Bunyi{
  // rekaman pendek: dimuat sekali, lalu diputar ulang
  async muat(...L){if(!this.c)return;this.R??={};for(const n of L)if(!this.R[n]){this.R[n]=1;try{const d=await(await fetch(`suara/${n}.mp3`+new URL(import.meta.url).search)).arrayBuffer();this.R[n]=await new Promise((y,t)=>this.c.decodeAudioData(d,y,t))}catch{delete this.R[n]}}}
- rekaman(n,v){const q=this.R?.[n];if(!q||q===1){this.muat(n).then(()=>this.R?.[n]&&this.rekaman(n,v));return}const c=this.c,s=c.createBufferSource(),g=c.createGain();s.buffer=q;g.gain.value=v*this.kv;s.connect(g);g.connect(this.efek);s.start()}
+ rekaman(n,v){const q=this.R?.[n];if(!q||q===1){this.muat(n).then(()=>this.R?.[n]&&this.rekaman(n,v));return}const c=this.c,s=c.createBufferSource(),g=c.createGain();s.buffer=q;g.gain.value=v*this.kv;s.connect(g);g.connect(this.efek);s.start();return{s,g}}
+ // rekaman panjang yang mengikuti tokohnya dan berhenti saat gayanya berhenti
+ ikuti(n,o,keras){if(!this.c||!this.set.suara)return;const a=o.aksi,X={o,a,keras};(this.PJ??=[]).push(X);const main=()=>{if(o.aksi!==a)return;const q=this.R?.[n];if(!q||q===1)return;const c=this.c,s=c.createBufferSource(),g=c.createGain();s.buffer=q;g.gain.value=0;s.connect(g);g.connect(this.efek);s.start(0,Math.min(q.duration-.1,a.t));X.s=s;X.g=g};this.R?.[n]&&this.R[n]!==1?main():this.muat(n).then(main)}
  // suara mulut tiruan: gelombang gergaji lewat dua saringan huruf hidup
  mulut(f,f2,d,v,o={}){const c=this.c,t=c.currentTime+(o.tunda||0),s=c.createOscillator(),g=c.createGain();s.type='sawtooth';s.frequency.setValueAtTime(f,t);s.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*this.kv*1.35,t+(o.naik||.02));g.gain.exponentialRampToValueAtTime(.0001,t+d);for(const[a,q,w]of o.h||[[750,7,1],[1250,8,.6],[2600,8,.2]]){const F=c.createBiquadFilter(),k=c.createGain();F.type='bandpass';F.frequency.value=a;F.Q.value=q;k.gain.value=w;s.connect(F);F.connect(k);k.connect(g)}g.connect(this.efek);s.start(t);s.stop(t+d+.05)}
  constructor(set){this.kv=1;this.set={musik:1,suara:1,...set};this.t={}}
@@ -70,6 +72,7 @@ export class Bunyi{
  // dipanggil tiap gambar. q: {malam, air, laut, dalam, laju, kendaraan('', 'mobil', 'motor'), goreng, jam, basah}
  gerak(dt,q){const c=this.c;if(!c||c.state!=='running')return;const t=c.currentTime,ke=(p,v,k=.25)=>p.setTargetAtTime(v,t,k),L=q.dalam?.28:1;
   ke(this.air.G.gain,.16*q.air*L);ke(this.gemericik.G.gain,.045*q.air*L);ke(this.ombak.G.gain,.30*q.laut*(.55+.45*Math.sin(t*.52))*L,.5);ke(this.angin.G.gain,(.020+.014*Math.sin(t*.21))*L,.6);ke(this.goreng.G.gain,q.goreng?.075:0,.08);
+  if(this.PJ?.length)this.PJ=this.PJ.filter(x=>{const y=x.o.aksi===x.a;if(x.g)ke(x.g.gain,y?x.keras(x.o):0,.08);if(!y&&x.s)x.s.stop(t+.4);return y});
   const M=this.mesin,v=Math.abs(q.laju);if(q.kendaraan){const mt=q.kendaraan==='motor',gigi=v<5?0:v<10?1:2,u=gigi===0?v/5:gigi===1?(v-5)/5:(v-10)/10,f=(mt?52:31)*(1+.85*Math.min(1.2,u)+(v>.4?.25:0)+gigi*.12);for(const[o,k]of M.o)ke(o.frequency,f*k*(1+.012*Math.sin(t*37)),.07);ke(M.F.frequency,(mt?420:230)+v*(mt?75:42),.1);ke(M.G.gain,(mt?.085:.10)+Math.min(.09,v*.007),.1);ke(this.gulir.G.gain,mt?0:Math.min(.12,v*.008),.2)}else{ke(M.G.gain,0,.12);ke(this.gulir.G.gain,0,.15)}
   this.w=(this.w||0)+dt;if(this.set.suara&&this.w>(this.wb||0)){this.wb=this.w+(q.malam>.5?.55+acak()*.5:1.1+acak()*4.2);q.malam>.5?this.jangkrik(L):this.burung(L,q.jam)}
   if(this.set.musik)while(this.bar<t+1.2)this.birama(q.malam);else this.bar=t+.3}

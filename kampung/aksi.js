@@ -2,7 +2,7 @@
 export const AKSI=[
  {id:'tangkap',n:'Tangkap',d:.95},{id:'pukul',n:'Pukul',d:.42},{id:'salaman',n:'Salaman',d:2.1},
  {id:'ketawa',n:'Ketawa',d:3,kata:'Wkwkwkwk!',gaya:1},{id:'hidup',n:'Hidup Jokowi',d:2.8,kata:'Hidup Jokowi!',gaya:1},{id:'tepuk',n:'Tepuk tangan',d:2.4,kata:'Prok prok prok!',gaya:1},{id:'hormat',n:'Hormat',d:2.2,kata:'Siap!',gaya:1},{id:'kaget',n:'Kaget',d:1.9,kata:'Ehh kaget!',gaya:1},{id:'nangis',n:'Nangis',d:3,kata:'Huhuhu…',gaya:1},
- {id:'kena',d:.8,kata:'Aduh!'}];
+ {id:'kena',d:.8,kata:'Aduh!'},{id:'bacot',n:'Bacot',d:21.3,kata:'Bla bla bla bla…',gaya:1}];
 export const nomor=id=>AKSI.findIndex(a=>a.id===id);
 export const mulaiAksi=(o,id)=>{const a=AKSI[nomor(id)];o.joget=o.lambai=0;if(id==='pukul')o.kiri=!o.kiri;o.aksi={id,t:0,d:a.d};mulaiAksi.bunyi?.(o,id)};
 const halus=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},S=Math.sin;
@@ -17,6 +17,7 @@ export function poseAksi(o,k,dt){const a=o.aksi;a.t+=dt;if(a.t>=a.d){o.aksi=null
  if(a.id==='tepuk'){const p=.5+.5*S(t*19);for(const s of['L','R'])L(s,-.62,.12+.32*p,-.12*(1-p),-1.18,.3+.22*p,.1);k('kepala',.06,.08*S(t*3));return 0}
  if(a.id==='hormat'){L('R',-1.32,-.2,-.92,-2.3,.55,.05);L('L',0,0,-.02,-.02,0,.2);k('dada',-.1);k('kepala',-.04,0,0);return 0}
  if(a.id==='kaget'){const u=halus(t/.09)*(1-halus((t-1.35)/.45)),g=S(t*38)*.05*Math.max(0,1-t/.7),l=Math.max(0,S(Math.min(1,t/.30)*Math.PI));for(const s of['L','R'])L(s,-1.55*u,.10*u,-.62*u+g,-2.05*u,.30*u,.2);k('perut',-.16*u);k('dada',-.24*u+g);k('leher',-.10*u);k('kepala',-.20*u,.28*S(t*3)*u*(t>.7?1:0));if(berdiri){k('pahaL',-.55*l-.10*u,0,.10*u);k('betisL',.85*l+.12*u);k('pahaR',-.55*l+.16*u,0,-.10*u);k('betisR',.85*l+.10*u)}return-.20*l}
+ if(a.id==='bacot'){const u=halus(t/.3)*(1-halus((t-20.8)/.5)),q=S(t*7.3),r=S(t*5.1+1),v=S(t*.9)>0?1:.45,w=S(t*.7+2)>.1?1:.35;L('R',(-.62+.30*q*v)*u,(.20+.25*r)*u,-.12*u,(-1.25+.38*q*v)*u,.15*u,-.1);L('L',(-.50+.26*r*w)*u,(.18+.22*q)*u,-.10*u,(-1.15+.36*r*w)*u,.15*u,-.1);k('dada',.05*u,.13*S(t*1.7)*u);k('leher',.05*u);k('kepala',(.03+.07*S(t*9.1))*u,.24*S(t*1.3)*u,.07*S(t*2.3)*u);return 0}
  if(a.id==='nangis'){const j=S(t*15);for(const s of['L','R'])L(s,-1.22,.38,.12,-2.12+j*.06,.38,.7);k('perut',.16);k('dada',.12+j*.035);k('leher',.12);k('kepala',.26+j*.03,.1*S(t*4));return .01*(1+j)}
  if(a.id==='kena'){const u=halus(t/.09)*(1-halus((t-.3)/.45));L('L',-.5*u,0,-.7*u,-.7*u,0);L('R',-.5*u,0,-.7*u,-.7*u,0);k('perut',-.24*u);k('dada',-.2*u,.2*u);k('kepala',-.26*u,.3*u);if(berdiri){k('pahaR',.3*u);k('betisR',.25*u);k('pahaL',-.2*u)}return 0}
  return 0}

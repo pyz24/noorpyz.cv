@@ -1,6 +1,6 @@
 // Alun-alun: lantai batu berpola, air mancur bertingkat dengan ikan koi, pagar batu, pilar gerbang, dan tiang bendera.
-import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=deb904aa';
-import {tanahNyata,U} from './nyata.js?v=deb904aa';
+import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=e0074d4c';
+import {tanahNyata,U} from './nyata.js?v=e0074d4c';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(23),BT='#cfc6b6',BT2='#b7ad9b',BG='#8f8676',EM='#b8893a';
 const lantai=()=>{const N=2048,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),k=N/31.6,P=v=>N/2+v*k,lk=(r,w)=>{x.fillStyle=w;x.beginPath();x.arc(P(0),P(0),r*k,0,7);x.fill()};x.fillStyle='#9d9587';x.fillRect(0,0,N,N);
  for(let i=0;i<17;i++){x.fillStyle=i%2?'#64833f':'#5b793a';x.fillRect(P(-15),P(-15+i*30/17),30*k,30/17*k+1)}
