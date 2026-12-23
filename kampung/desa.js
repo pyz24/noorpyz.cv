@@ -1,4 +1,4 @@
-import {T,Tumpuk,TANAHLIAT,bola,kapsul,tabung,donat,kotak,kotakB,putar,buang,datar} from './alat.js?v=27431af2';
+import {T,Tumpuk,TANAHLIAT,bola,kapsul,tabung,donat,kotak,kotakB,putar,buang,datar} from './alat.js?v=8fed9e0b';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
 // ---- denah: alun-alun di tengah, gedung umum di utara, kuliner di timur dan barat, perumahan di selatan, sawah dan kebun di ujung barat
 export const TEMPAT={gapura:[0,60],taman:[0,0],kantor:[-20,-28],balai:[0,-30],bioskop:[22,-26],warung:[-26,-9],angkringan:[-28,8],kafe:[28.5,-9],resto:[28.5,9],rumah4:[-33,31],rumah1:[-19,31],rumah2:[15,30.5],rumah3:[31,31],rumah5:[-20,49.5],rumah6:[23,52],pos:[8,55],showroom:[48,9.5],sawit:[-48,13],sawah:[-48,-10.5],usaha:[-36,-31],alun:[-10.5,10.5]};
