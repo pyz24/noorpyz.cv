@@ -408,6 +408,8 @@ else if(h&&h[1]==='k'){
  if(h){const p=document.createElement('p');p.textContent='Link undangannya tidak lengkap. Minta pengirim menyalin ulang link-nya.';p.style.cssText='background:#d7261e;color:#fff;padding:12px 20px;font-weight:700;text-align:center';document.body.prepend(p)}
  let D={...CONTOH},tm='malam';
  try{const s=JSON.parse(localStorage.getItem('undangan')||'null');if(s){K.forEach(k=>{if(typeof s.d?.[k]==='string')D[k]=s.d[k]});tm=tema(s.t).id}}catch{}
+ // datang dari Kampung Noorpyz: #mulai=NamaWanita.NamaPria
+ {const m=/^#mulai=([^.]+)\.(.+)$/.exec(location.hash);if(m)try{const x=[m[1],m[2]].map(v=>decodeURIComponent(v).slice(0,24));Object.assign(D,{n1:x[0],n2:x[1],l1:x[0],l2:x[1]});history.replaceState(null,'','#pilih');setTimeout(()=>$('pilih').scrollIntoView(),300)}catch{}}
  let F=[null,null,null],jadi='';
  try{const f=JSON.parse(localStorage.getItem('undangan-foto')||'null');if(Array.isArray(f))F=[0,1,2].map(i=>f[i]&&/^data:image\/(webp|jpeg);base64,/.test(f[i].u)?f[i]:null)}catch{}
  const mini=(t,d)=>`<div class="inv t-${t.id}">${sampul(t,d,'',1)}</div>`,cth=t=>({...CONTOH,n1:t.c[0],n2:t.c[1]});
