@@ -10,6 +10,28 @@ create table if not exists kampung.warga(
   ruang text not null default '' check(ruang ~ '^([a-z0-9]{8})?$'),
   lihat timestamptz not null default now(),
   dibuat timestamptz not null default now());
+alter table kampung.warga add column if not exists username text;
+alter table kampung.warga add column if not exists username_ganti timestamptz;
+create unique index if not exists warga_username on kampung.warga(username);
+
+-- ID awal dibuat dari nama karakter dan 4 angka, lalu bisa diganti pemiliknya
+create or replace function kampung.buat_username(p_nama text) returns text language plpgsql volatile set search_path='' as $$
+declare d text := left(regexp_replace(lower(coalesce(p_nama,'')),'[^a-z0-9]','','g'),10); v text;
+begin
+  if length(d)<3 then d := 'warga'; end if;
+  for i in 1..40 loop
+    v := d||lpad(floor(random()*power(10,4+i/10))::bigint::text,4+i/10,'0');
+    if not exists(select 1 from kampung.warga where username=v) then return v; end if;
+  end loop;
+  return 'w'||substr(replace(gen_random_uuid()::text,'-',''),1,15);
+end $$;
+do $$ declare r record; begin
+  for r in select id,nama from kampung.warga where username is null loop update kampung.warga set username=kampung.buat_username(r.nama) where id=r.id; end loop;
+end $$;
+alter table kampung.warga alter column username set not null;
+do $$ begin
+  if not exists(select 1 from pg_constraint where conname='warga_username_bentuk') then alter table kampung.warga add constraint warga_username_bentuk check(username ~ '^[a-z0-9_]{3,16}$'); end if;
+end $$;
 create table if not exists kampung.teman(
   a uuid not null references kampung.warga(id) on delete cascade,
   b uuid not null references kampung.warga(id) on delete cascade,
@@ -51,7 +73,7 @@ begin
   if u is null then raise exception 'masuk dulu dengan Google' using errcode='28000'; end if;
   n := left(btrim(regexp_replace(regexp_replace(coalesce(p_nama,''),'[^[:alpha:] ]','','g'),' +',' ','g')),16);
   if btrim(n)='' or replace(n,' ','') ~* '(anj[ie]ng|bangsat|kontol|memek|ngentot|jancok|tolol|goblok|fuck|bitch|kades|kepaladesa|admin|noorpyz)' then n := 'Warga'; end if;
-  insert into kampung.warga as w(id,nama,jk,baju) values(u,btrim(n),case when p_jk='cewe' then 'cewe' else 'cowo' end,case when lower(p_baju) ~ '^#[0-9a-f]{6}$' then lower(p_baju) else '#1450d2' end)
+  insert into kampung.warga as w(id,username,nama,jk,baju) values(u,kampung.buat_username(n),btrim(n),case when p_jk='cewe' then 'cewe' else 'cowo' end,case when lower(p_baju) ~ '^#[0-9a-f]{6}$' then lower(p_baju) else '#1450d2' end)
   on conflict(id) do update set nama=excluded.nama,jk=excluded.jk,baju=excluded.baju,lihat=now() returning w.kode into k;
   return k;
 end $$;
@@ -61,19 +83,41 @@ begin
   update kampung.warga set lihat=now(),ruang=case when coalesce(p_ruang,'') ~ '^[a-z0-9]{8}$' then p_ruang else '' end where id=kampung.saya();
 end $$;
 
-create or replace function public.kampung_list(p_cari text default '',p_lewat int default 0)
-returns table(kode text,nama text,jk text,baju text,saya boolean,online boolean,hubungan text,ruang text,total bigint) language plpgsql stable security definer set search_path='' as $$
-declare u uuid := kampung.saya(); c text := lower(left(btrim(coalesce(p_cari,'')),16));
+create or replace function public.kampung_username(p_baru text default null) returns text language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.saya(); v text := lower(btrim(coalesce(p_baru,''),' @')); w kampung.warga;
+begin
+  select * into w from kampung.warga where id=u for update;
+  if p_baru is null or v=w.username then return w.username; end if;
+  if v !~ '^[a-z0-9_]{3,16}$' then raise exception 'ID harus 3 sampai 16 huruf, angka, atau garis bawah'; end if;
+  if v ~ '(anj[ie]ng|bangsat|kontol|memek|ngentot|jancok|tolol|goblok|fuck|bitch|kades|kepaladesa|admin|noorpyz|sosmed)' then raise exception 'ID itu tidak bisa dipakai'; end if;
+  if w.username_ganti>now()-interval '1 day' then raise exception 'ID hanya bisa diganti sekali sehari'; end if;
+  update kampung.warga set username=v,username_ganti=now() where id=u; return v;
+exception when unique_violation then raise exception 'ID itu sudah dipakai orang lain';
+end $$;
+
+create or replace function public.kampung_teman_username(p_username text) returns table(nama text,hubungan text) language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.saya(); w kampung.warga;
+begin
+  select * into w from kampung.warga x where x.username=lower(btrim(coalesce(p_username,''),' @')) and not exists(select 1 from kampung.blokir b where b.a=x.id and b.b=u);
+  if w.id is null then raise exception 'ID itu tidak ditemukan'; end if;
+  if w.id=u then raise exception 'itu ID kamu sendiri'; end if;
+  return query select w.nama,public.kampung_teman_aksi(w.kode,'tambah');
+end $$;
+
+drop function if exists public.kampung_list(text,int);
+create function public.kampung_list(p_cari text default '',p_lewat int default 0)
+returns table(kode text,username text,nama text,jk text,baju text,saya boolean,online boolean,hubungan text,ruang text,total bigint) language plpgsql stable security definer set search_path='' as $$
+declare u uuid := kampung.saya(); c text := lower(left(btrim(coalesce(p_cari,''),' @'),16));
 begin
   return query
   with d as(
-    select w.kode k,w.nama n,w.jk j,w.baju bj,w.id=u s,w.lihat>now()-interval '150 seconds' o,w.ruang r,
+    select w.kode k,w.username us,w.nama n,w.jk j,w.baju bj,w.id=u s,w.lihat>now()-interval '150 seconds' o,w.ruang r,
       case when bl.a is not null then 'blokir' when t.a is null then '' when t.jadi then 'teman' when t.a=u then 'terkirim' else 'masuk' end h
     from kampung.warga w
     left join kampung.teman t on (t.a=u and t.b=w.id) or (t.b=u and t.a=w.id)
     left join kampung.blokir bl on bl.a=u and bl.b=w.id
-    where not exists(select 1 from kampung.blokir x where x.a=w.id and x.b=u) and (c='' or position(c in lower(w.nama))>0))
-  select d.k,d.n,d.j,d.bj,d.s,d.o,d.h,case when d.h='teman' and d.o and d.r<>'' then d.r end,count(*) over()
+    where not exists(select 1 from kampung.blokir x where x.a=w.id and x.b=u) and (c='' or position(c in lower(w.nama))>0 or position(c in w.username)>0))
+  select d.k,d.us,d.n,d.j,d.bj,d.s,d.o,d.h,case when d.h='teman' and d.o and d.r<>'' then d.r end,count(*) over()
   from d order by d.s desc,(d.h='masuk') desc,(d.h='teman') desc,d.o desc,lower(d.n),d.k limit 30 offset greatest(0,least(coalesce(p_lewat,0),5000));
 end $$;
 
@@ -132,17 +176,50 @@ begin
   return query select q.id,q.dari=u,q.isi,q.dibuat from(select * from kampung.pesan p where ((p.dari=u and p.ke=v) or (p.dari=v and p.ke=u)) and p.id>coalesce(p_sesudah,0) and p.dibuat>now()-interval '30 days' order by p.id desc limit 60) q order by q.id;
 end $$;
 
-create or replace function public.kampung_teman_daftar() returns table(kode text,nama text,baju text,online boolean,ruang text,belum bigint,akhir text) language plpgsql stable security definer set search_path='' as $$
+drop function if exists public.kampung_teman_daftar();
+create function public.kampung_teman_daftar() returns table(kode text,username text,nama text,baju text,online boolean,ruang text,belum bigint,akhir text,waktu timestamptz) language plpgsql stable security definer set search_path='' as $$
 declare u uuid := kampung.saya();
 begin
-  return query select w.kode,w.nama,w.baju,w.lihat>now()-interval '150 seconds',case when w.lihat>now()-interval '150 seconds' and w.ruang<>'' then w.ruang end,
-    (select count(*) from kampung.pesan p where p.ke=u and p.dari=w.id and not p.dibaca),l.isi
+  return query select w.kode,w.username,w.nama,w.baju,w.lihat>now()-interval '150 seconds',case when w.lihat>now()-interval '150 seconds' and w.ruang<>'' then w.ruang end,
+    (select count(*) from kampung.pesan p where p.ke=u and p.dari=w.id and not p.dibaca),l.isi,l.dibuat
   from kampung.teman t join kampung.warga w on w.id=case when t.a=u then t.b else t.a end
-  left join lateral(select p.isi,p.id from kampung.pesan p where (p.dari=u and p.ke=w.id) or (p.dari=w.id and p.ke=u) order by p.id desc limit 1) l on true
+  left join lateral(select p.isi,p.id,p.dibuat from kampung.pesan p where (p.dari=u and p.ke=w.id) or (p.dari=w.id and p.ke=u) order by p.id desc limit 1) l on true
   where t.jadi and (t.a=u or t.b=u) order by l.id desc nulls last,lower(w.nama) limit 200;
 end $$;
 
+-- riwayat chat semua warga (ruang kosong) dan chat ruang teman (kode ruang), disimpan 7 hari
+create table if not exists kampung.ramai(
+  id bigint generated always as identity primary key,
+  dari uuid not null references kampung.warga(id) on delete cascade,
+  ruang text not null default '' check(ruang ~ '^([a-z0-9]{8})?$'),
+  isi text not null check(char_length(isi) between 1 and 140),
+  dibuat timestamptz not null default now());
+create index if not exists ramai_ruang on kampung.ramai(ruang,id);
+create index if not exists ramai_dari on kampung.ramai(dari,dibuat);
+create index if not exists ramai_dibuat on kampung.ramai(dibuat);
+alter table kampung.ramai enable row level security;
+revoke all on kampung.ramai from public,anon,authenticated;
+
+create or replace function public.kampung_ramai_kirim(p_ruang text,p_isi text) returns bigint language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.saya(); i bigint; r text := coalesce(p_ruang,''); s text := left(btrim(regexp_replace(coalesce(p_isi,''),'[[:cntrl:]]',' ','g')),140);
+begin
+  if r !~ '^([a-z0-9]{8})?$' then raise exception 'ruangnya tidak dikenal'; end if;
+  if s='' then raise exception 'pesannya kosong'; end if;
+  if (select count(*) from kampung.ramai x where x.dari=u and x.dibuat>now()-interval '1 minute')>=20 then raise exception 'pelan-pelan, tunggu sebentar'; end if;
+  delete from kampung.ramai x where x.dibuat<now()-interval '7 days';
+  insert into kampung.ramai(dari,ruang,isi) values(u,r,s) returning id into i; return i;
+end $$;
+
+create or replace function public.kampung_ramai_baca(p_ruang text default '') returns table(id bigint,kode text,saya boolean,nama text,isi text,waktu timestamptz) language plpgsql stable security definer set search_path='' as $$
+declare u uuid := kampung.saya();
+begin
+  return query select q.id,w.kode,q.dari=u,w.nama,q.isi,q.dibuat from(
+    select * from kampung.ramai x where x.ruang=coalesce(p_ruang,'') and x.dibuat>now()-interval '7 days'
+      and not exists(select 1 from kampung.blokir b where (b.a=u and b.b=x.dari) or (b.a=x.dari and b.b=u))
+    order by x.id desc limit 60) q join kampung.warga w on w.id=q.dari order by q.id;
+end $$;
+
 revoke all on all functions in schema kampung from public,anon,authenticated;
-revoke all on function public.kampung_daftar(text,text,text),public.kampung_hadir(text),public.kampung_list(text,int),public.kampung_teman_aksi(text,text),public.kampung_keluar(),public.kampung_pesan_kirim(text,text),public.kampung_pesan_baca(text,bigint),public.kampung_teman_daftar() from public,anon;
-grant execute on function public.kampung_daftar(text,text,text),public.kampung_hadir(text),public.kampung_list(text,int),public.kampung_teman_aksi(text,text),public.kampung_keluar(),public.kampung_pesan_kirim(text,text),public.kampung_pesan_baca(text,bigint),public.kampung_teman_daftar() to authenticated;
+revoke all on function public.kampung_daftar(text,text,text),public.kampung_hadir(text),public.kampung_list(text,int),public.kampung_teman_aksi(text,text),public.kampung_keluar(),public.kampung_pesan_kirim(text,text),public.kampung_pesan_baca(text,bigint),public.kampung_teman_daftar(),public.kampung_username(text),public.kampung_teman_username(text),public.kampung_ramai_kirim(text,text),public.kampung_ramai_baca(text) from public,anon;
+grant execute on function public.kampung_daftar(text,text,text),public.kampung_hadir(text),public.kampung_list(text,int),public.kampung_teman_aksi(text,text),public.kampung_keluar(),public.kampung_pesan_kirim(text,text),public.kampung_pesan_baca(text,bigint),public.kampung_teman_daftar(),public.kampung_username(text),public.kampung_teman_username(text),public.kampung_ramai_kirim(text,text),public.kampung_ramai_baca(text) to authenticated;
 notify pgrst,'reload schema';
