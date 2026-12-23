@@ -7,6 +7,7 @@ export const kapsul=(r,p)=>G(`k${r},${p}`,()=>new T.CapsuleGeometry(r,p,6,14));
 export const tabung=(a,b,t,n=18,buka=false)=>G(`t${a},${b},${t},${n},${buka}`,()=>new T.CylinderGeometry(a,b,t,n,1,buka));
 export const donat=(R,r,l=Math.PI*2)=>G(`d${R},${r},${l}`,()=>new T.TorusGeometry(R,r,10,28,l));
 export const kotak=(x,y,z)=>G(`x${x},${y},${z}`,()=>new T.BoxGeometry(x,y,z));
+export const datar=(w,h)=>G(`p${w},${h}`,()=>new T.PlaneGeometry(w,h));
 export const kotakB=(x,y,z,r=.05)=>G(`xb${x},${y},${z},${r}`,()=>{const a=x/2-r,b=y/2-r,s=new T.Shape();const q=Math.min(r,a,b);s.moveTo(-a,-b-0);s.lineTo(a,-b);s.lineTo(a,b);s.lineTo(-a,b);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:Math.max(.001,z-2*r),bevelEnabled:true,bevelSize:r,bevelThickness:r,bevelSegments:3,curveSegments:4});g.translate(0,0,-(z-2*r)/2);return halus(g)});
 export const putar=(t,n=24)=>G('l'+JSON.stringify(t)+n,()=>new T.LatheGeometry((t[0][1]>t[t.length-1][1]?[...t].reverse():t).map(p=>new T.Vector2(...p)),n));
 function halus(g){g.computeVertexNormals();return g}
