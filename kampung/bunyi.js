@@ -2,7 +2,12 @@
 const AC=window.AudioContext||window.webkitAudioContext,acak=Math.random,PI=Math.PI;
 const nada=n=>440*2**((n-69)/12);
 export class Bunyi{
- constructor(set){this.set={musik:1,suara:1,...set};this.t={}}
+ // rekaman pendek: dimuat sekali, lalu diputar ulang
+ async muat(...L){if(!this.c)return;this.R??={};for(const n of L)if(!this.R[n]){this.R[n]=1;try{const d=await(await fetch(`suara/${n}.mp3`+new URL(import.meta.url).search)).arrayBuffer();this.R[n]=await new Promise((y,t)=>this.c.decodeAudioData(d,y,t))}catch{delete this.R[n]}}}
+ rekaman(n,v){const q=this.R?.[n];if(!q||q===1){this.muat(n).then(()=>this.R?.[n]&&this.rekaman(n,v));return}const c=this.c,s=c.createBufferSource(),g=c.createGain();s.buffer=q;g.gain.value=v*this.kv;s.connect(g);g.connect(this.efek);s.start()}
+ // suara mulut tiruan: gelombang gergaji lewat dua saringan huruf hidup
+ mulut(f,f2,d,v,o={}){const c=this.c,t=c.currentTime+(o.tunda||0),s=c.createOscillator(),g=c.createGain();s.type='sawtooth';s.frequency.setValueAtTime(f,t);s.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*this.kv*2.4,t+(o.naik||.02));g.gain.exponentialRampToValueAtTime(.0001,t+d);for(const[a,q,w]of o.h||[[750,7,1],[1250,8,.6],[2600,8,.2]]){const F=c.createBiquadFilter(),k=c.createGain();F.type='bandpass';F.frequency.value=a;F.Q.value=q;k.gain.value=w;s.connect(F);F.connect(k);k.connect(g)}g.connect(this.efek);s.start(t);s.stop(t+d+.05)}
+ constructor(set){this.kv=1;this.set={musik:1,suara:1,...set};this.t={}}
  // dipanggil dari ketukan pertama, karena HP melarang suara sebelum layar disentuh
  nyala(){if(!AC)return;if(!this.c)try{this.pasang()}catch{return}if(this.c.state!=='running'&&!document.hidden)this.c.resume?.().catch(()=>{})}
  pasang(){const c=this.c=new AC,g=v=>{const q=c.createGain();q.gain.value=v;return q},K=c.createDynamicsCompressor();K.threshold.value=-16;K.ratio.value=4;K.connect(c.destination);this.induk=g(.9);this.induk.connect(K);this.musik=g(0);this.efek=g(1);this.alam=g(1);
@@ -14,14 +19,15 @@ export class Bunyi{
   this.air=putar('bandpass',2100,.5);this.gemericik=putar('highpass',5200,.4);this.ombak=putar('lowpass',520,.3);this.angin=putar('bandpass',340,.7);this.gulir=putar('lowpass',420,.4);this.goreng=putar('highpass',3400,.3);
   // mesin kendaraan
   const M=this.mesin={G:g(0),F:c.createBiquadFilter(),o:[]};M.F.type='lowpass';M.F.frequency.value=300;M.F.Q.value=1.1;M.G.connect(this.efek);M.F.connect(M.G);for(const[t,k,v]of[['sawtooth',1,.5],['square',.5,.35],['triangle',2.01,.25]]){const o=c.createOscillator(),q=g(v);o.type=t;o.frequency.value=40*k;o.connect(q);q.connect(M.F);o.start();M.o.push([o,k])}
-  this.bar=c.currentTime+.4;this.nb=0;this.atur()}
+  setTimeout(()=>this.muat('hidup','kaget'),2500);this.bar=c.currentTime+.4;this.nb=0;this.atur()}
  atur(o){Object.assign(this.set,o||{});if(!this.c)return;const t=this.c.currentTime;this.musik.gain.setTargetAtTime(this.set.musik?.5*(this.redup?.25:1):0,t,.4);this.efek.gain.setTargetAtTime(this.set.suara?1:0,t,.1);this.alam.gain.setTargetAtTime(this.set.suara?1*(this.redup?.25:1):0,t,.4)}
  diam(y){if(!this.c)return;y?this.c.suspend?.().catch(()=>{}):this.c.resume?.().catch(()=>{})}
  // satu nada dengan selubung. tipe gelombang, frekuensi awal ke akhir, lama, keras
- bip(f,f2,d,v,o={}){const c=this.c,t=(o.t??c.currentTime)+(o.tunda||0),s=c.createOscillator(),g=c.createGain();s.type=o.tipe||'sine';s.frequency.setValueAtTime(Math.max(20,f),t);if(f2!==f)s.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(o.naik||.006));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(g);let k=g;if(o.saring){k=c.createBiquadFilter();k.type='lowpass';k.frequency.value=o.saring;g.connect(k)}k.connect(o.ke||this.efek);if(o.gema){const q=c.createGain();q.gain.value=o.gema;k.connect(q);q.connect(this.gema)}s.start(t);s.stop(t+d+.05)}
+ bip(f,f2,d,v,o={}){const c=this.c,t=(o.t??c.currentTime)+(o.tunda||0),s=c.createOscillator(),g=c.createGain();s.type=o.tipe||'sine';s.frequency.setValueAtTime(Math.max(20,f),t);if(f2!==f)s.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*this.kv,t+(o.naik||.006));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(g);let k=g;if(o.saring){k=c.createBiquadFilter();k.type='lowpass';k.frequency.value=o.saring;g.connect(k)}k.connect(o.ke||this.efek);if(o.gema){const q=c.createGain();q.gain.value=o.gema;k.connect(q);q.connect(this.gema)}s.start(t);s.stop(t+d+.05)}
  // semburan desis yang disaring: langkah, air, gesekan
- sss(tipe,f,f2,d,v,o={}){const c=this.c,t=(o.t??c.currentTime)+(o.tunda||0),s=c.createBufferSource();s.buffer=this.desis;const F=c.createBiquadFilter(),g=c.createGain();F.type=tipe;F.Q.value=o.q||.8;F.frequency.setValueAtTime(f,t);if(f2!==f)F.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(o.naik||.005));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(F);F.connect(g);g.connect(o.ke||this.efek);s.start(t,acak()*1.5,d+.1)}
- main(n,k=1){if(!this.c||this.c.state!=='running'||!this.set.suara)return;const w=this.c.currentTime;if(w-(this.t[n]||-9)<.045)return;this.t[n]=w;const b=(...a)=>this.bip(...a),s=(...a)=>this.sss(...a),r=1+(acak()-.5)*.16;
+ sss(tipe,f,f2,d,v,o={}){const c=this.c,t=(o.t??c.currentTime)+(o.tunda||0),s=c.createBufferSource();s.buffer=this.desis;const F=c.createBiquadFilter(),g=c.createGain();F.type=tipe;F.Q.value=o.q||.8;F.frequency.setValueAtTime(f,t);if(f2!==f)F.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*this.kv,t+(o.naik||.005));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(F);F.connect(g);g.connect(o.ke||this.efek);s.start(t,acak()*1.5,d+.1)}
+ main(n,k=1){if(!this.c||this.c.state!=='running'||!this.set.suara)return;const w=this.c.currentTime;if(w-(this.t[n]||-9)<.045)return;this.t[n]=w;const kv0=this.kv;if(n!=='langkah'&&n!=='ayam')this.kv=k;try{this.efekkan(n,k)}finally{this.kv=kv0}}
+ efekkan(n,k){const w=this.c.currentTime,b=(...a)=>this.bip(...a),s=(...a)=>this.sss(...a),r=1+(acak()-.5)*.16;
   switch(n){
    case'langkah':{const a=k;// 0 tanah, 1 batu, 2 kayu, 3 air
     if(a===3){s('bandpass',900*r,1700,.24,.16);b(260*r,520,.12,.03)}else if(a===2){b(150*r,80,.09,.12);s('lowpass',900,400,.06,.08)}else if(a===1){s('bandpass',1500*r,700,.055,.11,{q:1.2});b(170*r,95,.05,.05)}else{s('lowpass',900*r,340,.10,.13);s('highpass',4200,3000,.05,.018,{tunda:.02})}break}
@@ -43,6 +49,16 @@ export class Bunyi{
    case'teguk':for(let i=0;i<2;i++)b(210,430,.11,.10,{tunda:i*.24});break;
    case'ting':b(2093,2093,1.1,.10,{gema:.3});b(3136,3136,.8,.05);break;
    case'pukul':s('bandpass',700,2400,.12,.12);b(170,60,.13,.26,{tunda:.10});s('lowpass',1600,400,.08,.20,{tunda:.10});break;
+   case'hidup':this.rekaman('hidup',1);break;
+   case'kaget':this.rekaman('kaget',1.1);break;
+   case'ketawa':{const f=175+acak()*50;for(let i=0;i<12;i++){const q=i/12;this.mulut(f*(1.5-q*.45)*(i%6?1:1.12),f*(1.2-q*.4),.13,.20*(1-q*.45),{tunda:.10+i*.205});s('highpass',2600,1800,.05,.03,{tunda:.07+i*.205})}break}
+   case'nangis':{const f=300+acak()*50;for(let i=0;i<4;i++){this.mulut(f*1.25,f*.78,.52,.15,{tunda:.08+i*.70,naik:.09,h:[[380,6,1],[900,7,.5],[2500,8,.12]]});s('bandpass',1700,3000,.14,.05,{tunda:.60+i*.70,naik:.08})}break}
+   case'hormat':for(let i=0;i<9;i++)s('highpass',1900,1500,.05,.05+i*.012,{tunda:i*.055});for(const[t,m,d]of[[.52,67,.16],[.70,67,.10],[.82,72,.62]]){b(nada(m),nada(m),d,.10,{tipe:'sawtooth',saring:2100,tunda:t,naik:.025});b(nada(m-5),nada(m-5),d,.06,{tipe:'sawtooth',saring:1700,tunda:t,naik:.025})}break;
+   case'joget':for(let i=0;i<16;i++){const t=i*.30;b(150,48,.17,i%2?.0001:.34,{tunda:t});s('highpass',7000,6000,.05,.07,{tunda:t+.15});if(i%4===2)s('bandpass',1800,1200,.12,.17,{tunda:t});const m=[60,60,63,65,67,65,63,60][i%8];b(nada(m),nada(m),.16,.06,{tipe:'square',saring:1500,tunda:t+(i%3?0:.15)});b(nada(m-24),nada(m-24),.20,.13,{tipe:'triangle',tunda:t})}break;
+   case'dadah':b(784,784,.20,.09,{tipe:'triangle',gema:.3});b(988,988,.20,.09,{tipe:'triangle',tunda:.16,gema:.3});b(1319,1319,.45,.10,{tipe:'triangle',tunda:.32,gema:.3});break;
+   case'salaman':s('lowpass',1100,500,.09,.18);s('bandpass',1500,1200,.05,.10,{tunda:.03});for(let i=0;i<4;i++)s('lowpass',700,350,.10,.06,{tunda:.35+i*.24});break;
+   case'aduh':this.mulut(330,190,.30,.26);b(120,60,.10,.16);break;
+   case'tangkap':s('bandpass',600,1900,.16,.11);s('lowpass',900,400,.08,.12,{tunda:.24});break;
    case'tepuk':for(let i=0;i<7;i++)s('bandpass',1500+acak()*500,1100,.06,.20,{tunda:i*.33,q:1});break;
    case'duduk':s('lowpass',700,260,.18,.12);b(140,85,.10,.07);break;
    case'cebur':s('lowpass',2600,380,.75,.42);s('bandpass',1300,3200,.5,.18,{tunda:.06});for(let i=0;i<9;i++)b(260+acak()*300,700+acak()*700,.08,.05,{tunda:.15+acak()*.6});break;
