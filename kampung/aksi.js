@@ -21,16 +21,17 @@ export function poseAksi(o,k,dt){const a=o.aksi;a.t+=dt;if(a.t>=a.d){o.aksi=null
  if(a.id==='kena'){const u=halus(t/.09)*(1-halus((t-.3)/.45));L('L',-.5*u,0,-.7*u,-.7*u,0);L('R',-.5*u,0,-.7*u,-.7*u,0);k('perut',-.24*u);k('dada',-.2*u,.2*u);k('kepala',-.26*u,.3*u);if(berdiri){k('pahaR',.3*u);k('betisR',.25*u);k('pahaL',-.2*u)}return 0}
  return 0}
 // tombol Tangkap, Pukul, Salaman berdiri sendiri; laci hanya untuk gaya
-const IK={tangkap:'<path d="M7 12V6.500a1.500 1.500 0 0 1 3 0V11M10 10.500V4.500a1.500 1.500 0 0 1 3 0v6M13 10.500V5.500a1.500 1.500 0 0 1 3 0V12M16 9.500a1.500 1.500 0 0 1 3 0V15c0 4-2.500 6.500-6.500 6.500-3 0-4.700-1.200-6-3.500L4 13.500c-.8-1.500 1.200-2.700 2.300-1.300L7 13"/>',
+const IK={duduk:'<path d="M7 4v9h9M7 13l-1 7M16 13v7M11 13V9"/><circle cx="11" cy="5.500" r="1.900"/>',rebahan:'<path d="M3 7v12M3 16h18v3M21 16v-2a3 3 0 0 0-3-3H9v5"/><circle cx="6" cy="12.500" r="1.700"/>',tangkap:'<path d="M7 12V6.500a1.500 1.500 0 0 1 3 0V11M10 10.500V4.500a1.500 1.500 0 0 1 3 0v6M13 10.500V5.500a1.500 1.500 0 0 1 3 0V12M16 9.500a1.500 1.500 0 0 1 3 0V15c0 4-2.500 6.500-6.500 6.500-3 0-4.700-1.200-6-3.500L4 13.500c-.8-1.500 1.200-2.700 2.300-1.300L7 13"/>',
  pukul:'<path d="M6 10.500V8a2 2 0 0 1 4 0 2 2 0 0 1 4 0 2 2 0 0 1 4 0v5.500c0 3-1.800 5-5 5h-2c-3 0-5-2-5-5v-1.200a1.800 1.800 0 0 1 1.800-1.800H13M10 8v2.300M14 8v2.500M8.500 18.300V21h7v-2.900"/>',
  salaman:'<path d="M2.500 7l4-1 4.500 1.500M21.500 7l-4-1-5 1-3.500 3.500c1 1.200 2.500 1.200 3.700.2l1.300-1L19 14M2.500 15l2.500.5 5 4c.8.6 1.700.4 2.200-.3 1 .5 1.900.2 2.300-.7 1 .3 1.900-.2 2.100-1.100 1 .1 2.200-.9 2.200-2.200l2.700-.7"/>',
  gaya:'<circle cx="12" cy="12" r="9"/><path d="M8 13.500c.7 2.200 2.200 3.300 4 3.300s3.300-1.100 4-3.300zM8.500 9.500h.01M15.500 9.500h.01"/>'};
 export class Laci{
  constructor(pilih,tambahan){this.T={};const t=(id,n)=>{const b=document.createElement('button');b.id='ak-'+id;b.className='bl akb';b.hidden=true;b.setAttribute('aria-label',n);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IK[id]}</svg><span>${n}</span>`;document.body.append(b);return this.T[id]=b};
-  for(const a of AKSI)if(a.n&&!a.gaya)t(a.id,a.n).addEventListener('click',v=>{pilih(a.id);v.currentTarget.blur()});const b=this.b=t('gaya','Gaya');b.setAttribute('aria-expanded','false');
+  for(const a of AKSI)if(a.n&&!a.gaya)t(a.id,a.n).addEventListener('click',v=>{pilih(a.id);v.currentTarget.blur()});for(const[i,n]of[['duduk','Duduk'],['rebahan','Rebahan']])t(i,n).addEventListener('click',v=>{pilih(i);v.currentTarget.blur()});const b=this.b=t('gaya','Gaya');b.setAttribute('aria-expanded','false');
   const e=this.e=document.createElement('div');e.id='tr';e.hidden=true;e.innerHTML=`<div>${AKSI.filter(a=>a.gaya).map(a=>`<button data-ak="${a.id}">${a.n}</button>`).join('')}${tambahan.map(([i,n])=>`<button data-ak="${i}">${n}</button>`).join('')}</div>`;document.body.append(e);
   b.addEventListener('click',()=>{this.buka(e.hidden);b.blur()});e.addEventListener('click',v=>{const q=v.target.closest('button');if(q){this.buka(false);pilih(q.dataset.ak)}})}
  buka(y){this.e.hidden=!y;this.b.setAttribute('aria-expanded',y);document.body.classList.toggle('laci',y)}
  tampil(y){for(const i in this.T)this.T[i].hidden=!y;if(!y&&!this.e.hidden)this.buka(false)}
+ posisi(p){for(const[i,n,k]of[['duduk','Duduk',1],['rebahan','Rebahan',2]]){const b=this.T[i],t=p===k?'Berdiri':n;b.lastChild.textContent=t;b.setAttribute('aria-label',t);b.classList.toggle('isi',p===k)}}
  tulis(t){const b=this.T.tangkap,q=b.lastChild;if(q.textContent!==t){q.textContent=t;b.setAttribute('aria-label',t);b.classList.toggle('isi',t!=='Tangkap')}}
 }

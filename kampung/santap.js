@@ -1,7 +1,7 @@
 // Adegan makan: dimasak, dihidangkan di meja, dimakan sambil duduk, atau dibungkus.
-import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=55f2026f';
-import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=55f2026f';
-import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=55f2026f';
+import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=f8ea1009';
+import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=f8ea1009';
+import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=f8ea1009';
 const PI=Math.PI,MASAK=3.6,SERAH=2.2,MULAI=.7,SUAP=1.15,N=4,HABIS=MULAI+SUAP*N,B=new T.Vector3,C=new T.Vector3;
 // tinggi kompor atau meja tempat memasak di tiap penjual
 const TM={kafe:1.07,resto:1.12,warung:1.6,angkringan:1.09,alun:1.09,bioskop:1.12};
@@ -30,6 +30,7 @@ export class Santap{
   a.s.pose=k=>this.poseMakan(k);this.jajan.kata('')}
  dekat(u){const f=(u-MULAI)/SUAP;if(f<0||f>=N)return 0;const g=f%1;return halus(g/.34)*(1-halus((g-.6)/.32))}
  poseMakan(k){const a=this.a;if(!a?.b)return;const p=POSE[a.s.jk],c=a.b.cara,d=this.dekat(a.u),cw=a.s.jk==='cewe';if(c==='suap'){if(a.tetap){k('lenganAL',-.62,-.1,.10);k('lenganBL',-1.02,0,-.34);k('jariL',0,0,-.3)}else lengan(k,'L',p.kiri);lengan(k,'R',campur(p.sendok,p.mulut,d*(cw?.93:.8)));k('kepala',.24-.12*d);k('perut',.05)}else{lengan(k,'R',campur(p.pegang,c==='sedot'?p.sedot:p.mulut,c==='sedot'?d*.88:d));k('kepala',c==='sedot'?.2*d:-.2*d)}}
+ get masak(){return MASAK}
  gerak(dt,w){const a=this.a;if(!a)return;a.t+=dt;const u=a.u=a.t-MASAK,{s,o}=a;
   if(u<0){const t=a.t,d=this.dapur;this.nyala.position.set(0,.05,.1);if(!a.minum){this.nyala.intensity=1.6+Math.sin(w*23)*.5;const g=Math.sin(t*7);this.wajan.position.set(0,.03+Math.max(0,Math.sin(t*3.5))*.02,g*.02);this.isi.forEach((m,i)=>{const f=(t*1.35+i*.37)%1,an=i*2.4+t*1.6,l=.028+i%4*.022;m.position.set(Math.cos(an)*l,.075+Math.sin(f*PI)*(.05+i%3*.035)*(i%2?1:.35),Math.sin(an)*l+g*.02);m.scale.setScalar(.017+i%3*.005);m.scale.y*=.7});this.api.forEach((m,i)=>{const an=i/8*PI*2;m.position.set(Math.cos(an)*.075,.004+Math.sin(w*19+i)*.006,Math.sin(an)*.075);m.scale.set(1,.7+.5*Math.sin(w*17+i*2)**2,1)})}
    else{const p=halus((t-.5)/2.6),tuang=t>.5&&t<3.1;this.teko.position.set(.02,.30,-.11);this.teko.rotation.x=tuang?.55:.1;this.alir.visible=tuang;this.alir.position.set(.02,.17,.012);this.alir.scale.y=.24;a.gl.isi.scale.y=Math.max(.05,p)}
