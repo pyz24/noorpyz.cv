@@ -1,12 +1,15 @@
 // Main bareng lewat Supabase Realtime (broadcast). Tidak ada data yang disimpan di server.
 // Yang dikirim hanya nama karakter, baju, posisi, sapaan dari daftar, dan like. Tidak ada obrolan bebas.
-import {PILIHAN,AWAL} from './tokoh.js?v=5d215979';
+import {PILIHAN,AWAL} from './tokoh.js?v=8c21a92f';
+import {AKSI} from './aksi.js?v=8c21a92f';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
 export const sahKades=async(k,id)=>{try{return await crypto.subtle.verify(SG,await crypto.subtle.importKey('jwk',KX,AL,false,['verify']),Uint8Array.from(atob(k),c=>c.charCodeAt(0)),isi(id))}catch{return false}};
 const ALAMAT='https://yqxaodeylssumlqkfhpy.supabase.co/realtime/v1/websocket?apikey=sb_publishable_DNvdwVukSzWMjLNwLyPJEQ_72bgbd8z&vsn=1.0.0';
 export const SAPAAN=['Halo!','Salam kenal','Ayo ke warung','Ayo ke taman','Bajumu bagus','Semangat kerja','Terima kasih','Dadah','Joget yuk!','Lomba ke menara!'];
+// jumlah nomor aksi yang diterima dari pemain lain, lihat aksi.js
+const NA=AKSI.length;
 export const USAHA=['kafe','angkringan','showroom'];
 const PEC=[5000,10000,20000,50000,100000],PENUH=14,acak=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
 // nama: huruf dan spasi saja, supaya nomor telepon dan alamat web tidak bisa dititipkan
@@ -36,6 +39,7 @@ export class Jaring{
  // dipanggil tiap frame; hanya mengirim kalau ada orang lain dan memang bergerak, supaya hemat kuota
  gerak(paksa){if(!this.siap||!this.warga.size)return;const n=performance.now(),q=this.k.posisi(),s=q.map(v=>Math.round(v*50)/50),k=s.join();if(!paksa&&(n-(this.tp||0)<300||k===this.lk))return;this.tp=n;this.tg=Date.now();this.lk=k;this.kirim({t:'g',p:s})}
  sapa(i){this.kirim({t:'s',s:i})}
+ aksi(a,ke){this.kirim({t:'a',a,ke:ke||undefined})}
  like(id){this.kirim({t:'l',ke:id})}
  uang(id,n){this.kirim({t:'u',ke:id,n})}
  suara(ke,o){this.kirim({t:'v',ke,...o})}
@@ -45,6 +49,7 @@ export class Jaring{
   if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=(this.kode?7:PENUH+6))return;const g=gaya(d.g,jk),us=USAHA.filter(u=>Array.isArray(d.us)&&d.us.includes(u)),tanda=JSON.stringify([jk,g,us]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18,p:pos};this.warga.set(d.i,w)}w.nama=bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.usaha=us;w.tanda=tanda;if(typeof d.k==='string'&&d.k.length<120&&!w.cek){w.cek=1;sahKades(d.k,d.i).then(y=>{if(y&&this.warga.get(d.i)===w){w.kades=true;this.k.kades(w)}})}if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(d.b||baru){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
   if(!w){if(d.t==='g'&&Date.now()-(this.tanya||0)>2500){this.tanya=Date.now();this.hai(1)}return}w.lihat=Date.now();
   if(d.t==='g'&&pos)w.p=pos;if(d.t==='bye')this.hapus(d.i);if(d.t==='s'&&SAPAAN[d.s]&&Date.now()-(w.ts||0)>700){w.ts=Date.now();this.k.sapa(w,SAPAAN[d.s])}
+  if(d.t==='a'&&Number.isInteger(d.a)&&d.a>=0&&d.a<NA&&Date.now()-(w.ta||0)>300){w.ta=Date.now();this.k.aksi(w,d.a,d.ke===this.id||this.warga.has(d.ke)?d.ke:'')}
   if(d.t==='v'&&this.kode&&(!d.ke||d.ke===this.id)&&JSON.stringify(d).length<12000)this.k.suara(w,d);
   if((d.t==='z'||d.t==='y'||d.t==='b')&&d.ke===this.id&&USAHA.includes(d.u)&&Date.now()-(w['t'+d.t]||0)>1500){w['t'+d.t]=Date.now();if(d.t==='z'&&/^[a-z0-9]{9}$/.test(d.w))this.k.minta(w,d.u,d.w);if(d.t==='y'&&typeof d.s==='string'&&d.s.length<120)this.k.balas(w,d.u,d.s);if(d.t==='b')this.k.setor(w,d.u)}
   if(d.t==='u'&&d.ke===this.id&&PEC.includes(d.n)&&Date.now()-(w.tu||0)>4000){w.tu=Date.now();this.k.uang(w,d.n)}

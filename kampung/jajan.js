@@ -1,7 +1,7 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=5d215979';
-import {Tokoh,AWAL} from './tokoh.js?v=5d215979';
-import {halangan} from './desa.js?v=5d215979';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=8c21a92f';
+import {Tokoh,AWAL} from './tokoh.js?v=8c21a92f';
+import {halangan} from './desa.js?v=8c21a92f';
 const PI=Math.PI,JARAK=1.12;
 // x, z, arah hadap, sisi kamera, karakter, dandanan
 export const PENJUAL={
@@ -51,8 +51,10 @@ export class Jajan{
  constructor(D,{label,taruh,selesai}){Object.assign(this,{D,taruh,selesai,aktif:null,P:{}});for(const j in PENJUAL){const[x,z]=PENJUAL[j];halangan.push({x,z,r:.3})}
   this.l=label('penjual','');this.l.firstChild.style.cssText='white-space:normal;width:max-content;max-width:min(230px,34vw)';this.lewati=document.createElement('button');this.lewati.className='b w';this.lewati.textContent='Lewati';this.lewati.hidden=true;this.lewati.style.cssText='position:fixed;z-index:7;right:max(18px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))';this.lewati.addEventListener('click',()=>this.tutup());document.body.append(this.lewati)}
  penjual(j){if(!this.P[j]){const[x,z,r,,jk,gaya]=PENJUAL[j],o=new Tokoh(jk,{...AWAL[jk],...gaya});o.root.position.set(x,0,z);o.root.rotation.y=r;this.D.add(o.root);this.P[j]=o}return this.P[j]}
+ // ucapan singkat di luar adegan jajan
+ ucap(j,t){if(this.aktif)return;this.kata(t);this.u={j,t:2.6}}
  kata(t){const e=this.l.firstChild;e.textContent=t;e.hidden=!t}
- mulai(j,nama,s){this.tutup();const o=this.penjual(j),r=PENJUAL[j][2],b=(BENDA[nama]||BENDA['Tahu aci'])(),q=s.root.position;b.g.visible=false;b.g.rotation.order='YXZ';b.g.scale.setScalar(1.3);this.D.add(b.g);if(b.suap){b.suap.visible=false;b.suap.rotation.order='YXZ';b.suap.scale.setScalar(1.3);this.D.add(b.suap)}if(b.uap){b.kabut=[0,1,2].map(()=>{const m=new T.Mesh(bola(8,6),UAP);b.g.add(m);return m})}
+ mulai(j,nama,s){this.tutup();this.u=null;s.aksi=null;const o=this.penjual(j),r=PENJUAL[j][2],b=(BENDA[nama]||BENDA['Tahu aci'])(),q=s.root.position;b.g.visible=false;b.g.rotation.order='YXZ';b.g.scale.setScalar(1.3);this.D.add(b.g);if(b.suap){b.suap.visible=false;b.suap.rotation.order='YXZ';b.suap.scale.setScalar(1.3);this.D.add(b.suap)}if(b.uap){b.kabut=[0,1,2].map(()=>{const m=new T.Mesh(bola(8,6),UAP);b.g.add(m);return m})}
   s.joget=s.lambai=0;this.aktif={j,nama,s,o,b,t:0,r,dari:[q.x,q.z],ke:[PENJUAL[j][0]+Math.sin(r)*JARAK,PENJUAL[j][1]+Math.cos(r)*JARAK],kata:0};s.pose=k=>this.posePembeli(k);o.pose=k=>this.posePenjual(k);this.kata(`${nama} satu, siap!`);this.lewati.hidden=false}
  tutup(){const a=this.aktif;if(!a)return;this.aktif=null;a.s.pose=a.o.pose=null;for(const g of[a.b.g,a.b.suap])if(g){this.D.remove(g)}a.b.g.traverse(m=>{if(m.isMesh&&m.geometry.attributes.color)m.geometry.dispose()});a.b.suap?.geometry.dispose();a.s.root.position.set(a.ke[0],0,a.ke[1]);a.s.root.rotation.y=a.r+PI;this.kata('');this.lewati.hidden=true;a.o.lambai=1.2;this.selesai(a.nama,a.r)}
  // seberapa dekat tangan ke mulut, 0 sampai 1
@@ -61,8 +63,8 @@ export class Jajan{
  posePembeli(k){const a=this.aktif;if(!a)return;const t=a.t,p=POSE[a.s.jk],c=a.b.cara;if(t<W.terima||t>HABIS+.35)return;if(t<W.pindah+.12){lengan(k,c==='suap'?'L':'R',p.sodor);if(c==='suap')lengan(k,'R',p.sodor);k('perut',.06);return}
   const d=this.dekat(t);if(c==='suap'){lengan(k,'L',p.kiri);lengan(k,'R',campur(p.sendok,p.mulut,d*(a.s.jk==='cewe'?.93:.8)));k('kepala',.2-.08*d)}else{lengan(k,'R',campur(p.pegang,c==='sedot'?p.sedot:p.mulut,c==='sedot'?d*.88:d));k('kepala',c==='sedot'?.2*d:-.2*d)}}
  // dipanggil setelah semua tokoh bergerak
- gerak(dt,wkt,p,kam){for(const j in PENJUAL){const[x,z,r]=PENJUAL[j],d=Math.hypot(p.x-x,p.z-z);if(d>30){if(this.P[j])this.P[j].root.visible=false;continue}const o=this.penjual(j);o.root.visible=true;o.jarak(Math.hypot(kam.x-x,kam.z-z));let ar=r;const a=this.aktif;if(a?.j===j)ar=a.t>W.balik&&a.t<W.hadap?r+2.5:r;else if(d<4)ar=r+Math.max(-1.1,Math.min(1.1,Math.atan2(Math.sin(Math.atan2(p.x-x,p.z-z)-r),Math.cos(Math.atan2(p.x-x,p.z-z)-r))));o.root.rotation.y+=(ar-o.root.rotation.y)*Math.min(1,dt*(a?.j===j?9:5));o.gerak(dt,0,wkt+x)}
-  const a=this.aktif;if(!a){this.l.style.display='none';return}a.t+=dt;const{t,s,o,b}=a,q=s.root.position,u=halus(t/.5);
+ gerak(dt,wkt,p,kam){for(const j in PENJUAL){const[x,z,r]=PENJUAL[j],d=Math.hypot(p.x-x,p.z-z);if(d>30){if(this.P[j])this.P[j].root.visible=false;continue}const o=this.penjual(j);o.root.visible=true;o.jarak(Math.hypot(kam.x-x,kam.z-z));let ar=r;const a=this.aktif;if(a?.j===j)ar=a.t>W.balik&&a.t<W.hadap?r+2.5:r;else if(o.aksi)ar=o.root.rotation.y;else if(d<4)ar=r+Math.max(-1.1,Math.min(1.1,Math.atan2(Math.sin(Math.atan2(p.x-x,p.z-z)-r),Math.cos(Math.atan2(p.x-x,p.z-z)-r))));o.root.rotation.y+=(ar-o.root.rotation.y)*Math.min(1,dt*(a?.j===j?9:5));o.gerak(dt,0,wkt+x)}
+  const a=this.aktif;if(!a){if(this.u&&(this.u.t-=dt)>0)this.taruh(this.l,this.P[this.u.j].root.position,2.02);else{this.u=null;this.l.style.display='none'}return}a.t+=dt;const{t,s,o,b}=a,q=s.root.position,u=halus(t/.5);
   q.set(a.dari[0]+(a.ke[0]-a.dari[0])*u,q.y*(1-u),a.dari[1]+(a.ke[1]-a.dari[1])*u);{const e=a.r+PI-s.root.rotation.y;s.root.rotation.y+=Math.atan2(Math.sin(e),Math.cos(e))*Math.min(1,dt*10)}s.kertas.visible=false;
   if(a.kata===0&&t>W.ambil+.3){a.kata=1;this.kata(`Ini ${a.nama[0].toLowerCase()+a.nama.slice(1)}nya, silakan!`)}if(a.kata===1&&t>W.pindah+.3){a.kata=2;this.kata('')}if(a.kata===2&&t>HABIS){a.kata=3;this.kata('Makasih, mampir lagi ya!');o.lambai=1.1}
   s.root.updateMatrixWorld(true);o.root.updateMatrixWorld(true);
