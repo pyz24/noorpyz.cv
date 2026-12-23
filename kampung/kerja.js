@@ -1,6 +1,6 @@
 // Alat kerja yang dipegang dan gerakan kerjanya: tanam, siram, panen sawit, sabit padi, senter ronda, serah pesanan.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,kapsul} from './alat.js?v=706bf121';
-import {bibitSawit,LUBANG} from './desa.js?v=706bf121';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,kapsul} from './alat.js?v=55f2026f';
+import {bibitSawit,LUBANG} from './desa.js?v=55f2026f';
 const PI=Math.PI,halus=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},naikTurun=(t,a,b,c,d)=>halus((t-a)/(b-a))*(1-halus((t-c)/(d-c))),buat=(f,b=TANAHLIAT)=>{const t=new Tumpuk;f(t);return t.jadi(b)},G=(...m)=>{const g=new T.Group;g.add(...m);g.visible=false;g.rotation.order='YXZ';return g};
 // d: lama gerakan, j: jarak berdiri dari sasaran, x: saat hasilnya terjadi
 export const GERAK={tanam:{d:2.3,j:.72,x:1.3,n:'Tanam bibit'},siram:{d:3,j:1.12,x:2.5,n:'Siram bibit'},panen:{d:3.1,j:1.42,x:1.5,n:'Panen tandan'},padi:{d:1.9,j:.72,x:1.15,n:'Sabit padi'},ronda:{d:2,x:1.8,n:'Periksa sekitar'},antar:{d:1.6,x:.9,n:'Serahkan pesanan'}};
@@ -53,5 +53,5 @@ export class Kerja{
   // tandan jatuh dan memantul
   for(let i=this.jatuh.length-1;i>=0;i--){const j=this.jatuh[i];j.t+=dt;if(j.t<0)continue;j.v-=13*dt;const q=j.m.position;q.y+=j.v*dt;if(!j.diam){q.x+=Math.sin(j.b)*dt*.75;q.z+=Math.cos(j.b)*dt*.75;j.m.rotation.x+=dt*2.2}if(q.y<.26){q.y=.26;if(j.v>-1.6){this.jatuh.splice(i,1)}else{j.v*=-.32;if(j.lagi)j.diam=1;j.lagi=1}}}
   if(a){if(!a.jadi&&a.t>=a.g.x){a.jadi=true;a.hasil()}if(a.t>=a.g.d){this.a=null;this.air.visible=false;a.selesai()}}}
- kamera(tp,tl,pt){const a=this.a,j=(pt?3.6:2.8)*(a.id==='panen'?1.25:1),x=Math.cos(a.ry)*a.sisi,z=-Math.sin(a.ry)*a.sisi,[X,Z]=a.sasaran,q=a.s.root.position,dekat=a.g.j?.5:0,mx=q.x+(X-q.x)*dekat,mz=q.z+(Z-q.z)*dekat,m=a.id==='panen'?1.4:.95;tp.set(mx+x*j-Math.sin(a.ry)*.9,a.id==='panen'?.95:m+.35,mz+z*j-Math.cos(a.ry)*.9);tl.set(mx,m+(pt?.02:-.02),mz)}
+ kamera(tp,tl,pt){const a=this.a,j=(pt?3.6:2.8)*(a.id==='panen'?1.25:1),x=Math.cos(a.ry)*a.sisi,z=-Math.sin(a.ry)*a.sisi,[X,Z]=a.sasaran,q=a.s.root.position,dekat=a.g.j?.5:0,mx=q.x+(X-q.x)*dekat,mz=q.z+(Z-q.z)*dekat,m=a.id==='panen'?1.4:.95;tp.set(mx+x*j-Math.sin(a.ry)*.9,a.id==='panen'?.95:m+.35,mz+z*j-Math.cos(a.ry)*.9);if(Z<-20&&a.id==='padi'){tp.x=mx+x*j*.62;tp.z=Math.max(tp.z,Z+j*.85)}tl.set(mx,m+(pt?.02:-.02),mz)}
 }

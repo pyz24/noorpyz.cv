@@ -1,7 +1,7 @@
 // Karakter realistis. Bentuk tubuh, baju, dan rambut dari MakeHuman (CC0), diolah ulang; kain, sablon, sarung, hoodie, hijab, dan peci dibuat sendiri.
-import {T} from './alat.js?v=706bf121';
-import {Ponsel} from './ponsel.js?v=706bf121';
-import {poseAksi} from './aksi.js?v=706bf121';
+import {T} from './alat.js?v=55f2026f';
+import {Ponsel} from './ponsel.js?v=55f2026f';
+import {poseAksi} from './aksi.js?v=55f2026f';
 const PI=Math.PI,JALUR=new URL('./orang/',import.meta.url).href,VQ=new URL(import.meta.url).search;
 export const PILIHAN={
  kulit:['#ffe0c4','#f6cfae','#e9b48a','#c98d62','#9a6440','#6d4329'],
@@ -63,7 +63,7 @@ export class Tokoh{
   // alas kaki
   const a=g.sepatu==='sneaker'?'sneaker':g.sepatu==='bot'?'pantofel':'sandal';const sp=pakai(a,a==='sandal'?'polos':a,g.wSepatu,{roughness:a==='pantofel'?.38:.75,ko:0});this.angkat=-Math.min(0,sp.geometry.userData.bawah);
   this.ipong.cat.color.set(g.wHp);const isi=this.isi;if(lama)isi.visible=false;this.siap=Promise.allSettled(pasang).then(()=>{if(lama){this.badan.remove(lama);lama.traverse(m=>m.material?.dispose?.())}isi.visible=true});this.pegang(this.uang)}
- async rambut(n,g){const isi=this.isi,L=await modelR(n);if(isi!==this.isi)return;const w=new T.Color(g.wRambut);await Promise.all(L.map(async({j,G})=>{const kulit=j==='kulit',m=j==='kain'?new T.MeshStandardMaterial({color:g.wHijab,roughness:.86,side:T.DoubleSide,vertexColors:true}):new T.MeshStandardMaterial(kulit?{color:w.clone().multiplyScalar(.5),transparent:true,depthWrite:false,vertexColors:true,roughness:.8,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}:{color:w.clone().multiplyScalar(1.25),roughness:.48,alphaTest:.36,alphaToCoverage:true,side:T.DoubleSide,vertexColors:true});if(kulit)m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vColor.rgb;float qa=vColor.a;diffuseColor.a=clamp(qa+(diffuseColor.a-.4)*2.6*qa*(1.-qa),0.,1.);')};if(j!=='kain')m.map=await urai2(j);const s=new T.SkinnedMesh(G,m);s.name='rambut_'+j;s.bind(this.rangka,new T.Matrix4);s.boundingSphere=BOLA;s.castShadow=!kulit;s.receiveShadow=true;isi.add(s)}))}
+ async rambut(n,g){const isi=this.isi,L=await modelR(n);if(isi!==this.isi)return;const w=new T.Color(g.wRambut);await Promise.all(L.map(async({j,G})=>{const kulit=j==='kulit',m=j==='kain'?new T.MeshStandardMaterial({color:g.wHijab,roughness:.86,side:T.DoubleSide,vertexColors:true}):new T.MeshStandardMaterial(kulit?{color:w.clone().multiplyScalar(.5),transparent:true,depthWrite:false,vertexColors:true,roughness:.8,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}:{color:w.clone().multiplyScalar(1.25),roughness:.72,alphaTest:.34,side:T.DoubleSide,vertexColors:true});if(kulit)m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vColor.rgb;float qa=vColor.a;diffuseColor.a=clamp(qa+(diffuseColor.a-.4)*2.6*qa*(1.-qa),0.,1.);')};if(j!=='kain')m.map=await urai2(j);const s=new T.SkinnedMesh(G,m);s.name='rambut_'+j;s.bind(this.rangka,new T.Matrix4);s.boundingSphere=BOLA;s.castShadow=!kulit;s.receiveShadow=true;isi.add(s)}))}
  pegang(n){this.uang=n;this.kertas.clear();if(n)this.kertas.add(uangKertas(n))}
  buang(){this.root.removeFromParent();this.isi.traverse(m=>m.material?.dispose?.());this.rangka.dispose()}
  jarak(d){this.d=d;const b=d<20;if(b!==this.by){this.by=b;this.isi.traverse(m=>{if(m.isMesh)m.castShadow=b&&!/alis|bulu/.test(m.name)})}}

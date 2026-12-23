@@ -1,14 +1,14 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=706bf121';
-import {Tokoh,AWAL} from './tokoh.js?v=706bf121';
-import {halangan,tinggi,keDunia} from './desa.js?v=706bf121';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=55f2026f';
+import {Tokoh,AWAL} from './tokoh.js?v=55f2026f';
+import {halangan,tinggi,keDunia} from './desa.js?v=55f2026f';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z);
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
- warung:[-25,-10.55,PI/2,-1,'cewe',{rambut:'kerudung',baju:'gamis',wBaju:'#39b7a5'},1.4,.55,[1.9,-.75]],
+ warung:[41.45,7.5,PI,-1,'cewe',{rambut:'kerudung',baju:'gamis',wBaju:'#39b7a5'},1.4,.55,[1.9,-.75]],
  kafe:[...LK('kafe',-1.3,-4.95),-PI/2,-1,'cowo',{rambut:'rapi',baju:'kemeja',wBaju:'#22252e',celana:'chino',wCelana:'#c9a878'},1.45],
  resto:[...LK('resto',-1.3,-4.95),-PI/2,-1,'cewe',{rambut:'kuncir',baju:'kemeja',wBaju:'#d7261e',celana:'chino',wCelana:'#22252e'},1.45],
- angkringan:[-28,5.6,0,1,'cowo',{rambut:'peci',baju:'kaos',wBaju:'#ffd028',celana:'bawah',wCelana:'#7a1e35',sepatu:'sandal',wSepatu:'#8a5429'},1.66],
+ angkringan:[48,-11.4,0,1,'cowo',{rambut:'peci',baju:'kaos',wBaju:'#ffd028',celana:'bawah',wCelana:'#7a1e35',sepatu:'sandal',wSepatu:'#8a5429'},1.66],
  alun:[-10.6,8.8,0,1,'cowo',{rambut:'poni',baju:'kaos',wBaju:'#d7261e',celana:'pendek',wCelana:'#c9a878',sepatu:'sandal',wSepatu:'#22252e'},1.66],
  bioskop:[28.05,-24.2,0,1,'cewe',{rambut:'bob',baju:'kaos',wBaju:'#d7261e',celana:'panjang',wCelana:'#22252e'},1.66]};
 // ---- menu: nama, harga hati, energi. Paling banyak 10 per tempat
@@ -22,10 +22,10 @@ export const MENU={
 const KOPI=['Kopi hitam','Espresso','Cappuccino','Es kopi susu'],NONKOPI=['Teh poci','Es teh','Teh tarik','Es matcha latte','Es cokelat','Es jeruk','Es dawet','Wedang jahe'],MANIS=['Kue cokelat','Es krim','Es campur','Puding karamel','Klepon','Pisang goreng'];
 export const jenis=n=>KOPI.includes(n)?'Kopi':NONKOPI.includes(n)?'Non kopi':MANIS.includes(n)?'Dessert':'Makanan',JENIS=['Makanan','Kopi','Non kopi','Dessert'];
 // sudut lengan: atas x y z, bawah x z
-const POSE={cowo:{sedot:[-.44,.23,.01,-1.99,.57],sodor:[-.95,.22,.14,-.26,.15],mulut:[-1.33,.45,.2,-1.67,.15],pegang:[.01,-.03,.01,-1.31,.29],kiri:[-.09,.37,-.01,-1.11,.19],sendok:[-.06,.25,.19,-1.31,.15]},
+export const POSE={cowo:{sedot:[-.44,.23,.01,-1.99,.57],sodor:[-.95,.22,.14,-.26,.15],mulut:[-1.33,.45,.2,-1.67,.15],pegang:[.01,-.03,.01,-1.31,.29],kiri:[-.09,.37,-.01,-1.11,.19],sendok:[-.06,.25,.19,-1.31,.15]},
  cewe:{sedot:[-.49,.43,-.17,-2.02,.36],sodor:[-1.24,.62,-.03,-.03,.27],mulut:[-1.49,.31,-.17,-1.6,.37],pegang:[-.33,-.02,-.3,-1.31,.45],kiri:[-.26,-.07,-.09,-1.13,.61],sendok:[-.33,-.01,-.17,-1.32,.6]}};
-const campur=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u),lengan=(k,s,q)=>{const m=s==='R'?1:-1;k('lenganA'+s,q[0],q[1]*m,q[2]*m);k('lenganB'+s,q[3],0,q[4]*m);k('jari'+s,0,0,.55*m)};
-const halus=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+export const campur=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);export const lengan=(k,s,q)=>{const m=s==='R'?1:-1;k('lenganA'+s,q[0],q[1]*m,q[2]*m);k('lenganB'+s,q[3],0,q[4]*m);k('jari'+s,0,0,.55*m)};
+export const halus=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
 // ---- makanan dan minuman. isi menyusut tiap suapan, suap adalah potongan yang dibawa ke mulut
 const KACA=new T.MeshStandardMaterial({color:'#eaf7ff',roughness:.08,transparent:true,opacity:.34,depthWrite:false,side:T.DoubleSide}),AIR=new T.MeshStandardMaterial({vertexColors:true,roughness:.2,transparent:true,opacity:.93}),UAP=new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.3,depthWrite:false});
 const tumpuk=(f,b=TANAHLIAT)=>{const t=new Tumpuk;f(t);return t.jadi(b)},cincin=(n,r,f)=>{for(let i=0;i<n;i++){const a=i*2.4,q=r*Math.sqrt((i+.5)/n);f(Math.cos(a)*q,Math.sin(a)*q,i)}};
@@ -39,7 +39,7 @@ const sate=(n,w,w2,kecil=1)=>t=>{for(let i=0;i<n;i++){const x=(i-(n-1)/2)*.034;t
 const nasi=(t,x=0,z=0,s=1)=>{t.isi(bola(16,10),'#fffdf4',{p:[x,.012,z],s:[.056*s,.036*s,.05*s]});cincin(14,.045*s,(a,b,i)=>t.isi(kapsul(.0028,.006),'#ffffff',{p:[x+a,.046*s-(a*a+b*b)*8,z+b],r:[1.4,i,i]}))};
 const goreng=(w,w2,n=5,s=[.034,.02,.026])=>t=>cincin(n,.062,(x,z,i)=>{t.isi(bola(11,8),i%2?w:w2,{p:[x,.02+(i%3)*.012,z],s,r:[.2*i,i,0]});for(let j=0;j<4;j++)t.isi(bola(6,5),w2,{p:[x+Math.cos(j*2)*.024,.026+(i%3)*.012,z+Math.sin(j*2)*.018],s:.006})});
 const mi=(t,w,n=26,y=0)=>{for(let i=0;i<n;i++){const a=i*2.4,q=.05*Math.sqrt(i/n);t.isi(donat(.026+i%3*.006,.0042,PI*1.5),w,{p:[Math.cos(a)*q,.016+y+(1-i/n)*.03,Math.sin(a)*q],r:[PI/2+Math.sin(i)*.5,Math.cos(i*2)*.4,i]})}},telur=(t,x,y,z)=>{t.isi(bola(14,8),'#ffffff',{p:[x,y,z],s:[.042,.006,.036]});t.isi(bola(12,8),'#ffb21e',{p:[x+.004,y+.006,z],s:[.016,.011,.016]})},timun=(t,x,z)=>{for(let i=0;i<3;i++){t.isi(tabung(.017,.017,.005,14),'#3f8f3a',{p:[x+i*.014,.014+i*.004,z],r:[.2,0,.15]});t.isi(tabung(.0145,.0145,.0056,14),'#dff2c0',{p:[x+i*.014,.0145+i*.004,z],r:[.2,0,.15]})}};
-const BENDA={
+export const BENDA={
  'Espresso':cangkir('#2e1509','#ffffff'),'Kopi hitam':cangkir('#23120a','#1450d2'),'Wedang jahe':cangkir('#d99a3a','#39b7a5'),
  'Cappuccino':()=>{const c=cangkir('#c08a55','#ffffff')();c.isi.add(tumpuk(t=>{t.isi(tabung(.036,.036,.004,20),'#e9cfa8',{p:[0,.052,0]});for(const s of[-1,1])t.isi(bola(10,8),'#fffaf0',{p:[s*.008,.054,-.005],s:[.012,.003,.012]});t.isi(tabung(.0135,.001,.003,3),'#fffaf0',{p:[0,.0545,.009],s:[1.2,1,1.3]})}));return c},
  'Es matcha latte':gelas('#86b552','#f4f0dc'),'Es cokelat':gelas('#5b2f18','#f0dcc4'),'Es jeruk':gelas('#ff9d1f','#ffc04d'),
@@ -77,18 +77,17 @@ export const fotoMenu=(R,n)=>{if(FOTO.has(n))return FOTO.get(n);if(!RT){RT=new T
  const g=sajian(n,1),b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3),u=b.getSize(new T.Vector3),mn=minuman(n),gl=mn&&u.y>.15,r=Math.max(u.x*.56,u.z*.5,u.y*(gl?.42:.62))*.92;if(gl)c.y-=u.y*.1;const kc=KACA.opacity;KACA.opacity=.12;PS.add(g);PK.position.set(c.x+r*.9,c.y+r*(gl?1.7:2.7),c.z+r*(gl?4.2:3.7));PK.lookAt(c);const lama=R.getRenderTarget(),a=R.getClearAlpha(),w=R.getClearColor(new T.Color),sh=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.setClearColor(0,0);R.setRenderTarget(RT);R.clear();R.render(PS,PK);const px=new Uint8Array(SG*SG*4);R.readRenderTargetPixels(RT,0,0,SG,SG,px);R.setRenderTarget(lama);KACA.opacity=kc;R.setClearColor(w,a);R.shadowMap.autoUpdate=sh;PS.remove(g);g.traverse(m=>{if(m.isMesh&&m.geometry.attributes.color)m.geometry.dispose()});
  const k=document.createElement('canvas');k.width=k.height=SG;const x=k.getContext('2d'),d=x.createImageData(SG,SG);for(let y=0;y<SG;y++)for(let i=0;i<SG;i++){const p=((SG-1-y)*SG+i)*4,q=(y*SG+i)*4,al=px[p+3];for(let j=0;j<3;j++){const v=al?Math.min(1,px[p+j]/al):0;d.data[q+j]=255*(v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055)}d.data[q+3]=al}x.putImageData(d,0,0);const h={k,u:k.toDataURL('image/png')};FOTO.set(n,h);return h};
 // ---- urutan waktu dalam detik
-const W={balik:.55,ambil:1.45,hadap:1.6,sodor:1.95,terima:2.45,pindah:2.8,mulai:3.35,suap:1.05,n:3},HABIS=W.mulai+W.suap*W.n,TUTUP=HABIS+1.1;
-const A=new T.Vector3,B=new T.Vector3,C=new T.Vector3,pasanganTangan=(o,s,v)=>{o.b['lenganB'+s].getWorldPosition(A);o.b['tangan'+s].getWorldPosition(v);return v.add(A.subVectors(v,A).normalize().multiplyScalar(.085))};
+const A=new T.Vector3;export const pasanganTangan=(o,s,v)=>{o.b['lenganB'+s].getWorldPosition(A);o.b['tangan'+s].getWorldPosition(v);return v.add(A.subVectors(v,A).normalize().multiplyScalar(.085))};
 // papan menu bergambar: x, y, z, arah, lebar. Etalase: contoh sajian yang dipajang
-const PAPAN={kafe:[...LK('kafe',-1.3,-6.5),2.4,-PI/2,4.3],resto:[...LK('resto',-1.3,-6.5),2.4,-PI/2,4.3],angkringan:[-31,7.2,1.25,.5,1.7],alun:[-13.1,9.9,1.25,.35,1.5],warung:[-23.7,-13.4,1.25,PI/2-.3,1.7],bioskop:[25.7,-22.9,1.2,.3,1.4]};
+const PAPAN={kafe:[...LK('kafe',-1.3,-6.5),2.4,-PI/2,4.3],resto:[...LK('resto',-1.3,-6.5),2.4,-PI/2,4.3],angkringan:[45,-9.8,1.25,.5,1.7],alun:[-13.1,9.9,1.25,.35,1.5],warung:[47.1,5.8,1.25,PI+.3,1.5],bioskop:[25.7,-22.9,1.2,.3,1.4]};
 const rak=(id,L,y=.94,z=-4.7)=>L.map((n,i)=>[n,...LK(id,1.95+i%3*.6,z+(i>2?-.2:.14)),y,-PI/2]);
-const PAJANG={kafe:rak('kafe',['Kue cokelat','Es krim','Roti bakar']),resto:rak('resto',['Puding karamel','Nasi goreng','Ayam goreng']),angkringan:['Nasi kucing','Sate usus','Sate telur puyuh','Gorengan','Klepon'].map((n,i)=>[n,-28+[.78,1.12,1.46,1.8,-.95][i],6.4+(i%2?-.12:.14),1.07,.3]),alun:[['Mendoan',-10.05,9.75,1.07,0],['Klepon',-9.75,9.5,1.07,0]]};
+const PAJANG={kafe:rak('kafe',['Kue cokelat','Es krim','Roti bakar']),resto:rak('resto',['Puding karamel','Nasi goreng','Ayam goreng']),angkringan:['Nasi kucing','Sate usus','Sate telur puyuh','Gorengan','Klepon'].map((n,i)=>[n,48+[.78,1.12,1.46,1.8,-.95][i],-10.6+(i%2?-.12:.14),1.07,.3]),alun:[['Mendoan',-10.05,9.75,1.07,0],['Klepon',-9.75,9.5,1.07,0]]};
 const papanMenu=(R,j)=>{const M=MENU[j],lebar=j==='kafe'||j==='resto',kol=lebar?5:2,br=Math.ceil(M.length/kol),W=lebar?1280:640,sel=lebar?W/kol-12:W/kol-16,ti=lebar?212:M.length>6?164:200,H=100+br*(ti+10)+14,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#2b1c14';x.fillRect(0,0,W,H);x.strokeStyle='#c98a4f';x.lineWidth=14;x.strokeRect(7,7,W-14,H-14);x.fillStyle='#ffe08a';x.textAlign='center';x.textBaseline='middle';x.font='64px Anton, Impact, sans-serif';x.fillText('MENU',W/2,60);
  M.forEach(([n,h],i)=>{const X=(lebar?30:24)+(i%kol)*(sel+(lebar?2:0)),Y=104+(i/kol|0)*(ti+10),f=ti-(lebar?66:62);x.fillStyle='#fffaf0';x.beginPath();x.roundRect?.(X+4,Y,sel-8,ti,14);x.fill();x.drawImage(fotoMenu(R,n).k,X+sel/2-f/2,Y+2,f,f);x.fillStyle='#1c2430';let u=lebar?30:30;do{x.font=`700 ${u}px "DM Sans", sans-serif`;u--}while(x.measureText(n).width>sel-24);x.fillText(n,X+sel/2,Y+ti-(lebar?50:44));x.fillStyle='#d7261e';x.font='700 24px "DM Sans", sans-serif';x.fillText(h+' hati',X+sel/2,Y+ti-18)});
  const p=new T.CanvasTexture(c);p.colorSpace=T.SRGBColorSpace;p.anisotropy=8;return[p,H/W]};
 export class Jajan{
- constructor(D,{label,taruh,selesai,R}){this.R=R;Object.assign(this,{D,taruh,selesai,aktif:null,P:{},X:{}});for(const j in PENJUAL){const[x,z]=PENJUAL[j];halangan.push({x,z,r:.3})}
-  this.l=label('penjual','');this.l.firstChild.style.cssText='white-space:normal;width:max-content;max-width:min(230px,34vw)';this.lewati=document.createElement('button');this.lewati.className='b w';this.lewati.textContent='Lewati';for(const j in PAPAN){const[x,z,,,w]=PAPAN[j];if(w<3)halangan.push({x,z,r:.35})}this.lewati.hidden=true;this.lewati.style.cssText='position:fixed;z-index:7;right:max(18px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))';this.lewati.addEventListener('click',()=>this.tutup());document.body.append(this.lewati)}
+ constructor(D,{label,taruh,R}){this.R=R;Object.assign(this,{D,taruh,P:{},X:{}});for(const j in PENJUAL){const[x,z]=PENJUAL[j];halangan.push({x,z,r:.3})}
+  this.l=label('penjual','');this.l.firstChild.style.cssText='white-space:normal;width:max-content;max-width:min(230px,34vw)';for(const j in PAPAN){const[x,z,,,w]=PAPAN[j];if(w<3)halangan.push({x,z,r:.35})}}
  // papan menu dan etalase dibuat saat pertama kali didekati
  pajang(j){if(this.X[j]||!PAPAN[j])return this.X[j];const g=this.X[j]=new T.Group,[x,z,y,r,w]=PAPAN[j],[p,rs]=papanMenu(this.R,j),m=new T.Mesh(new T.PlaneGeometry(w,w*rs),new T.MeshStandardMaterial({map:p,roughness:.75,emissive:'#ffffff',emissiveMap:p,emissiveIntensity:.32}));m.position.set(x,y,z);m.rotation.y=r;g.add(m);
   if(w<3){const t=new Tumpuk,L=tinggi({x,z},0);t.dalam(x,0,z,r,()=>{t.isi(kotakB(w+.1,w*rs+.1,.06,.02),'#6b3d20',{p:[0,y,-.04]});for(const s of[-1,1])t.isi(kotakB(.07,y+w*rs/2-L,.07,.02),'#6b3d20',{p:[s*(w/2-.1),(y+w*rs/2+L)/2,-.08]})});g.add(t.jadi(TANAHLIAT))}
@@ -96,30 +95,9 @@ export class Jajan{
   for(const[n,a,b,h,q]of PAJANG[j]||[]){const o=sajian(n,1.5);o.position.set(a,h+o.userData.dasar,b);o.rotation.y=q;g.add(o)}this.D.add(g);return g}
  penjual(j){if(!this.P[j]){const[x,z,r,,jk,gaya,,y]=PENJUAL[j],o=new Tokoh(jk,{...AWAL[jk],...gaya});o.root.position.set(x,y??tinggi({x,z},0),z);o.root.rotation.y=r;this.D.add(o.root);this.P[j]=o}return this.P[j]}
  // ucapan singkat di luar adegan jajan
- ucap(j,t){if(this.aktif)return;this.kata(t);this.u={j,t:2.6}}
+ ucap(j,t){if(this.P[j]?.masak!==undefined)return;this.kata(t);this.u={j,t:2.6}}
  kata(t){const e=this.l.firstChild;e.textContent=t;e.hidden=!t}
- mulai(j,nama,s){this.tutup();this.u=null;s.aksi=null;const o=this.penjual(j),r=PENJUAL[j][2],b=(BENDA[nama]||BENDA['Tahu aci'])(),q=s.root.position;b.g.visible=false;b.g.rotation.order='YXZ';b.g.scale.setScalar(1.3);this.D.add(b.g);if(b.suap){b.suap.visible=false;b.suap.rotation.order='YXZ';b.suap.scale.setScalar(1.3);this.D.add(b.suap)}if(b.uap){b.kabut=[0,1,2].map(()=>{const m=new T.Mesh(bola(8,6),UAP);b.g.add(m);return m})}
-  s.joget=s.lambai=0;this.aktif={j,nama,s,o,b,t:0,r,dari:[q.x,q.z],ke:[PENJUAL[j][0]+Math.sin(r)*PENJUAL[j][6],PENJUAL[j][1]+Math.cos(r)*PENJUAL[j][6]],kata:0};this.aktif.y=tinggi({x:this.aktif.ke[0],z:this.aktif.ke[1]},0);s.pose=k=>this.posePembeli(k);o.pose=k=>this.posePenjual(k);this.kata(`${nama} satu, siap!`);this.lewati.hidden=false}
- tutup(){const a=this.aktif;if(!a)return;this.aktif=null;a.s.pose=a.o.pose=null;for(const g of[a.b.g,a.b.suap])if(g){this.D.remove(g)}a.b.g.traverse(m=>{if(m.isMesh&&m.geometry.attributes.color)m.geometry.dispose()});a.b.suap?.geometry.dispose();a.s.root.position.set(a.ke[0],a.y,a.ke[1]);a.s.root.rotation.y=a.r+PI;this.kata('');this.lewati.hidden=true;a.o.lambai=1.2;this.selesai(a.nama,a.r)}
- // seberapa dekat tangan ke mulut, 0 sampai 1
- dekat(t){const u=(t-W.mulai)/W.suap;if(u<0||u>=W.n)return 0;const f=u%1;return halus(f/.32)*(1-halus((f-.62)/.3))}
- posePenjual(k){const a=this.aktif;if(!a)return;const t=a.t,p=POSE[a.o.jk],dua=a.b.cara==='suap';if(t>W.balik&&t<W.ambil){const g=Math.sin(t*13)*.12;lengan(k,'R',campur(p.pegang,p.sodor,.35+g));lengan(k,'L',campur(p.kiri,p.sodor,.3-g));k('kepala',.28)}else if(t>=W.ambil&&t<W.pindah){const u=halus((t-W.sodor)/.4);lengan(k,dua?'L':'R',campur(dua?p.kiri:p.pegang,p.sodor,u));if(dua)lengan(k,'R',campur(p.sendok,p.sodor,u));k('perut',.07*u);k('kepala',.1)}}
- posePembeli(k){const a=this.aktif;if(!a)return;const t=a.t,p=POSE[a.s.jk],c=a.b.cara;if(t<W.terima||t>HABIS+.35)return;if(t<W.pindah+.12){lengan(k,c==='suap'?'L':'R',p.sodor);if(c==='suap')lengan(k,'R',p.sodor);k('perut',.06);return}
-  const d=this.dekat(t);if(c==='suap'){lengan(k,'L',p.kiri);lengan(k,'R',campur(p.sendok,p.mulut,d*(a.s.jk==='cewe'?.93:.8)));k('kepala',.2-.08*d)}else{lengan(k,'R',campur(p.pegang,c==='sedot'?p.sedot:p.mulut,c==='sedot'?d*.88:d));k('kepala',c==='sedot'?.2*d:-.2*d)}}
  // dipanggil setelah semua tokoh bergerak
- gerak(dt,wkt,p,kam){for(const j in PENJUAL){const[x,z,r]=PENJUAL[j],d=Math.hypot(p.x-x,p.z-z);if(d>30){if(this.P[j])this.P[j].root.visible=false;if(this.X[j])this.X[j].visible=false;continue}if(!this.X[j]&&!this.baru){this.baru=1;setTimeout(()=>{this.pajang(j);this.baru=0},60)}else if(this.X[j])this.X[j].visible=true;const o=this.penjual(j);o.root.visible=true;o.jarak(Math.hypot(kam.x-x,kam.z-z));let ar=r;const a=this.aktif;if(a?.j===j)ar=a.t>W.balik&&a.t<W.hadap?r+2.5:r;else if(o.aksi)ar=o.root.rotation.y;else if(d<4)ar=r+Math.max(-1.1,Math.min(1.1,Math.atan2(Math.sin(Math.atan2(p.x-x,p.z-z)-r),Math.cos(Math.atan2(p.x-x,p.z-z)-r))));o.root.rotation.y+=(ar-o.root.rotation.y)*Math.min(1,dt*(a?.j===j?9:5));o.gerak(dt,0,wkt+x)}
-  const a=this.aktif;if(!a){if(this.u&&(this.u.t-=dt)>0)this.taruh(this.l,this.P[this.u.j].root.position,2.02);else{this.u=null;this.l.style.display='none'}return}a.t+=dt;const{t,s,o,b}=a,q=s.root.position,u=halus(t/.5);
-  q.set(a.dari[0]+(a.ke[0]-a.dari[0])*u,q.y+(a.y-q.y)*u,a.dari[1]+(a.ke[1]-a.dari[1])*u);{const e=a.r+PI-s.root.rotation.y;s.root.rotation.y+=Math.atan2(Math.sin(e),Math.cos(e))*Math.min(1,dt*10)}s.kertas.visible=false;
-  if(a.kata===0&&t>W.ambil+.3){a.kata=1;this.kata(`Ini ${a.nama[0].toLowerCase()+a.nama.slice(1)}nya, silakan!`)}if(a.kata===1&&t>W.pindah+.3){a.kata=2;this.kata('')}if(a.kata===2&&t>HABIS){a.kata=3;this.kata('Makasih, mampir lagi ya!');o.lambai=1.1}
-  s.root.updateMatrixWorld(true);o.root.updateMatrixWorld(true);
-  // benda ikut tangan
-  const S=b.cara==='suap'?'L':'R',d=this.dekat(t),n=Math.max(0,(t-W.mulai)/W.suap);b.g.visible=t>W.ambil&&t<HABIS+.35;if(b.g.visible){pasanganTangan(o,S,B);pasanganTangan(s,S,C);const m=halus((t-W.pindah+.15)/.35);b.g.position.lerpVectors(B,C,m);b.g.position.y+=b.cara==='suap'?b.naik??.04:.015;b.g.rotation.y=(m>.5?s:o).root.rotation.y;if(b.cara==='suap'){const f=.075*(2*m-1);b.g.position.x-=Math.sin(a.r)*f;b.g.position.z-=Math.cos(a.r)*f}b.g.rotation.x=b.cara==='teguk'?-.75*d:b.cara==='sedot'?-.12*d:0}
-  // isinya berkurang tiap suapan
-  let sisa=1;for(let i=0;i<W.n;i++)sisa-=halus((n-i-.4)/.3)/W.n;sisa=Math.max(.001,sisa);if(b.cara==='suap'){const e=Math.max(.001,Math.min(1,sisa*1.02));b.isi.scale.set(.35+.65*e,.2+.8*e,.35+.65*e);b.isi.visible=sisa>.02}else{b.isi.scale.y=Math.max(.04,sisa);if(b.es)b.es.position.y=-.066+.075*(sisa-.35)}
-  if(b.kabut)b.kabut.forEach((m,i)=>{const f=(wkt*.6+i/3)%1;m.position.set(Math.sin(wkt*2+i*2)*.012,.05+f*.13,Math.cos(wkt+i)*.01);m.scale.setScalar((.012+f*.018)*Math.sin(f*PI)*Math.min(1,sisa*2)+.0001)});
-  if(b.suap){const f=n%1,di=t>W.mulai-.3&&t<HABIS&&(b.sendok||f<.55);b.suap.visible=di;if(di){pasanganTangan(s,'R',C);b.suap.position.copy(C);b.suap.rotation.y=s.root.rotation.y+PI*d;b.suap.rotation.x=0}}
-  this.taruh(this.l,o.root.position,2.02);if(t>TUTUP)this.tutup()}
- // kamera dari samping, lalu mendekat ke pembeli waktu makan
- kamera(tp,tl,pt){const a=this.aktif,i=PENJUAL[a.j][3],r=a.r,m=halus((a.t-W.pindah-.15)/.8),x=Math.sin(r),z=Math.cos(r),sx=Math.cos(r)*i,sz=-Math.sin(r)*i,[X,Z]=a.ke,j1=pt?5.1:3.1,[f1,f2]=PENJUAL[a.j][8]||[.3,.5],j2=pt?2.25:1.85,JARAK=PENJUAL[a.j][6];
-  const ax=X-x*JARAK/2+sx*j1+x*f1,az=Z-z*JARAK/2+sz*j1+z*f1,bx=X+sx*j2*.86-x*j2*f2,bz=Z+sz*j2*.86-z*j2*f2;tp.set(ax+(bx-ax)*m,1.75+.32*m,az+(bz-az)*m);tl.set(X-x*JARAK/2*(1-m*.82),(pt?1.18:1.4)+.1*m,Z-z*JARAK/2*(1-m*.82))}
+ gerak(dt,wkt,p,kam){for(const j in PENJUAL){const[x,z,r]=PENJUAL[j],d=Math.hypot(p.x-x,p.z-z);if(d>30){if(this.P[j])this.P[j].root.visible=false;if(this.X[j])this.X[j].visible=false;continue}if(!this.X[j]&&!this.baru){this.baru=1;setTimeout(()=>{this.pajang(j);this.baru=0},60)}else if(this.X[j])this.X[j].visible=true;const o=this.penjual(j);o.root.visible=true;o.jarak(Math.hypot(kam.x-x,kam.z-z));let ar=r;if(o.masak!==undefined)ar=o.masak;else if(o.aksi)ar=o.root.rotation.y;else if(d<4)ar=r+Math.max(-1.1,Math.min(1.1,Math.atan2(Math.sin(Math.atan2(p.x-x,p.z-z)-r),Math.cos(Math.atan2(p.x-x,p.z-z)-r))));o.root.rotation.y+=(ar-o.root.rotation.y)*Math.min(1,dt*5);o.gerak(dt,0,wkt+x)}
+  if(this.u&&(this.u.t-=dt)>0)this.taruh(this.l,this.P[this.u.j].root.position,2.02);else if(this.u||!this.l.firstChild.textContent){this.u=null;this.l.style.display='none'}}
 }
