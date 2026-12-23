@@ -1,8 +1,8 @@
-import {T,Tumpuk,TANAHLIAT,bola,kapsul,tabung,donat,kotak,kotakB,putar,buang,datar} from './alat.js?v=8acb9f08';
+import {T,Tumpuk,TANAHLIAT,bola,kapsul,tabung,donat,kotak,kotakB,putar,buang,datar} from './alat.js?v=deb904aa';
 const TANAM=[],tanam=(j,x,z,s)=>TANAM.push([j,x,z,s,acak()*6]);
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
-import {MOBIL,WMOBIL,buatMobil,LAMPUM} from './mobil.js?v=8acb9f08';import {MOTOR,buatMotor} from './motor.js?v=8acb9f08';import {bangunRumah,kolamRenang,KOLAM,malamRumah} from './rumah.js?v=8acb9f08';import {buatAlun} from './alun.js?v=8acb9f08';export {KOLAM,malamRumah,MOBIL,WMOBIL,buatMobil,LAMPUM,MOTOR,buatMotor};
-import {tanahNyata,BTANAM,laut as lautNyata,gunung,sawitG,bibitG,PELEPAH} from './nyata.js?v=8acb9f08';
+import {MOBIL,WMOBIL,buatMobil,LAMPUM} from './mobil.js?v=deb904aa';import {MOTOR,buatMotor} from './motor.js?v=deb904aa';import {bangunRumah,kolamRenang,KOLAM,malamRumah} from './rumah.js?v=deb904aa';import {buatAlun} from './alun.js?v=deb904aa';export {KOLAM,malamRumah,MOBIL,WMOBIL,buatMobil,LAMPUM,MOTOR,buatMotor};
+import {tanahNyata,BTANAM,laut as lautNyata,gunung,sawitG,bibitG,PELEPAH} from './nyata.js?v=deb904aa';
 // ---- denah: alun-alun di tengah, gedung umum di utara, kuliner dan usaha di timur, perumahan di selatan, sawah dan kebun di barat
 export const TEMPAT={gapura:[0,60],taman:[0,0],kantor:[-20,-28],balai:[0,-30],bioskop:[22,-26],warung:[43,8.5],angkringan:[48,-9],kafe:[28.5,-9],resto:[28.5,9],rumah4:[-33,30.6],rumah1:[-19,30.2],rumah2:[15,28.6],rumah3:[31,30.2],rumah5:[-20,50.6],rumah6:[23,54],pos:[8,55],showroom:[57,9.5],motor:[41.8,31.5],sawit:[-51.2,11.7],sawah:[-42.3,-11],jagung:[-42,-28],usaha:[38.5,-20],alun:[-10.5,10.5]};
 // lahan cabang: x, z, arah hadap
