@@ -1,25 +1,25 @@
-import {T,Tumpuk,TANAHLIAT,bola,tabung,buang} from './alat.js?v=9af0e869';
-import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=9af0e869';
-import {studio} from './studio.js?v=9af0e869';
-import {Rumput,U,jagungG,TUMBUHAN} from './nyata.js?v=9af0e869';
-import {Santap} from './santap.js?v=9af0e869';
-import {Kunci,AMAN} from './kunci.js?v=9af0e869';
-import {KUNCIAN,buatRumahVila,lantaiMobil,jarakSungai,PINTU,dekatkan,sinar,berumput,bukitT,TITIKKOL,buatKol,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LUBANG,LADANG,TITIKJAGUNG,MEJA,MOBIL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAYAR,JALAN,LAHAN,HALANG_CABANG,buatCabang,buatMobil,bibitSawit,KULIT,diRuang,KASIR,keDunia} from './desa.js?v=9af0e869';
-import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=9af0e869';
-import {Bunyi} from './bunyi.js?v=9af0e869';
-import {Suara} from './suara.js?v=9af0e869';
-import {Film} from './film.js?v=9af0e869';
-import {Tv} from './tv.js?v=9af0e869';
-import {buatPlang} from './plang.js?v=9af0e869';
-import {Awan} from './awan.js?v=9af0e869';
-import {Akun} from './akun.js?v=9af0e869';import{muka,formProfil,profilSaya}from'./profil.js?v=9af0e869';
-import {Alam} from './hewan.js?v=9af0e869';
-import {Obrolan} from './obrolan.js?v=9af0e869';
-import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=9af0e869';
-import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian} from './jajan.js?v=9af0e869';
-import {Kerja,GERAK} from './kerja.js?v=9af0e869';
-import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=9af0e869';
-import {Dana,PROYEK,PAPAN} from './dana.js?v=9af0e869';
+import {T,Tumpuk,TANAHLIAT,bola,tabung,buang} from './alat.js?v=01866f0c';
+import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=01866f0c';
+import {studio} from './studio.js?v=01866f0c';
+import {Rumput,U,jagungG,TUMBUHAN} from './nyata.js?v=01866f0c';
+import {Santap} from './santap.js?v=01866f0c';
+import {Kunci,AMAN} from './kunci.js?v=01866f0c';
+import {KUNCIAN,buatRumahVila,lantaiMobil,jarakSungai,PINTU,dekatkan,sinar,berumput,bukitT,TITIKKOL,buatKol,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LUBANG,LADANG,TITIKJAGUNG,MEJA,MOBIL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAYAR,JALAN,LAHAN,HALANG_CABANG,buatCabang,buatMobil,bibitSawit,KULIT,diRuang,KASIR,keDunia} from './desa.js?v=01866f0c';
+import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=01866f0c';
+import {Bunyi} from './bunyi.js?v=01866f0c';
+import {Suara} from './suara.js?v=01866f0c';
+import {Film} from './film.js?v=01866f0c';
+import {Tv} from './tv.js?v=01866f0c';
+import {buatPlang} from './plang.js?v=01866f0c';
+import {Awan} from './awan.js?v=01866f0c';
+import {Akun} from './akun.js?v=01866f0c';import{muka,formProfil,profilSaya}from'./profil.js?v=01866f0c';
+import {Alam} from './hewan.js?v=01866f0c';
+import {Obrolan} from './obrolan.js?v=01866f0c';
+import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=01866f0c';
+import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian} from './jajan.js?v=01866f0c';
+import {Kerja,GERAK} from './kerja.js?v=01866f0c';
+import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=01866f0c';
+import {Dana,PROYEK,PAPAN} from './dana.js?v=01866f0c';
 let KN;const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),UJI=location.search.includes('uji'),LAIN={cowo:'cewe',cewe:'cowo'};
 // ---- simpanan
 const KUNCI='kampung3d';let S={jk:'cowo',nama:{cowo:'',cewe:''},gaya:structuredClone(AWAL),uang:0,like:10,kenyang:80,hari:1,jam:.12,kerja:0,bekal:[],foto:[],pos:{},online:null,tunai:0,menara:0,rumah:{},mobil:[],parkir:null,sawit:0,salam:0,wid:'',izin:{},usaha:{},setor:0,tahap:0,mulai:false};
@@ -133,7 +133,7 @@ $('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 // ---- aksi di dekat tempat
 const pindah=(x,z,keluar)=>{const p=saya().root.position;p.set(x,0,z);saya().root.rotation.y=keluar?-Math.PI/2:Math.PI/2;yaw=-Math.PI/2+(keluar?Math.PI:0);if(ikut)dia().root.position.set(x,0,z+.9);hud()};
 const lewatPintu=(i,f)=>{if(lewatPintu.t)return;const d=PINTU[i].userData;d.buka=1;BY.main('pintu');lewatPintu.t=setTimeout(()=>{f();baru=true;lewatPintu.t=setTimeout(()=>{d.buka=0;BY.main('tutup');lewatPintu.t=0},UJI?0:420)},UJI?0:520)};
-const bukaTv=async()=>{tv.matikan();await tv.siapkan();mode='panel';hud();panel(tv.daftar())};$('pn').addEventListener('click',e=>{const b=e.target.closest('[data-tv]');if(!b)return;const p=tv.putar(+b.dataset.tv);if(!p)return;if(p.ig&&!p.file)panel(`<h2>${esc(p.judul)}</h2><p>Karya <b>${esc(p.oleh)}</b>. Videonya dibuka di Instagram pembuatnya.</p><div class="bw"><a class="b" href="${esc(p.ig)}" target="_blank" rel="noopener" data-a="tutup">Tonton di Instagram</a><button class="b w" data-a="tutup">Tutup</button></div>`);else{tutup();kabar('Sedang tayang: '+p.judul,2600)}});
+const bukaTv=async()=>{tv.matikan();await tv.siapkan();mode='panel';hud();panel(tv.daftar())};$('pn').addEventListener('click',e=>{const b=e.target.closest('[data-tv]');if(!b)return;const p=tv.putar(+b.dataset.tv);if(!p)return;if(p.ig&&!p.file)panel(`<h2>${esc(p.judul)}</h2><p>Karya <b>${esc(p.oleh)}</b>. Videonya dibuka di Instagram pembuatnya.</p><div class="bw"><a class="b" href="${esc(p.ig)}" target="_blank" rel="noopener" data-a="tutup">Tonton di Instagram</a><button class="b w" data-a="tutup">Tutup</button></div>`);else{tutup();kabar(`Sedang tayang: ${p.judul}${p.ig?', karya '+p.oleh:''}`,3200)}});
 const cariAksi=()=>{const L=[];const q=(p,r,n,f)=>{const d=jr(p);if(d<r)L.push([d,n,f])};
  if(naik){L.length=0;L.push([0,S.mobil[S.parkir.i].m?'Turun dari motor':'Turun dari mobil',turun],[1,'Klakson',()=>{BY.main('klakson')}])}else if(duduk?.[4]){L.push([0,'Layar penuh',layarPenuh],[1,film.bunyi?'Matikan suara':'Nyalakan suara',()=>film.suara(!film.bunyi)],[2,'Berdiri',bangun])}else{const rg=diRuang(saya().root.position);for(const i in KASIR)rg===i?q(keDunia(i,0,-.2),1.5,'Keluar',()=>lewatPintu(i,()=>pindah(...keDunia(i,0,2.6),1))):rg||q(TITIK[i],2.3,i==='kafe'?'Masuk kafe':'Masuk resto',()=>lewatPintu(i,()=>pindah(...keDunia(i,0,-2.5))));aksiKerja(L);if(meja()){const m=meja();misiK.f===1?q(PT(misiK.j),1.9,'Ambil pesanan',ambilPesan):q(m[1],2.6,misiK.f?`Antar ke ${m[0]}`:'Lihat pesanan',misiK.f?antarMeja:tanyaMeja)}
  if(S.mobil.length&&S.parkir)q([S.parkir.x,S.parkir.z],S.mobil[S.parkir.i].m?2.1:3,S.mobil[S.parkir.i].m?'Naik motor':'Naik mobil',naikMobil);if(gendong)L.push([0,`Lepaskan ${gendong.j}`,lepasHewan]);if(S.bekal.length&&!misiK&&S.kenyang<96)L.push([2.2,`Makan bekal: ${S.bekal[0][0]}`,makanBekal]);if(!duduk&&!(misiK&&meja())){const Y=saya().root.position.y,ks=KURSI.filter(k=>Math.abs((k[6]||0)-Y)<1.2&&kosong(k)).sort((a,b)=>jr(a)-jr(b)),k=ks[0];if(k)q(k,k[6]===undefined?1.7:1.25,k[4]?'Duduk nonton film':k[5]===3?'Rebahan':'Duduk',()=>dudukDi(k));const rm=diRumah(saya().root.position),ks2=rm&&(S.rumah[rm]||rm==='vila'&&kades)&&!misiK&&ks.find(k=>k[5]===3);if(ks2)q(ks2,2.1,'Tidur',()=>{dudukDi(ks2);tidur(true)})}if(!adaKades())q([KD.root.position.x,KD.root.position.z],2.3,'Salam ke Kepala Desa',salam);
@@ -141,7 +141,7 @@ const cariAksi=()=>{const L=[];const q=(p,r,n,f)=>{const d=jr(p);if(d<r)L.push([
  if(!misiK){q(TITIK.balai,3,'Adakan pernikahan',mintaNikah);for(const t in MENU)q(PT(t),KASIR[t]?1.9:2.6,'Pesan makan',()=>makan(t));q(TITIK.showroom,3,'Lihat mobil',()=>showroom(2,WMOBIL[1],0));q(TITIK.motor,3,'Lihat motor',()=>showroom(4,WMOBIL[3],1));{q(TITIK.jagung,3.6,'Kerja panen jagung',()=>loker('jagung'));q(TITIK.sayur,3.2,'Kerja panen kol',()=>loker('sayur'));q(TITIK.warung,2.61,'Kerja antar pesanan',()=>loker('warung'));q(TITIK.sawah,3.6,'Kerja panen padi',()=>loker('sawah'));q(TITIK.pos,3,'Kerja ronda',()=>loker('ronda'));q(KASIR.kafe,1.91,'Kerja di kafe',()=>loker('kafe'));q(KASIR.resto,1.91,'Kerja di resto',()=>loker('resto'));q(TITIK.sawit,4,NK[tahapSawit()][0],()=>loker('sawit'))}if(S.kenyang<90)q(TITIK.pos,2.99,'Istirahat',()=>tidur());q(PAPAN,3.4,'Lihat Dana Desa',bukaDana)}
  jaring?.warga.forEach(w=>{if(!w.o)return;const m=w.o.root.position;q([m.x,m.z],2.4,`Kasih hati ke ${w.nama}`,()=>{const n=Date.now();if(n-(w.ku||0)<60000){kabar(`Tunggu sebentar sebelum kasih hati ke ${w.nama} lagi`);return}w.ku=n;jaring.like(w.id);kabar(`Hati terkirim ke ${w.nama}`)});if(S.tunai)q([m.x,m.z],2.39,`Kasih ${rp(S.tunai)} ke ${w.nama}`,()=>{const n=Date.now();if(n-(w.kasih||0)<5000)return;w.kasih=n;jaring.uang(w.id,S.tunai);kabar(`${rp(S.tunai)} diberikan ke ${w.nama}`);S.tunai=0;saya().pegang(0);hud()})});
  RUMAH.forEach((r,i)=>q(TITIK[r.id],2.6,S.rumah[r.id]?'Cat rumahmu':`Lihat ${r.n}`,()=>S.rumah[r.id]?catRumah(i):jualRumah(i)));}
- if(!naik&&!misiK){const t=diRumah(saya().root.position)&&tv.dekat(saya().root.position,duduk?5:3.4);if(t){tv.nyala?L.push([.2,'TV layar penuh',()=>layarPenuh(tv.f.kanvas)],[.3,'Ganti saluran atau matikan',bukaTv]):L.push([1.2,'Nonton TV',bukaTv])}}KN.aksi(L);L.sort((a,b)=>a[0]-b[0]);dekat=L.slice(0,3);const e=$('aksi'),k=dekat.map(x=>x[1]).join('|');if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=dekat.map((x,i)=>`<button class="b" data-i="${i}">${esc(x[1])}</button>`).join('')}e.hidden=!dekat.length};
+ if(!naik&&!misiK){const t=diRumah(saya().root.position)&&tv.dekat(saya().root.position,duduk?5:3.4);if(t){tv.nyala?L.push([.2,'TV layar penuh',()=>layarPenuh(tv.f.kanvas)],[.3,'Ganti saluran atau matikan',bukaTv],...(tv.program[tv.i]?.ig?[[.4,'Instagram pembuatnya',()=>window.open(tv.program[tv.i].ig,'_blank','noopener')]]:[])):L.push([1.2,'Nonton TV',bukaTv])}}KN.aksi(L);L.sort((a,b)=>a[0]-b[0]);dekat=L.slice(0,3);const e=$('aksi'),k=dekat.map(x=>x[1]).join('|');if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=dekat.map((x,i)=>`<button class="b" data-i="${i}">${esc(x[1])}</button>`).join('')}e.hidden=!dekat.length};
 // ---- duduk, mobil, kepala desa
 const kosong=k=>!PLG.some(t=>t.on&&t.k===k)&&![...LW.values()].some(w=>Math.hypot(w.o.root.position.x-k[0],w.o.root.position.z-k[1])<.6&&Math.abs(w.o.root.position.y-(k[6]||0))<1.4),tempatDuduk=(o,k)=>{o.duduk=k[5]===3?6:k[5]===2||k[3]<.3?3:1;o.root.position.set(k[0],k[5]===3?k[3]:k[3]-.42,k[1]);o.root.rotation.y=k[2]};
 const dudukSini=t=>{const s=saya(),p=s.root.position,w=t==='rebahan'?3:2;if(duduk){const sama=(duduk[5]===3)===(w===3);bangun();if(sama)return}if(gendong)lepasHewan();const k=KURSI.filter(q=>!q[4]&&(q[5]===3)===(w===3)&&kosong(q)&&jr(q)<1.6&&Math.abs((q[6]||0)-p.y)<1.2).sort((a,b)=>jr(a)-jr(b))[0];dudukDi(k||[p.x,p.z,s.root.rotation.y,p.y+.02,undefined,w])};const dudukDi=k=>{const p=saya().root.position;asal=[p.x,p.z,p.y];duduk=k;BY.main('duduk');laci?.posisi(k[5]===3?2:1);if(k[4]){film.suara(true);kabar('Sedang tayang: '+film.judul,3000)}tapak=true;vy=0;tempatDuduk(saya(),k);hud();if(ikut){const b=KURSI.filter(q=>q!==k&&kosong(q)&&Math.hypot(q[0]-k[0],q[1]-k[1])<3.6).sort((a,b)=>Math.hypot(a[0]-k[0],a[1]-k[1])-Math.hypot(b[0]-k[0],b[1]-k[1]))[0];if(b)tempatDuduk(dia(),b)}},layarPenuh=k=>{mode='layar';hud();const l=$('lay');l.querySelectorAll('canvas').forEach(c=>c.remove());l.prepend(k instanceof HTMLCanvasElement?k:film.kanvas);l.hidden=false},tutupLayar=()=>{if(mode!=='layar')return;$('lay').hidden=true;mode='main';hud()},bangun=()=>{if(!duduk)return;if(duduk[4])film.suara(false);duduk=null;laci?.posisi(0);hud();for(const j in O)O[j].duduk=0;const p=saya().root.position;p.set(asal[0],asal[2]||0,asal[1]);tabrak(p,.4);if(ikut){const q=dia().root.position;q.y=0;tabrak(q,.36)}};
