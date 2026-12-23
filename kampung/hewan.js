@@ -1,7 +1,7 @@
 // Hewan kampung dan langit. Semua digambar sendiri dari bentuk kecil supaya tetap bagus dilihat dari dekat.
-import {kubah,U} from './nyata.js?v=d29aadee';
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat} from './alat.js?v=d29aadee';
-import {tabrak,diRumah,bukitT} from './desa.js?v=d29aadee';
+import {kubah,U} from './nyata.js?v=9d4dbc72';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat} from './alat.js?v=9d4dbc72';
+import {tabrak,diRumah,bukitT} from './desa.js?v=9d4dbc72';
 const PI=Math.PI,G=(isi,b=TANAHLIAT)=>{const t=new Tumpuk;isi(t);return t.jadi(b)},taruh=(m,x,y,z,i)=>{const g=new T.Group;g.position.set(x,y,z);m&&g.add(m);i.add(g);return g};
 const ac=(x,y=0,z=0)=>{const f=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return f-Math.floor(f)},ns=(x,y,z)=>{const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),h=t=>t*t*(3-2*t),u=h(x-i),v=h(y-j),w=h(z-k),l=(a,b,t)=>a+(b-a)*t;return l(l(l(ac(i,j,k),ac(i+1,j,k),u),l(ac(i,j+1,k),ac(i+1,j+1,k),u),v),l(l(ac(i,j,k+1),ac(i+1,j,k+1),u),l(ac(i,j+1,k+1),ac(i+1,j+1,k+1),u),v),w)};
 // ---- badan utuh dari beberapa kapsul yang melebur. L: [dari, ke, jari-jari awal, jari-jari akhir]
@@ -51,7 +51,7 @@ const BENTUK={
   const kaki=[-1,1].map(s=>taruh(G(t=>{const w='#df8f26';t.isi(tabung(.0085,.0095,.07,8),w,{p:[0,-.035,0]});for(const a of[-.45,0,.45])t.isi(kapsul(.0055,.050),w,{p:[Math.sin(a)*.028,-.071,Math.cos(a)*.028],r:[PI/2,0,-a]});t.isi(tabung(.046,.046,.0035,3),campur(w,'#b86f1a',.3),{p:[0,-.074,.022]})}),s*.045,.078,.01,r));
   return{r,gerak(w,l){kaki.forEach((q,i)=>q.rotation.x=Math.sin(w*12+i*PI)*.7*l);b.rotation.z=Math.sin(w*12)*.09*l;k.rotation.y=l<.1?Math.sin(w*.9)*.6:0;k.rotation.x=l<.1&&Math.sin(w*.5)>.6?.9:0}}}};
 function geoD(D,warna){const g=new T.BufferGeometry,n=D.P.length/3,C=new Float32Array(n*3);for(let k=0;k<n;k++){CW.set(warna(D.P[k*3],D.P[k*3+1],D.P[k*3+2],D.N[k*3+1]));C.set([CW.r*.8,CW.g*.8,CW.b*.8],k*3)}g.setAttribute('position',new T.BufferAttribute(D.P,3));g.setAttribute('normal',new T.BufferAttribute(D.N,3));g.setAttribute('color',new T.BufferAttribute(C,3));g.setIndex(D.I);return g}
-const ISI=[['ayam',['#a8461c','#1f4d3a','#d98a2b'],-36,31,7],['ayam',['#f1ece0','#d8d0bd','#fffaf0'],-37,29,6],['ayam',['#4a3020','#241712','#7a4e2a'],-20,27,6],['ayam',['#b5702c','#5a3416','#e0a85a'],33,27,6],['kucing',['#e58f3a','#b9611c','#fbf3e6'],-19,-5,5],['kucing',['#8b8d92','#4e5056','#f2f2f2'],19.500,12,7],['kucing',['#f4efe6','#c9793a','#ffffff'],24,-21,5],['kambing',['#f0e9dc','#c9bca6'],-38,24,5],['kambing',['#7a5638','#4a3322'],-39.5,22,5],['kambing',['#d8cbb6','#6b4a30'],-31,-47.6,6],['bebek',['#f7f4ea','#dcd6c4'],-39.8,-9,4],['bebek',['#f7f4ea','#dcd6c4'],-40.5,-6.5,4],['bebek',['#c9a477','#8a6440'],-41,-8,4]];
+const ISI=[['ayam',['#a8461c','#1f4d3a','#d98a2b'],-36,31,7],['ayam',['#f1ece0','#d8d0bd','#fffaf0'],-37,29,6],['ayam',['#4a3020','#241712','#7a4e2a'],-20,27,6],['ayam',['#b5702c','#5a3416','#e0a85a'],33,27,6],['kucing',['#e58f3a','#b9611c','#fbf3e6'],-19,-5,5],['kucing',['#8b8d92','#4e5056','#f2f2f2'],19.500,12,7],['kucing',['#f4efe6','#c9793a','#ffffff'],24,-21,5],['kambing',['#f0e9dc','#c9bca6'],-36.4,21,2.4],['kambing',['#7a5638','#4a3322'],-36.6,25,2.4],['kambing',['#d8cbb6','#6b4a30'],-31,-47.6,6],['bebek',['#f7f4ea','#dcd6c4'],-39.8,-9,4],['bebek',['#f7f4ea','#dcd6c4'],-40.5,-6.5,4],['bebek',['#c9a477','#8a6440'],-41,-8,4]];
 export class Alam{
  constructor(D){this.H=ISI.map(([j,w,x,z,r],i)=>{const h=BENTUK[j](w);h.r.position.set(x,bukitT(x,z),z);h.r.scale.setScalar(j==='kambing'?1.05:1.15);D.add(h.r);return Object.assign(h,{j,x,z,rd:r,t:i*.7,l:0,v:j==='kambing'?.7:j==='kucing'?1.1:.8,tx:x,tz:z,s:i*3.1})});
   // kupu-kupu
