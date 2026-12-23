@@ -264,6 +264,108 @@ end $$;
 revoke all on function public.kampung_profil(text),public.kampung_profil_simpan(text,int,text),public.kampung_foto(text[]) from public,anon;
 grant execute on function public.kampung_profil(text),public.kampung_profil_simpan(text,int,text),public.kampung_foto(text[]) to authenticated;
 
+-- dana kampung: kas bersama dari hasil sawit, dipakai Kepala Desa untuk pembangunan dan bansos
+alter table kampung.warga add column if not exists kades boolean not null default false;
+create table if not exists kampung.dana(id int primary key default 1 check(id=1),saldo bigint not null default 0 check(saldo>=0),masuk bigint not null default 0);
+insert into kampung.dana(id) values(1) on conflict do nothing;
+create table if not exists kampung.dana_catat(id bigint generated always as identity primary key,oleh uuid references kampung.warga(id) on delete set null,jenis text not null,ket text not null default '',jumlah bigint not null,dibuat timestamptz not null default now());
+create index if not exists dana_catat_oleh on kampung.dana_catat(oleh,dibuat);
+create table if not exists kampung.proyek(kode text primary key,dibuat timestamptz not null default now());
+create table if not exists kampung.bansos(id bigint generated always as identity primary key,jumlah int not null,sisa int not null check(sisa>=0),tutup boolean not null default false,dibuat timestamptz not null default now());
+create table if not exists kampung.bansos_ambil(bansos bigint not null references kampung.bansos(id) on delete cascade,warga uuid not null references kampung.warga(id) on delete cascade,primary key(bansos,warga));
+create index if not exists bansos_ambil_warga on kampung.bansos_ambil(warga);
+alter table kampung.dana enable row level security;
+alter table kampung.dana_catat enable row level security;
+alter table kampung.proyek enable row level security;
+alter table kampung.bansos enable row level security;
+alter table kampung.bansos_ambil enable row level security;
+revoke all on kampung.dana,kampung.dana_catat,kampung.proyek,kampung.bansos,kampung.bansos_ambil from public,anon,authenticated;
+
+create or replace function kampung.dana_isi(u uuid) returns jsonb language sql volatile security definer set search_path='' as $$
+select jsonb_build_object('saldo',d.saldo,'masuk',d.masuk,'panen',300000,'kades',(select w.kades from kampung.warga w where w.id=u),
+'proyek',(select coalesce(jsonb_agg(p.kode order by p.dibuat),'[]') from kampung.proyek p),
+'bansos',(select jsonb_build_object('jumlah',b.jumlah,'sisa',b.sisa,'sudah',exists(select 1 from kampung.bansos_ambil a where a.bansos=b.id and a.warga=u)) from kampung.bansos b where not b.tutup order by b.id desc limit 1),
+'catatan',(select coalesce(jsonb_agg(jsonb_build_object('jenis',c.jenis,'ket',c.ket,'jumlah',c.jumlah,'waktu',c.dibuat,'nama',c.nama) order by c.id desc),'[]') from (select k.*,w.nama from kampung.dana_catat k left join kampung.warga w on w.id=k.oleh order by k.id desc limit 12) c))
+from kampung.dana d where d.id=1 $$;
+
+create or replace function kampung.pastikan_kades() returns uuid language plpgsql stable security definer set search_path='' as $$
+declare u uuid := kampung.saya();
+begin
+if not exists(select 1 from kampung.warga w where w.id=u and w.kades) then raise exception 'hanya Kepala Desa yang bisa melakukan ini'; end if;
+return u;
+end $$;
+
+create or replace function public.kampung_dana() returns jsonb language plpgsql volatile security definer set search_path='' as $$
+begin return kampung.dana_isi(kampung.saya()); end $$;
+
+create or replace function public.kampung_dana_setor() returns jsonb language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.saya(); n int := 300000;
+begin
+perform 1 from kampung.dana where id=1 for update;
+if exists(select 1 from kampung.dana_catat c where c.oleh=u and c.jenis='panen' and c.dibuat>now()-interval '3 minutes') then raise exception 'panen ini terlalu cepat, jadi belum masuk Dana Kampung'; end if;
+if (select count(*) from kampung.dana_catat c where c.oleh=u and c.jenis='panen' and c.dibuat>now()-interval '1 day')>=20 then raise exception 'setoran panenmu hari ini sudah penuh'; end if;
+update kampung.dana set saldo=saldo+n,masuk=masuk+n where id=1;
+insert into kampung.dana_catat(oleh,jenis,jumlah) values(u,'panen',n);
+return jsonb_build_object('jumlah',n,'dana',kampung.dana_isi(u));
+end $$;
+
+create or replace function public.kampung_proyek_bangun(p_kode text) returns jsonb language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.pastikan_kades(); h bigint := case p_kode when 'jalan' then 1500000 when 'lampu' then 2000000 when 'air' then 2500000 when 'bermain' then 3000000 end; s bigint;
+begin
+if h is null then raise exception 'pembangunan itu tidak dikenal'; end if;
+select saldo into s from kampung.dana where id=1 for update;
+if exists(select 1 from kampung.proyek where kode=p_kode) then raise exception 'itu sudah dibangun'; end if;
+if s<h then raise exception 'Dana Kampung belum cukup'; end if;
+update kampung.dana set saldo=saldo-h where id=1;
+insert into kampung.proyek(kode) values(p_kode);
+insert into kampung.dana_catat(oleh,jenis,ket,jumlah) values(u,'proyek',p_kode,-h);
+return kampung.dana_isi(u);
+end $$;
+
+create or replace function public.kampung_bansos_buka(p_jumlah int,p_orang int) returns jsonb language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.pastikan_kades(); h bigint; s bigint;
+begin
+if p_jumlah is null or p_orang is null or p_jumlah not between 10000 and 500000 or p_orang not between 1 and 100 then raise exception 'jumlah bansosnya tidak sesuai'; end if;
+h := p_jumlah::bigint*p_orang;
+select saldo into s from kampung.dana where id=1 for update;
+if exists(select 1 from kampung.bansos where not tutup) then raise exception 'masih ada bansos yang dibuka'; end if;
+if s<h then raise exception 'Dana Kampung belum cukup'; end if;
+update kampung.dana set saldo=saldo-h where id=1;
+insert into kampung.bansos(jumlah,sisa) values(p_jumlah,p_orang);
+insert into kampung.dana_catat(oleh,jenis,jumlah) values(u,'bansos',-h);
+return kampung.dana_isi(u);
+end $$;
+
+create or replace function public.kampung_bansos_tutup() returns jsonb language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.pastikan_kades(); b kampung.bansos; k bigint;
+begin
+perform 1 from kampung.dana where id=1 for update;
+select * into b from kampung.bansos where not tutup order by id desc limit 1 for update;
+if b.id is null then raise exception 'tidak ada bansos yang dibuka'; end if;
+k := b.jumlah::bigint*b.sisa;
+update kampung.bansos set tutup=true where id=b.id;
+if k>0 then
+update kampung.dana set saldo=saldo+k where id=1;
+insert into kampung.dana_catat(oleh,jenis,jumlah) values(u,'kembali',k);
+end if;
+return kampung.dana_isi(u);
+end $$;
+
+create or replace function public.kampung_bansos_ambil() returns jsonb language plpgsql security definer set search_path='' as $$
+declare u uuid := kampung.saya(); b kampung.bansos;
+begin
+select * into b from kampung.bansos where not tutup order by id desc limit 1 for update;
+if b.id is null then raise exception 'belum ada bansos yang dibuka'; end if;
+if exists(select 1 from kampung.bansos_ambil where bansos=b.id and warga=u) then raise exception 'bansos ini sudah kamu ambil'; end if;
+if b.sisa<1 then raise exception 'bansosnya sudah habis'; end if;
+update kampung.bansos set sisa=sisa-1 where id=b.id;
+insert into kampung.bansos_ambil(bansos,warga) values(b.id,u);
+return jsonb_build_object('jumlah',b.jumlah,'dana',kampung.dana_isi(u));
+end $$;
+
+revoke all on function kampung.dana_isi(uuid),kampung.pastikan_kades(),public.kampung_dana(),public.kampung_dana_setor(),public.kampung_proyek_bangun(text),public.kampung_bansos_buka(int,int),public.kampung_bansos_tutup(),public.kampung_bansos_ambil() from public,anon,authenticated;
+grant execute on function public.kampung_dana(),public.kampung_dana_setor(),public.kampung_proyek_bangun(text),public.kampung_bansos_buka(int,int),public.kampung_bansos_tutup(),public.kampung_bansos_ambil() to authenticated;
+
 revoke all on all functions in schema kampung from public,anon,authenticated;
 revoke all on function public.kampung_daftar(text,text,text),public.kampung_hadir(text),public.kampung_list(text,int),public.kampung_teman_aksi(text,text),public.kampung_keluar(),public.kampung_pesan_kirim(text,text),public.kampung_pesan_baca(text,bigint),public.kampung_teman_daftar(),public.kampung_username(text),public.kampung_teman_username(text),public.kampung_ramai_kirim(text,text),public.kampung_ramai_baca(text) from public,anon;
 grant execute on function public.kampung_daftar(text,text,text),public.kampung_hadir(text),public.kampung_list(text,int),public.kampung_teman_aksi(text,text),public.kampung_keluar(),public.kampung_pesan_kirim(text,text),public.kampung_pesan_baca(text,bigint),public.kampung_teman_daftar(),public.kampung_username(text),public.kampung_teman_username(text),public.kampung_ramai_kirim(text,text),public.kampung_ramai_baca(text) to authenticated;

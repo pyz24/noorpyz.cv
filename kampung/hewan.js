@@ -1,6 +1,6 @@
 // Hewan kampung dan langit. Semua digambar sendiri dari bentuk kecil supaya tetap bagus dilihat dari dekat.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat} from './alat.js?v=3ee6760e';
-import {tabrak} from './desa.js?v=3ee6760e';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat} from './alat.js?v=3f1dbe62';
+import {tabrak} from './desa.js?v=3f1dbe62';
 const PI=Math.PI,G=(isi,b=TANAHLIAT)=>{const t=new Tumpuk;isi(t);return t.jadi(b)},taruh=(m,x,y,z,i)=>{const g=new T.Group;g.position.set(x,y,z);g.add(m);i.add(g);return g};
 const bulu=(t,n,w,f)=>{for(let i=0;i<n;i++){const o=f(i,i/(n-1||1));if(o)t.isi(bola(9,6),w[i%w.length],o)}};
 const mata=(t,x,y,z,r,w='#1a120c')=>{for(const s of[-1,1]){t.isi(bola(12,9),w,{p:[s*x,y,z],s:r});t.isi(bola(7,5),'#ffffff',{p:[s*(x+r*.45),y+r*.45,z+r*.55],s:r*.3})}};
