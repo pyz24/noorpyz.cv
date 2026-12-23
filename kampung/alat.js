@@ -20,6 +20,8 @@ export class Tumpuk{
   M.compose(P.set(...p),Q.setFromEuler(E.set(...r)),S.set(...s)).premultiply(this.atas);N.getNormalMatrix(M);C.set(w);
   const a=g.attributes.position,b=g.attributes.normal,ix=g.index,n=ix?ix.count:a.count,balik=M.determinant()<0;
   for(let i=0;i<n;i++){let k=i;if(balik){const t=i%3;k=i-t+[0,2,1][t]}k=ix?ix.getX(k):k;V.fromBufferAttribute(a,k).applyMatrix4(M);this.p.push(V.x,V.y,V.z);V.fromBufferAttribute(b,k).applyMatrix3(N).normalize();this.n.push(V.x,V.y,V.z);this.c.push(C.r,C.g,C.b)}return this}
+ // pecah per petak supaya bagian kampung yang tidak terlihat tidak ikut digambar
+ petak(bahan,u=30){const K=new Map,q=new T.Group;for(let i=0;i<this.p.length;i+=9){const k=Math.floor((this.p[i]+this.p[i+3]+this.p[i+6])/3/u)+','+Math.floor((this.p[i+2]+this.p[i+5]+this.p[i+8])/3/u);let t=K.get(k);if(!t)K.set(k,t=new Tumpuk);for(let j=0;j<9;j++){t.p.push(this.p[i+j]);t.n.push(this.n[i+j]);t.c.push(this.c[i+j])}}K.forEach(t=>q.add(t.jadi(bahan)));return q}
  jadi(bahan,bayang=true){const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));g.setAttribute('color',new T.Float32BufferAttribute(this.c,3));const m=new T.Mesh(g,bahan);m.castShadow=bayang;m.receiveShadow=true;return m}
 }
 export const TANAHLIAT=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,metalness:0});

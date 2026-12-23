@@ -1,4 +1,4 @@
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,buang} from './alat.js?v=f0e17877';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,buang} from './alat.js?v=ee3c686e';
 export const PILIHAN={
  kulit:['#f6cfae','#e9b48a','#c98d62','#94603f'],
  rambut:{cowo:[['ikal','Ikal'],['rapi','Belah pinggir'],['jabrik','Jabrik'],['peci','Peci']],cewe:[['panjang','Panjang'],['kuncir','Kuncir'],['bob','Bob'],['kerudung','Kerudung']]},

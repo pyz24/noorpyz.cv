@@ -64,7 +64,7 @@ header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:flex-sta
 @media(max-height:760px){.ip{height:86dvh}#tt{top:50px;right:22px;transform:none;z-index:3;min-height:40px}}
 #kam{position:fixed;inset:auto 0 calc(30px + env(safe-area-inset-bottom));z-index:8;display:flex;justify-content:center;align-items:center;gap:24px}#kam #jp{width:78px;height:78px;border-radius:50%;background:#fff;border:6px solid #ffffff80;background-clip:padding-box}
 .pn{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(480px,calc(100% - 24px));background:#fff;border-radius:12px;padding:18px 20px;z-index:8;box-shadow:0 14px 40px #0e1a3355}.pn h2{font-size:28px}.pn .bw{display:flex;gap:10px;margin-top:16px}.pn .bw .b{flex:1}.pn .wr{margin-top:8px}.pn p{margin-top:6px}
-#kilat{position:fixed;inset:0;background:#fff;z-index:15;pointer-events:none;animation:kl .5s forwards}@keyframes kl{to{opacity:0}}
+.nonton #misi,.nonton #zi,.nonton #zo,.nonton #lp,.nonton #sp,.nonton #thp,.nonton #stik,.nonton #koin{display:none}.nonton #aksi{flex-direction:row;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));max-width:none}.nonton #aksi .b{font-size:15px;padding:8px 14px;white-space:nowrap}.pt svg{position:absolute;inset:0;width:100%;height:100%}#lay{position:fixed;inset:0;z-index:16;background:#000;display:grid;place-items:center}#lay canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.78vh);height:auto}#lay span{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-weight:500;font-size:15px;opacity:.75}@media(orientation:portrait){#lay canvas{width:min(100dvh,177.78vw);transform:translate(-50%,-50%) rotate(90deg)}#lay span{display:none}}#kilat{position:fixed;inset:0;background:#fff;z-index:15;pointer-events:none;animation:kl .5s forwards}@keyframes kl{to{opacity:0}}
 @media(max-width:760px){#aksi{bottom:calc(158px + env(safe-area-inset-bottom));left:18px;transform:none;max-width:70vw}#aksi .b{justify-content:flex-start;text-align:left}}
 @media(max-width:760px){#kabar{top:calc(158px + env(safe-area-inset-top));font-size:16px;padding:9px 16px}}
 @media(hover:hover) and (pointer:fine){#stik{display:none}}
@@ -82,9 +82,10 @@ header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:flex-sta
 <div id="hp" hidden><div class="ip"><button id="tt">Tutup</button><div class="ly" id="ly"></div></div></div>
 <div id="kam" hidden><button class="b" id="kt">Selesai</button><button id="jp" aria-label="Ambil foto"></button></div>
 <div class="pn" id="pn" hidden></div>
+<div id="lay" hidden role="button" tabindex="0" aria-label="Tutup layar penuh"><span>Ketuk untuk kembali</span></div>
 <script>
 // layar muat: persennya mengikuti unduhan dan pembangunan yang sebenarnya
-(()=>{const V='f0e17877',v=V==='VER'+'SI'?'':'?v='+V,F=[['three.core.min.js',381],['three.module.min.js',339],['alat.js'+v,3],['tokoh.js'+v,16],['desa.js'+v,40],['jaring.js'+v,8],['suara.js'+v,5],['main.js'+v,70]],J=F.reduce((a,f)=>a+f[1],0);
+(()=>{const V='ee3c686e',v=V==='VER'+'SI'?'':'?v='+V,F=[['three.core.min.js',381],['three.module.min.js',339],['alat.js'+v,3],['tokoh.js'+v,16],['desa.js'+v,40],['jaring.js'+v,8],['suara.js'+v,5],['film.js'+v,14],['main.js'+v,70]],J=F.reduce((a,f)=>a+f[1],0);
 let tuju=0,kini=0,buka=null,mati=false;const $=i=>document.getElementById(i),R=document.querySelectorAll('#rm svg');
 const gb=()=>{if(mati)return;if(kini<tuju)kini=Math.min(tuju,kini+Math.max(.6,(tuju-kini)*.12));$('mp').textContent=Math.floor(kini)+'%';$('mb').firstChild.style.transform='scaleX('+kini/100+')';$('mb').setAttribute('aria-valuenow',Math.floor(kini));R.forEach((r,i)=>r.classList.toggle('on',kini>=(i+1)*100/R.length-1));if(kini>=100&&buka){mati=true;setTimeout(()=>{$('muat').classList.add('pergi');setTimeout(()=>$('muat').hidden=true,450);buka()},250);return}setTimeout(gb,16)};gb();
 const m=window.muat=(p,t)=>{if(mati)return;tuju=Math.max(tuju,p);if(t)$('mt').textContent=t};m.selesai=()=>new Promise(r=>{m(100,'Selamat datang');buka=r});
