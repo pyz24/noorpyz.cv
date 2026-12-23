@@ -1,12 +1,13 @@
 // Main bareng lewat Supabase Realtime (broadcast). Tidak ada data yang disimpan di server.
 // Yang dikirim hanya nama karakter, baju, posisi, sapaan dari daftar, dan like. Tidak ada obrolan bebas.
-import {PILIHAN,AWAL} from './tokoh.js?v=ee3c686e';
+import {PILIHAN,AWAL} from './tokoh.js?v=b32b28d2';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
-const sahKades=async(k,id)=>{try{return await crypto.subtle.verify(SG,await crypto.subtle.importKey('jwk',KX,AL,false,['verify']),Uint8Array.from(atob(k),c=>c.charCodeAt(0)),isi(id))}catch{return false}};
+export const sahKades=async(k,id)=>{try{return await crypto.subtle.verify(SG,await crypto.subtle.importKey('jwk',KX,AL,false,['verify']),Uint8Array.from(atob(k),c=>c.charCodeAt(0)),isi(id))}catch{return false}};
 const ALAMAT='https://yqxaodeylssumlqkfhpy.supabase.co/realtime/v1/websocket?apikey=sb_publishable_DNvdwVukSzWMjLNwLyPJEQ_72bgbd8z&vsn=1.0.0';
 export const SAPAAN=['Halo!','Salam kenal','Ayo ke warung','Ayo ke taman','Bajumu bagus','Semangat kerja','Terima kasih','Dadah','Joget yuk!','Lomba ke menara!'];
+export const USAHA=['kafe','angkringan','showroom'];
 const PEC=[5000,10000,20000,50000,100000],PENUH=14,acak=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
 // nama: huruf dan spasi saja, supaya nomor telepon dan alamat web tidak bisa dititipkan
 const KASAR=/anj(i|e)ng|bangsat|kontol|memek|ngentot|jancok|babi|tolol|goblok|fuck|bitch|kades|kepaladesa|admin|noorpyz/i;
@@ -29,7 +30,7 @@ export class Jaring{
  mentah(topic,event,payload){if(this.ws?.readyState===1)this.ws.send(JSON.stringify({topic,event,payload,ref:String(this.ref++),join_ref:this.jr}))}
  gabung(){this.siap=false;this.lama=this.topik;this.jr=String(this.ref);this.mentah(this.topik,'phx_join',{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}})}
  kirim(o){if(this.siap)this.mentah(this.topik,'broadcast',{type:'broadcast',event:'k',payload:{i:this.id,...o}})}
- hai(b){const p=this.k.profil(),q=this.k.posisi();this.kirim({t:'hai',b:b?1:0,j:p.jk,n:bersih(p.nama),g:p.gaya,p:q,k:p.k})}
+ hai(b){const p=this.k.profil(),q=this.k.posisi();this.kirim({t:'hai',b:b?1:0,j:p.jk,n:bersih(p.nama),g:p.gaya,p:q,k:p.k,us:p.usaha})}
  detak(){const n=Date.now();if(this.ws?.readyState===1&&n-(this.dt||0)>25000){this.dt=n;this.mentah('phoenix','heartbeat',{})}
   for(const[id,w]of this.warga)if(n-w.lihat>24000)this.hapus(id);if(this.siap&&n-(this.tg||0)>(this.warga.size?7000:12000)){this.tg=n;if(this.warga.size)this.gerak(true);else this.hai(1)}}
  // dipanggil tiap frame; hanya mengirim kalau ada orang lain dan memang bergerak, supaya hemat kuota
@@ -41,10 +42,11 @@ export class Jaring{
  terima(m){if(m.event==='phx_reply'&&m.topic===this.topik&&m.ref===this.jr){if(m.payload?.status==='ok'){this.siap=true;this.gagal=0;this.k.status('nyala');this.hai(1);const r=this.ruang;setTimeout(()=>{if(this.siap&&!this.kode&&r===this.ruang&&this.warga.size>=PENUH&&r<8){this.kirim({t:'bye'});this.mentah(this.topik,'phx_leave',{});this.kosong();this.ruang++;this.gabung()}},2500)}else{this.k.status('gagal');this.nyala&&this.ws.close()}return}
   if(m.event!=='broadcast'||m.topic!==this.topik)return;const d=m.payload?.payload;if(!d||typeof d.i!=='string'||d.i.length>12||d.i===this.id||this.sembunyi.has(d.i))return;
   let w=this.warga.get(d.i);const pos=Array.isArray(d.p)?[angka(d.p[0],73),angka(d.p[1],73),angka(d.p[2],100),Math.abs(angka(d.p[3],1)),Math.max(0,angka(d.p[4],25)),Math.max(0,Math.min(39,Math.round(angka(d.p[5],39))))]:null;
-  if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=(this.kode?7:PENUH+6))return;const g=gaya(d.g,jk),tanda=JSON.stringify([jk,g]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18,p:pos};this.warga.set(d.i,w)}w.nama=bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.tanda=tanda;if(typeof d.k==='string'&&d.k.length<120&&!w.cek){w.cek=1;sahKades(d.k,d.i).then(y=>{if(y&&this.warga.get(d.i)===w){w.kades=true;this.k.kades(w)}})}if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(d.b||baru){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
+  if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=(this.kode?7:PENUH+6))return;const g=gaya(d.g,jk),us=USAHA.filter(u=>Array.isArray(d.us)&&d.us.includes(u)),tanda=JSON.stringify([jk,g,us]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18,p:pos};this.warga.set(d.i,w)}w.nama=bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.usaha=us;w.tanda=tanda;if(typeof d.k==='string'&&d.k.length<120&&!w.cek){w.cek=1;sahKades(d.k,d.i).then(y=>{if(y&&this.warga.get(d.i)===w){w.kades=true;this.k.kades(w)}})}if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(d.b||baru){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
   if(!w){if(d.t==='g'&&Date.now()-(this.tanya||0)>2500){this.tanya=Date.now();this.hai(1)}return}w.lihat=Date.now();
   if(d.t==='g'&&pos)w.p=pos;if(d.t==='bye')this.hapus(d.i);if(d.t==='s'&&SAPAAN[d.s]&&Date.now()-(w.ts||0)>700){w.ts=Date.now();this.k.sapa(w,SAPAAN[d.s])}
   if(d.t==='v'&&this.kode&&(!d.ke||d.ke===this.id)&&JSON.stringify(d).length<12000)this.k.suara(w,d);
+  if((d.t==='z'||d.t==='y'||d.t==='b')&&d.ke===this.id&&USAHA.includes(d.u)&&Date.now()-(w['t'+d.t]||0)>1500){w['t'+d.t]=Date.now();if(d.t==='z'&&/^[a-z0-9]{9}$/.test(d.w))this.k.minta(w,d.u,d.w);if(d.t==='y'&&typeof d.s==='string'&&d.s.length<120)this.k.balas(w,d.u,d.s);if(d.t==='b')this.k.setor(w,d.u)}
   if(d.t==='u'&&d.ke===this.id&&PEC.includes(d.n)&&Date.now()-(w.tu||0)>4000){w.tu=Date.now();this.k.uang(w,d.n)}
   if(d.t==='l'&&d.ke===this.id&&Date.now()-(this.lastLike.get(d.i)||0)>55000){this.lastLike.set(d.i,Date.now());this.k.like(w)}}
 }

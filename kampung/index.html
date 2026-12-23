@@ -85,7 +85,7 @@ header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:flex-sta
 <div id="lay" hidden role="button" tabindex="0" aria-label="Tutup layar penuh"><span>Ketuk untuk kembali</span></div>
 <script>
 // layar muat: persennya mengikuti unduhan dan pembangunan yang sebenarnya
-(()=>{const V='ee3c686e',v=V==='VER'+'SI'?'':'?v='+V,F=[['three.core.min.js',381],['three.module.min.js',339],['alat.js'+v,3],['tokoh.js'+v,16],['desa.js'+v,40],['jaring.js'+v,8],['suara.js'+v,5],['film.js'+v,14],['main.js'+v,70]],J=F.reduce((a,f)=>a+f[1],0);
+(()=>{const V='b32b28d2',v=V==='VER'+'SI'?'':'?v='+V,F=[['three.core.min.js',381],['three.module.min.js',339],['alat.js'+v,3],['tokoh.js'+v,16],['desa.js'+v,40],['jaring.js'+v,8],['suara.js'+v,5],['film.js'+v,14],['main.js'+v,70]],J=F.reduce((a,f)=>a+f[1],0);
 let tuju=0,kini=0,buka=null,mati=false;const $=i=>document.getElementById(i),R=document.querySelectorAll('#rm svg');
 const gb=()=>{if(mati)return;if(kini<tuju)kini=Math.min(tuju,kini+Math.max(.6,(tuju-kini)*.12));$('mp').textContent=Math.floor(kini)+'%';$('mb').firstChild.style.transform='scaleX('+kini/100+')';$('mb').setAttribute('aria-valuenow',Math.floor(kini));R.forEach((r,i)=>r.classList.toggle('on',kini>=(i+1)*100/R.length-1));if(kini>=100&&buka){mati=true;setTimeout(()=>{$('muat').classList.add('pergi');setTimeout(()=>$('muat').hidden=true,450);buka()},250);return}setTimeout(gb,16)};gb();
 const m=window.muat=(p,t)=>{if(mati)return;tuju=Math.max(tuju,p);if(t)$('mt').textContent=t};m.selesai=()=>new Promise(r=>{m(100,'Selamat datang');buka=r});
