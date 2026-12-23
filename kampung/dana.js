@@ -1,8 +1,8 @@
 // Dana Desa: kas bersama di server, papan di kantor desa, dan bangunan yang dibiayainya.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,putar} from './alat.js?v=9d4dbc72';
-import {halangan,JALAN,LAMPU,lampu} from './desa.js?v=9d4dbc72';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,putar} from './alat.js?v=3d6df6ab';
+import {halangan,JALAN,LAMPU,lampu} from './desa.js?v=3d6df6ab';
 const PI=Math.PI;
-export const PROYEK={jalan:{n:'Perbaikan jalan',h:1500000,d:'Lubang ditambal dan jalan diaspal baru.'},lampu:{n:'Lampu jalan tambahan',h:2000000,d:'Tujuh lampu di jalan yang masih gelap.'},air:{n:'Menara air bersih',h:2500000,d:'Dibangun di barat alun-alun, dekat sawah.',k:[-37,13]},bermain:{n:'Taman bermain',h:3000000,d:'Perosotan dan ayunan di dekat Resto.',k:[37,19]}};
+export const PROYEK={jalan:{n:'Perbaikan jalan',h:1500000,d:'Lubang ditambal dan jalan diaspal baru.'},lampu:{n:'Lampu jalan tambahan',h:2000000,d:'Tujuh lampu di jalan yang masih gelap.'},air:{n:'Menara air bersih',h:2500000,d:'Dibangun di barat alun-alun, di tepi jalan.',k:[-24.2,12]},bermain:{n:'Taman bermain',h:3000000,d:'Perosotan dan ayunan di dekat Resto.',k:[37,19]}};
 export const PAPAN=[-15.4,-23.7];
 const lubang=()=>{const t=new Tumpuk;let i=0;for(const[a,b,c,d]of JALAN){const h=c-a>d-b,p=h?c-a:d-b;for(let s=5;s<p-4;s+=7.5){i++;const g=((i*7)%5-2)*.62,x=h?a+s:(a+c)/2+g,z=h?(b+d)/2+g:b+s;t.isi(tabung(1,1,1,9),'#3a3b3f',{p:[x,.004,z],s:[.62+i%3*.14,.012,.5+i%4*.09],r:[0,i,0]});t.isi(tabung(1,1,1,9),i%3?'#2b2c30':'#46545c',{p:[x+.03,.006,z],s:[.44+i%3*.1,.014,.34+i%4*.07],r:[0,i+.4,0]});for(let k=0;k<4;k++){const u=i+k*1.7;t.isi(kotakB(.09,.05,.08,.01),'#55575c',{p:[x+Math.cos(u)*(.75+i%3*.14),.02,z+Math.sin(u)*.68],r:[0,u,0]})}}}return t.jadi(TANAHLIAT,false)};
 const aspal=()=>{const t=new Tumpuk;JALAN.forEach(([a,b,c,d],n)=>{const h=c-a>d-b,y=.006+n*.0012;t.isi(kotakB(c-a,.008,d-b,.002),'#4b505b',{p:[(a+c)/2,y,(b+d)/2]})});for(const[a,b,c,d]of JALAN){const h=c-a>d-b,p=h?c-a:d-b,m=h?(b+d)/2:(a+c)/2;for(let s=2.2;s<p-2;s+=2.6)t.isi(kotakB(h?1.3:.17,.006,h?.17:1.3,.001),'#ffffff',{p:h?[a+s+.6,.021,m]:[m,.021,b+s+.6]})}return t.jadi(TANAHLIAT,false)};
