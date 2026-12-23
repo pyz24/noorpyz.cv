@@ -1,15 +1,15 @@
-import {T,Tumpuk,TANAHLIAT,bola,tabung} from './alat.js?v=2a9c9c30';
-import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=2a9c9c30';
-import {studio} from './studio.js?v=2a9c9c30';
-import {buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LUBANG,MEJA,MOBIL,WMOBIL,LAYAR,JALAN,LAHAN,HALANG_CABANG,buatCabang,buatMobil,bibitSawit} from './desa.js?v=2a9c9c30';
-import {Jaring,SAPAAN,bersih,tandaKades,sahKades,USAHA} from './jaring.js?v=2a9c9c30';
-import {Suara} from './suara.js?v=2a9c9c30';
-import {Film} from './film.js?v=2a9c9c30';
-import {Akun} from './akun.js?v=2a9c9c30';
-import {Alam} from './hewan.js?v=2a9c9c30';
-import {Obrolan} from './obrolan.js?v=2a9c9c30';
-import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=2a9c9c30';
-import {Jajan,minuman} from './jajan.js?v=2a9c9c30';
+import {T,Tumpuk,TANAHLIAT,bola,tabung} from './alat.js?v=07cbf0bd';
+import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=07cbf0bd';
+import {studio} from './studio.js?v=07cbf0bd';
+import {buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LUBANG,MEJA,MOBIL,WMOBIL,LAYAR,JALAN,LAHAN,HALANG_CABANG,buatCabang,buatMobil,bibitSawit} from './desa.js?v=07cbf0bd';
+import {Jaring,SAPAAN,bersih,tandaKades,sahKades,USAHA} from './jaring.js?v=07cbf0bd';
+import {Suara} from './suara.js?v=07cbf0bd';
+import {Film} from './film.js?v=07cbf0bd';
+import {Akun} from './akun.js?v=07cbf0bd';
+import {Alam} from './hewan.js?v=07cbf0bd';
+import {Obrolan} from './obrolan.js?v=07cbf0bd';
+import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=07cbf0bd';
+import {Jajan,minuman} from './jajan.js?v=07cbf0bd';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),UJI=location.search.includes('uji'),LAIN={cowo:'cewe',cewe:'cowo'};
 // ---- simpanan
 const KUNCI='kampung3d';let S={jk:'cowo',nama:{cowo:'',cewe:''},gaya:structuredClone(AWAL),uang:0,like:10,kenyang:80,hari:1,jam:.12,kerja:0,foto:[],pos:{},online:null,tunai:0,menara:0,rumah:{},mobil:[],parkir:null,sawit:0,salam:0,wid:'',izin:{},usaha:{},setor:0,tahap:0,mulai:false};
