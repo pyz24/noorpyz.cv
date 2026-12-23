@@ -1,4 +1,4 @@
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,buang} from './alat.js';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,buang} from './alat.js?v=92af456a';
 export const PILIHAN={
  kulit:['#f6cfae','#e9b48a','#c98d62','#94603f'],
  rambut:{cowo:[['ikal','Ikal'],['rapi','Belah pinggir'],['jabrik','Jabrik'],['peci','Peci']],cewe:[['panjang','Panjang'],['kuncir','Kuncir'],['bob','Bob'],['kerudung','Kerudung']]},
@@ -17,7 +17,7 @@ const gelap=(w,k=.8)=>'#'+new T.Color(w).multiplyScalar(k).getHexString();
 const terang=(w,k=.25)=>'#'+new T.Color(w).lerp(new T.Color('#fff'),k).getHexString();
 const PI=Math.PI;
 export class Tokoh{
- constructor(jk,gaya,nikah=false){this.jk=jk;this.root=new T.Group;this.badan=new T.Group;this.root.add(this.badan);this.fase=0;this.laju=0;this.hp=0;this.lambai=0;this.udara=0;this.joget=0;this.uang=0;this.dandan(gaya,nikah)}
+ constructor(jk,gaya,nikah=false){this.jk=jk;this.root=new T.Group;this.badan=new T.Group;this.root.add(this.badan);this.fase=0;this.laju=0;this.hp=0;this.lambai=0;this.udara=0;this.joget=0;this.duduk=0;this.uang=0;this.dandan(gaya,nikah)}
  dandan(g,nikah=this.nikah){this.gaya={...g};this.nikah=nikah;buang(this.badan);this.badan.clear();const w=this.jk==='cewe';
   if(nikah)g={...g,baju:'nikah',celana:'bawah',wBaju:w?'#8f1d33':'#17120f',wCelana:w?'#5b2a16':'#5b2a16',sepatu:'bot',wSepatu:'#17120f',rambut:w?(g.rambut==='kerudung'?'kerudung':'sanggul'):'blangkon'};
   const K=g.kulit,kg=gelap(K,.86),R=g.wRambut,B=g.wBaju,C=g.wCelana,S=g.wSepatu;
@@ -80,6 +80,7 @@ export class Tokoh{
   this.kepala.position.y=1.33+n*.006*(1-L);this.kepala.rotation.x=h*.2-L*.04;this.kepala.rotation.z=n*.018*(1-L);this.ipong.visible=h>.4;
   if(this.uang&&h<.4&&!this.lambai){this.lenKa.rotation.x=-1.05+a*.1*L;this.lenKa.rotation.z=.02}
   if(this.udara>.02){const k=this.udara;this.lenKi.rotation.x=-2.5*k;this.lenKa.rotation.x=-2.5*k;this.lenKi.rotation.z=-.35;this.lenKa.rotation.z=.35;this.kakiKi.rotation.x=-.75*k;this.kakiKa.rotation.x=.45*k}
+  if(this.duduk){this.kakiKi.rotation.x=this.kakiKa.rotation.x=-1.42;this.badan.position.y=0;this.badan.rotation.x=0;if(this.duduk===2&&!h){this.lenKi.rotation.x=this.lenKa.rotation.x=-1.12;this.lenKi.rotation.z=.1;this.lenKa.rotation.z=-.1}else if(this.lambai<=0&&!h&&!this.uang){this.lenKi.rotation.x=this.lenKa.rotation.x=-.5}return}
   if(this.joget>0){this.joget-=dt;const j=wkt*8.4,s=Math.sin(j);this.lenKi.rotation.x=-1.5-s*1.1;this.lenKa.rotation.x=-1.5+s*1.1;this.lenKi.rotation.z=-.3;this.lenKa.rotation.z=.3;this.badan.rotation.z=s*.12;this.badan.rotation.y=Math.sin(j/2)*.45;this.badan.position.y=Math.abs(s)*.1;this.kakiKi.rotation.x=s*.35;this.kakiKa.rotation.x=-s*.35;this.kepala.rotation.z=-s*.12}else this.badan.rotation.y*=.85}
 }
 // uang permainan dengan desain sendiri, bukan tiruan uang asli
