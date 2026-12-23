@@ -1,16 +1,16 @@
 // Kampung SOSMED TV: siaran di televisi rumah.
-import {T} from './alat.js?v=f6a0ca46';
-import {Film,JUDUL} from './film.js?v=f6a0ca46';
-import {TELEVISI} from './desa.js?v=f6a0ca46';
+import {T} from './alat.js?v=d1bd153f';
+import {Film,JUDUL} from './film.js?v=d1bd153f';
+import {TELEVISI} from './desa.js?v=d1bd153f';
 const W=768,H=432,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Program: "file" (video di folder tv, hanya milik sendiri atau yang sudah diizinkan pembuatnya) diputar di TV. "ig" dibuka di Instagram pembuatnya.
 export class Tv{
  constructor(D){this.f=new Film;this.f.siap=true;const s=this;Object.defineProperty(this.f,'waktu',{get:()=>(Date.now()-s.t0)/1000});this.L=[];this.i=-1;const m=new T.MeshBasicMaterial({map:this.f.peta,toneMapped:false});this.M=TELEVISI.map(q=>{const p=new T.Mesh(new T.PlaneGeometry(q.w,q.h),m);p.position.set(q.x,q.y,q.z);p.rotation.y=q.ry;p.visible=false;D.add(p);return p});this.lukis()}
- async siapkan(){if(this.sp)return;this.sp=1;try{const d=await(await fetch('tv/daftar.json?'+Math.floor(Date.now()/6e5))).json();this.L=(Array.isArray(d)?d:[]).filter(p=>p&&p.judul&&(/^[\w.-]+\.(mp4|webm)$/i.test(p.file||'')||/^https:\/\/www\.instagram\.com\//.test(p.ig||''))).slice(0,30)}catch{}}
+ async siapkan(baru){if(this.sp&&!baru)return;this.sp=1;try{const d=await(await fetch('tv/daftar.json?'+Date.now(),{cache:'no-store'})).json();this.L=(Array.isArray(d)?d:[]).filter(p=>p&&p.judul&&(/^[\w.-]+\.(mp4|webm)$/i.test(p.file||'')||/^https:\/\/www\.instagram\.com\//.test(p.ig||''))).slice(0,30)}catch{}}
  get program(){return[{judul:JUDUL,oleh:'Film Kampung SOSMED',film:1},...this.L]} get nyala(){const p=this.program[this.i];return!!(p&&(p.film||p.file))}
  dekat(p,r=3.4){let b=null,d=r;for(const q of TELEVISI)if(Math.abs(q.y-p.y-1)<1.5){const e=Math.hypot(q.x-p.x,q.z-p.z);if(e<d){d=e;b=q}}return b}
  daftar(){return `<h2>Kampung SOSMED TV</h2><p>Mau nonton apa?</p><div class="mn">${this.program.map((p,i)=>`<button data-tv="${i}"><span>${esc(p.judul)}<small style="display:block;font-weight:500">${esc(p.oleh||'')}</small></span><span>${p.film||p.file?'Putar':'Instagram'}</span></button>`).join('')}</div><div class="bw"><button class="b w" data-a="tutup">Tutup</button></div>`}
- putar(i){this.matikan();const p=this.program[i];if(!p)return null;this.i=i;this.t0=Date.now();if(p.film)this.f.suara(true);else if(p.file){const v=this.v=document.createElement('video');Object.assign(v,{playsInline:true,src:'tv/'+p.file});v.addEventListener('ended',()=>this.matikan());v.addEventListener('error',()=>this.matikan());v.play().catch(()=>{})}this.lukis();return p}
+ putar(i){this.matikan();const p=this.program[i];if(!p)return null;this.i=i;this.t0=Date.now();if(p.film)this.f.suara(true);else if(p.file){const v=this.v=document.createElement('video');Object.assign(v,{playsInline:true,src:'tv/'+p.file});v.addEventListener('ended',()=>this.matikan());let ulang=0;v.addEventListener('error',async()=>{if(this.v!==v)return;if(ulang++){this.matikan();this.gagal?.(p);return}await this.siapkan(1);const q=this.L.find(k=>k.judul===p.judul&&k.file);if(this.v!==v)return;if(!q){this.matikan();this.gagal?.(p);return}v.src='tv/'+q.file+'?'+Date.now();v.play().catch(()=>{})});v.play().catch(()=>{})}this.lukis();return p}
  matikan(){if(this.f.bunyi)this.f.suara(false);if(this.v){this.v.pause();this.v.removeAttribute('src');this.v=null}this.i=-1;this.lukis()}
  gerak(kp,di){const n=performance.now();if(n-(this.n||0)<66)return;this.n=n;let ada=false;this.M.forEach(m=>{const v=Math.hypot(m.position.x-kp.x,m.position.z-kp.z)<17;m.visible=v;ada=ada||v});if(ada&&!this.sp)this.siapkan();if(!di&&this.i>=0)this.matikan();if(!ada)return;const p=this.program[this.i];if(p?.film&&Date.now()-this.t0>84000)this.matikan();else if(this.nyala||n-(this.nl||0)>1000)this.lukis()}
  // layar: film, video, atau layar pembuka saluran
