@@ -45,7 +45,7 @@
 
       /* ---------- top bar ---------- */
       .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 86%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-      .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
+      .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 22px}
       .brand{font-family:"Marcellus",serif;font-size:1.18rem;letter-spacing:.05em;text-decoration:none}
       .brand b{color:var(--gold-ink);font-weight:400}
       .topnav{display:flex;gap:2px;align-items:center}
@@ -59,8 +59,8 @@
       .hero{position:relative;overflow:hidden;background:
         radial-gradient(700px 320px at 8% -10%, rgba(163,126,44,.14), transparent 60%),
         radial-gradient(800px 380px at 95% 0%, rgba(163,126,44,.10), transparent 60%), var(--bg)}
-      .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 74px}
-      @media(max-width:900px){.hero-in{grid-template-columns:1fr;padding:44px 0 56px;text-align:center}}
+      .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 22px 74px}
+      @media(max-width:900px){.hero-in{grid-template-columns:1fr;padding:44px 22px 56px;text-align:center}}
       .hero h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.5rem,5.4vw,4.1rem);line-height:1.06;margin:14px 0 6px}
       .hero h1 .script{display:block;font-size:1.12em;color:var(--gold-ink);line-height:1.25;margin-top:2px}
       .hero p.lead{max-width:520px;color:var(--ink2);font-size:1.07rem;font-weight:300;margin:16px 0 28px}
