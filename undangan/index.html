@@ -85,6 +85,25 @@ button{font:inherit;cursor:pointer}
 #tamu{--vh:100dvh}#tamu .inv{max-width:520px;margin:auto;min-height:100dvh;overflow:hidden}
 .hp .cover{--vh:100%}
 
+/* galeri, kisah, buku tamu, menu bawah */
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
+.gl button{border:0;padding:0;background:var(--c);aspect-ratio:1;overflow:hidden;border-radius:min(var(--gr,10px),14px)}.gl button:nth-child(3n+1){grid-column:1/-1;aspect-ratio:4/3}
+.gl img{width:100%;height:100%;object-fit:cover}
+.ks{margin-top:26px;text-align:left;position:relative;padding-left:30px}.ks::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:var(--a);opacity:.6}
+.ks>div{position:relative}.ks>div+div{margin-top:28px}.ks>div::before{content:"";position:absolute;left:-29px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--foil)}
+.ks h3{font:var(--jd);font-size:20px;line-height:1.35}
+.bt2{display:grid;gap:12px;text-align:left;margin-top:22px}.bt2 label{font-weight:700}.bt2 input,.bt2 select,.bt2 textarea{display:block;width:100%;min-height:48px;margin-top:4px;border:1.500px solid var(--a);border-radius:8px;background:var(--b);color:var(--f);font:inherit;font-weight:500;padding:9px 13px}
+.bt2 textarea{min-height:96px;resize:vertical}.bt2 .tb{margin:4px 0 0}
+.uc{text-align:left;margin-top:26px;max-height:460px;overflow-y:auto}.uc>div{border-top:1px solid color-mix(in srgb,var(--a) 55%,transparent);padding:14px 0}.uc b{margin-right:8px}.uc small{font-size:14px}
+.nv{display:none}
+#tamu .buka .nv{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);z-index:5;display:flex;background:var(--b);color:var(--f);border-top:1px solid var(--a);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+.nv a{flex:1;display:grid;justify-items:center;gap:1px;color:inherit;text-decoration:none;font:500 13px/1.3 "DM Sans",system-ui,sans-serif;padding:7px 2px;min-height:52px}.nv svg{width:23px;height:23px;color:var(--a)}
+#tamu .kred{padding-bottom:104px}
+#besar{position:fixed;inset:0;z-index:12;background:#000e}#besar>div{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory}#besar img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;padding:64px 8px}
+#besar button{position:absolute;right:14px;top:14px;z-index:1;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#111;font-weight:700}
+.cover .pf.ada{width:calc(var(--u)*var(--pb,58))}
+.t-zamrud{--pb:52}.t-pantai{--pb:54}.t-sakura{--pb:60}.t-deco{--pb:46;--gr:0px}.t-jawa{--pb:60;--gr:2px}.t-rustic{--gr:2px}.t-kontras{--gr:0px}
+.t-kontras .cover .pf.ada{width:100%}
 /* 1 Emas Malam */
 .t-malam,.t-deco{--emas:linear-gradient(105deg,#a06f1c,#fbeab0 26%,#c8932f 46%,#fff4cb 62%,#a87620 82%,#f1d48a);--foil:var(--emas);--a:#cf9f42;--oa:#1f1403;--f:#f6ebd2}
 .t-malam{--b:#0b0805;--c:#15100a;--bg:radial-gradient(circle at 50% 45%,#3a2a10,#0b0805 66%);--nf:400 1em "Great Vibes",cursive;--ns:16.500;--r:99px;--cr:12px;--kr:22px;--pw:46}
@@ -156,7 +175,7 @@ button{font:inherit;cursor:pointer}
 #tamu .rv{opacity:0;translate:0 26px;transition:opacity 1s,translate 1s}#tamu .rv.ya{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){#tamu .rv{opacity:1;translate:none}}
 #jatuh{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-#lagu{position:fixed;right:16px;bottom:16px;z-index:6;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 6px 20px #0006}
+#lagu{position:fixed;right:max(14px,calc(50vw - 246px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 6px 20px #0006}
 #lagu[aria-pressed=false] path+path{display:none}
 </style>
 </head>
@@ -188,7 +207,7 @@ button{font:inherit;cursor:pointer}
 <div class="hero"><div class="w">
   <div class="nav"><a class="logo" href="/">noorpyz.cv</a><a href="/">Ke warung</a></div>
   <div class="hg"><div class="say"><h1>Bikin undangan nikah online, gratis.</h1>
-    <p>Pilih tema, pasang foto kalian, lalu sebar link-nya. Tidak perlu daftar.</p><a class="btn" href="#pilih">Buat undangan</a></div>
+    <p>Pilih tema, pasang foto, tulis kisah kalian, lalu sebar link-nya. Tidak perlu daftar.</p><a class="btn" href="#pilih">Buat undangan</a></div>
     <div class="fan" id="fan" aria-hidden="true"></div></div>
 </div></div>
 
@@ -216,7 +235,7 @@ legend{float:left;width:100%;grid-column:1/-1;font-weight:700;font-size:20px;pad
 .f [aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .pv{position:sticky;top:20px}.pv .hp{width:340px;height:min(690px,calc(100vh - 110px));margin:auto}
 .pv .inv{overflow-y:auto}.pv>p{font-size:14px;color:var(--soft);text-align:center;margin-top:10px}
-.ff{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ff.gf{grid-template-columns:repeat(4,minmax(0,1fr))}.ff{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fs{position:relative;font-weight:500;font-size:16px}.fs .kt{display:block;position:relative;width:100%;aspect-ratio:4/5;margin-top:5px;border:1.5px dashed #8b97b3;border-radius:6px;background:#fff center/cover;overflow:hidden;padding:0;color:var(--wall);font-weight:700;cursor:pointer}
 .fs label.kt{display:grid;place-items:center;text-align:center}.fs input{position:absolute;inset:0;opacity:0;cursor:pointer}.fs label.kt:focus-within{outline:3px solid var(--red)}
 .fs .kt.ada{border:0;cursor:crosshair}.fs .hp2{border:0;background:none;color:var(--wall);font-weight:700;text-decoration:underline;min-height:44px;padding:0}
@@ -227,7 +246,7 @@ legend{float:left;width:100%;grid-column:1/-1;font-weight:700;font-size:20px;pad
  .intip{display:inline-flex;position:sticky;bottom:14px;z-index:5;width:100%;box-shadow:0 0 0 4px #eef2fb}
  .tutup{display:flex!important}}
 .tutup{display:none;position:absolute;right:14px;top:14px;z-index:3;background:#fff;color:#000;border:0;border-radius:99px;min-height:44px;padding:0 18px;align-items:center;font-weight:700}
-@media(max-width:480px){fieldset:not(.ff){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ff.gf{grid-template-columns:repeat(3,minmax(0,1fr))}fieldset:not(.ff){grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="bag ed" id="isi"><div class="w"><h2>Isi data kalian</h2>
   <div class="eg"><form id="fm" novalidate>
@@ -235,6 +254,9 @@ legend{float:left;width:100%;grid-column:1/-1;font-weight:700;font-size:20px;pad
       <div class="fs" data-i="0"></div><div class="fs" data-i="1"></div><div class="fs" data-i="2"></div>
       <p class="f l" id="fe" role="alert" style="color:#b3180f;font-weight:700" hidden></p>
       <label class="f l"><span>Kalau fotonya kosong, tampilkan</span><select id="pf"><option value="">Ilustrasi pengantin</option><option value="i">Inisial nama</option></select></label>
+    </fieldset>
+    <fieldset class="ff gf"><legend>Galeri (boleh kosong, sampai 6 foto)</legend>
+      <div class="fs" data-i="3"></div><div class="fs" data-i="4"></div><div class="fs" data-i="5"></div><div class="fs" data-i="6"></div><div class="fs" data-i="7"></div><div class="fs" data-i="8"></div>
     </fieldset>
     <fieldset><legend>Mempelai</legend>
       <label class="f"><span>Panggilan mempelai wanita</span><input id="n1" maxlength="24" required></label>
@@ -260,7 +282,13 @@ legend{float:left;width:100%;grid-column:1/-1;font-weight:700;font-size:20px;pad
       <label class="f l"><span>Tempat</span><input id="t2" maxlength="80"></label>
       <label class="f l"><span>Alamat</span><input id="d2" maxlength="140"></label>
     </fieldset>
+    <fieldset><legend>Kisah kalian (boleh kosong)</legend>
+      <label class="f"><span>Momen pertama</span><input id="w1" maxlength="60"></label><label class="f"><span>Ceritanya</span><input id="s1" maxlength="200"></label>
+      <label class="f"><span>Momen kedua</span><input id="w2" maxlength="60"></label><label class="f"><span>Ceritanya</span><input id="s2" maxlength="200"></label>
+      <label class="f"><span>Momen ketiga</span><input id="w3" maxlength="60"></label><label class="f"><span>Ceritanya</span><input id="s3" maxlength="200"></label>
+    </fieldset>
     <fieldset><legend>Tambahan (boleh kosong)</legend>
+      <label class="f l"><span>Musik</span><select id="mu"><option value="">Canon in D</option><option value="x">Tanpa musik</option></select></label>
       <label class="f l"><span>Pesan untuk tamu</span><textarea id="ps" maxlength="260"></textarea></label>
       <label class="f l"><span>Nomor WhatsApp untuk konfirmasi hadir</span><input id="wa" type="tel" inputmode="tel" maxlength="20"><small>Tamu menekan tombol, lalu konfirmasinya masuk ke WhatsApp kalian.</small></label>
       <label class="f"><span>Bank atau e-wallet</span><input id="bk" maxlength="30"></label>
@@ -287,7 +315,7 @@ footer{background:var(--night);color:#fff;padding-block:30px}footer .w{display:f
 </style>
 <section class="bag sb2" id="sebar"><div class="w"><h2>Sebar undangannya</h2>
   <div class="sg"><div><h3>Satu link untuk semua tamu</h3><p id="er" class="er" role="alert"></p>
-    <button class="btn dk" type="button" id="bt">Buat link undangan</button><div id="ok" hidden><div class="lk" id="lk"></div><div class="rw"><button class="btn dk" type="button" id="cp">Salin link</button><a class="btn ln" id="bk2" target="_blank" rel="noopener">Buka undangan</a></div></div>
+    <label class="f" id="nmf" style="margin:6px 0 14px"><span>Nama link (boleh kosong)</span><input id="nl" maxlength="40" autocapitalize="none" spellcheck="false" placeholder="misalnya aluna-bima"><small>Hanya huruf, angka, dan tanda hubung. Minimal 5 karakter.</small></label><button class="btn dk" type="button" id="bt">Buat link undangan</button><div id="ok" hidden><div class="lk" id="lk"></div><div class="rw"><button class="btn dk" type="button" id="cp">Salin link</button><a class="btn ln" id="bk2" target="_blank" rel="noopener">Buka undangan</a></div></div>
     <p class="sm2">Isi undangan dan foto disimpan online dan bisa dibuka siapa pun yang punya link-nya. Kalau ada yang diubah, buat link baru. Untuk menghapus undangan, kirim link-nya ke noorpyz@gmail.com.</p></div>
   <div><label class="f"><span style="font-weight:700;font-size:22px">Link dengan nama tamu</span><textarea id="gs" placeholder="Satu nama per baris"></textarea></label><ul class="tm" id="tm"></ul></div></div>
 </div></section>
@@ -314,9 +342,10 @@ const T=[
  {id:'deco',n:'Gatsby',k:'Art deco hitam emas',c:['Vanya','Dario'],f:'deco',p:1,g:()=>svg(emas('gd')+`<g class="sb" stroke="#cf9f42" stroke-width="1.100" opacity=".5">${R(90,i=>{const a=i*Math.PI/45,q=i%2?190:165;return `<path d="M${(195+Math.cos(a)*q).toFixed(1)} ${(400+Math.sin(a)*q).toFixed(1)}L${(195+Math.cos(a)*640).toFixed(1)} ${(400+Math.sin(a)*640).toFixed(1)}"/>`})}</g><path d="M78 40h234v26h26v26h24v616h-24v26h-26v26H78v-26H52v-26H28V92h24V66h26z" fill="#0b0a08" stroke="url(#gd)" stroke-width="4"/><path d="M87 50h216v26h26v26h23v596h-23v26h-26v26H87v-26H61v-26H38V102h23V76h26z" fill="none" stroke="url(#gd)" stroke-width="1.200"/><g fill="none" stroke="url(#gd)" stroke-width="1.500">${kipas(195,732,180,9)}${kipas(195,732,270,9)}</g><g fill="url(#gd)"><path d="M195 24l16 18-16 18-16-18zM195 712l16 18-16 18-16-18z"/></g>`)},
  {id:'rustic',n:'Kebun Rustic',k:'Kertas kraft dan polaroid',c:['Anya','Galih'],f:'rustic',l:1,p:1,g:()=>''}
 ];
-const K='n1 n2 l1 l2 o1 o2 sl a1 tg j1 zn t1 d1 m1 a2 j2 t2 d2 ps wa bk bn ba pf'.split(' ');
+const K='n1 n2 l1 l2 o1 o2 sl a1 tg j1 zn t1 d1 m1 a2 j2 t2 d2 ps wa bk bn ba pf w1 s1 w2 s2 w3 s3 mu'.split(' ');
 const depan=(()=>{const d=new Date();d.setMonth(d.getMonth()+6);while(d.getDay()!==6)d.setDate(d.getDate()+1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
-const CONTOH={n1:'Kirana',n2:'Damar',l1:'Kirana Ayu Lestari',l2:'Damar Wicaksono',o1:'Putri dari Bapak Hadi dan Ibu Ratna',o2:'Putra dari Bapak Seno dan Ibu Wulan',sl:'i',a1:'Akad Nikah',tg:depan,j1:'09:00',zn:'7',t1:'Gedung Serbaguna',d1:'Jl. Contoh No. 1, Tegal',m1:'',a2:'Resepsi',j2:'11:00',t2:'Gedung Serbaguna',d2:'Jl. Contoh No. 1, Tegal',ps:'Kehadiran dan doa restu kalian adalah hadiah terindah untuk kami.',wa:'',bk:'',bn:'',ba:'',pf:''};
+const CONTOH={n1:'Kirana',n2:'Damar',l1:'Kirana Ayu Lestari',l2:'Damar Wicaksono',o1:'Putri dari Bapak Hadi dan Ibu Ratna',o2:'Putra dari Bapak Seno dan Ibu Wulan',sl:'i',a1:'Akad Nikah',tg:depan,j1:'09:00',zn:'7',t1:'Gedung Serbaguna',d1:'Jl. Contoh No. 1, Tegal',m1:'',a2:'Resepsi',j2:'11:00',t2:'Gedung Serbaguna',d2:'Jl. Contoh No. 1, Tegal',ps:'Kehadiran dan doa restu kalian adalah hadiah terindah untuk kami.',wa:'',bk:'',bn:'',ba:'',pf:'',w1:'2023, pertama bertemu',s1:'Dikenalkan teman di sebuah acara, lalu pulangnya searah.',w2:'2025, sepakat serius',s2:'Kedua keluarga bertemu untuk pertama kalinya.',w3:'',s3:'',mu:''};
+const JF=9;
 const tema=i=>T.find(t=>t.id===i)||T[0];
 const tgl=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return '';const x=new Date(Date.UTC(m[1],m[2]-1,m[3]));return isNaN(x)?'':x.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
 const mulai=d=>{const j=/^\d\d:\d\d$/.test(d.j1)?d.j1:'08:00',z=['7','8','9'].includes(d.zn)?d.zn:'7';return new Date(`${d.tg}T${j}:00+0${z}:00`)};
@@ -330,31 +359,40 @@ const latar=t=>t.l?`<img class="latar" src="img/${t.f}-latar.webp" alt="">`:'';
 // i: 0 berdua, 1 wanita, 2 pria. Tanpa foto: ilustrasi tema, atau inisial kalau dipilih
 const foto=(t,d,i,F)=>{const f=F?.[i],nm=[`${d.n1} dan ${d.n2}`,d.n1,d.n2][i];
  const isi=f?`<img class="ft" src="${esc(f.u)}" alt="Foto ${esc(nm)}" style="object-position:${+f.x||50}% ${+f.y||50}%">`:d.pf==='i'?`<div class="ini"><span class="fo">${esc(i?[...nm][0]||'':([...d.n1][0]||'')+([...d.n2][0]||''))}</span></div>`:`<img class="ft" src="img/${t.f}-${['berdua','wanita','pria'][i]}.webp" alt="Ilustrasi pengantin" style="object-position:50% 40%">`;
- return `<div class="pf"><div><div>${isi}</div></div>${t.id==='jawa'?'<img class="bi" src="img/jawa-bingkai.webp" alt="">':t.id==='sakura'||t.id==='malam'&&i?im(t,'tengah','hs'):''}</div>`};
+ return `<div class="pf${f?' ada':''}"><div><div>${isi}</div></div>${t.id==='jawa'?'<img class="bi" src="img/jawa-bingkai.webp" alt="">':t.id==='sakura'||t.id==='malam'&&i?im(t,'tengah','hs'):''}</div>`};
 const sampul=(t,d,tamu,mini,F)=>`<div class="cover${mini?' mini':''}">${latar(t)}${t.g()}${im(t,'sudut','bg a')}${im(t,'sudut','bg b')}<div class="ct">${t.id==='kontras'?foto(t,d,0,F)+'<p class="top" style="z-index:1">Undangan</p><div style="position:relative;width:100%">':foto(t,d,0,F)+'<p class="top">Undangan Pernikahan</p>'}<p class="nm fo">${esc(d.n1)}</p><p class="dan">&amp;</p><p class="nm fo">${esc(d.n2)}</p><p class="tgl">${esc(tgl(d.tg))}</p>${mini?'':`<p class="yth">Kepada Yth.<b>${esc(tamu||'Bapak/Ibu/Saudara/i')}</b></p><button class="open tb" type="button">Buka undangan</button>`}${t.id==='kontras'?'</div>':''}</div></div>`;
 const acara=(T0,n,d,jam,t,a,m)=>`<div class="ka rv">${T0.b?im(T0,'sudut','p1')+im(T0,'sudut','p2'):im(T0,'tengah','pt')}<h3 class="sk fo" style="margin:0">${esc(n||'Acara')}</h3><p class="jm">${esc(tgl(d.tg))}</p>${jam?`<p class="jm">Pukul ${esc(jam.replace(':','.'))} ${zona(d.zn)}</p>`:''}<strong>${esc(t)}</strong><p>${esc(a)}</p><a class="tb" href="${esc(peta(m,t,a))}" target="_blank" rel="noopener">Lihat lokasi</a></div>`;
-function lengkap(t,d,tamu,F){
+const IK={m:'<circle cx="9" cy="14" r="6"/><circle cx="16" cy="14" r="6"/><path d="m7 5 2 3 2-3z"/>',a:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',g:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 5-5 4 4 3-3 6 5"/><circle cx="15.500" cy="8.500" r="1.500"/>',k:'<path d="M12 20C-2 11 5 2 12 7.500 19 2 26 11 12 20z"/>',u:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'};
+const BUKU=(id,tamu)=>`<section class="alt" data-n="u"><div class="rv"><h2 class="jd">Ucapan dan Doa</h2>${id?`<form class="bt2" data-id="${esc(id)}"><label>Nama<input name="nama" maxlength="60" required value="${esc(tamu)}"></label><label>Kehadiran<select name="hadir"><option value="hadir">Saya hadir</option><option value="tidak">Belum bisa hadir</option><option value="ragu">Belum pasti</option></select></label><label>Ucapan<textarea name="pesan" maxlength="400" required></textarea></label><button class="tb">Kirim ucapan</button><p class="ps" role="status"></p></form><div class="uc"></div>`:'<p style="margin-top:10px">Form dan ucapan dari tamu akan tampil di sini setelah link dibuat.</p>'}</div></section>`;
+function lengkap(t,d,tamu,F,id){
+ const G=(F||[]).slice(3).filter(Boolean),KS=[1,2,3].filter(i=>d['w'+i]||d['s'+i]);
  const s=SALAM[d.sl]||SALAM.u,wa=nomorWA(d.wa),m=mulai(d),ada=!isNaN(m),f=x=>x.toISOString().replace(/[-:]|\.\d+/g,'');
  const kal=ada?'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Pernikahan ${d.n1} & ${d.n2}`)+`&dates=${f(m)}/${f(new Date(+m+3*36e5))}&location=`+encodeURIComponent([d.t1,d.d1].filter(Boolean).join(', ')):'';
  const kirim=h=>`https://wa.me/${wa}?text=`+encodeURIComponent(`Halo ${d.n1} & ${d.n2}, ${tamu?`saya ${tamu}, `:''}${h}`);
  const h=/^(.+?), (\d+) (\S+) (\d+)$/.exec(tgl(d.tg)),org=(n,l,o,k,i)=>`<div class="rv ${k}">${foto(t,d,i,F)}<h3 class="sk fo">${esc(l||n)}</h3><p>${esc(o)}</p></div>`,hias=(c,e)=>`${latar(t)}${t.id==='deco'?`<div class="dg">${t.g()}</div>`:''}${im(t,'sudut','bg '+c)}${im(t,'sudut','bg '+e)}`;
- return `<div class="inv t-${t.id}">${sampul(t,d,tamu,0,F)}<div class="isi">
+ return `<div class="inv t-${t.id}"${d.mu==='x'?' data-sunyi="1"':''}>${sampul(t,d,tamu,0,F)}<div class="isi">
  <section class="hr">${hias('c','d')}${['kontras','deco'].includes(t.id)?foto(t,d,0,F):''}<p class="jd rv" style="font-size:18px">Kami akan menikah</p><p class="nm fo rv">${esc(d.n1)}</p><p class="sk" style="color:var(--a);line-height:1">&amp;</p><p class="nm fo rv">${esc(d.n2)}</p>${h?`<div class="tg rv"><span>${h[1]}</span><b class="fo">${h[2]}</b><span>${h[3]} ${h[4]}</span></div>`:''}</section>
  <section class="alt">${im(t,'tengah','tn rv')}<div class="rv"><p style="font-size:21px;font-weight:700">${s[0]}</p><p style="margin-top:12px">${s[1]}</p></div></section>
- <section class="or">${org(d.n1,d.l1,d.o1,'',1)}<p class="sk rv" style="color:var(--a);font-size:58px;margin:26px 0">&amp;</p>${org(d.n2,d.l2,d.o2,'kn',2)}</section>
+ <section class="or" data-n="m">${org(d.n1,d.l1,d.o1,'',1)}<p class="sk rv" style="color:var(--a);font-size:58px;margin:26px 0">&amp;</p>${org(d.n2,d.l2,d.o2,'kn',2)}</section>
  ${ada?`<section class="alt"><h2 class="jd rv">Menuju Hari Bahagia</h2><div class="hit rv" data-t="${+m}">${['Hari','Jam','Menit','Detik'].map(x=>`<div><span><b>0</b>${x}</span></div>`).join('')}</div><a class="tb g rv" href="${esc(kal)}" target="_blank" rel="noopener">Simpan ke kalender</a></section>`:''}
- <section><h2 class="jd rv">Waktu dan Tempat</h2>${acara(t,d.a1,d,d.j1,d.t1,d.d1,d.m1)}${d.t2?acara(t,d.a2,d,d.j2,d.t2,d.d2,''):''}</section>
+ <section data-n="a"><h2 class="jd rv">Waktu dan Tempat</h2>${acara(t,d.a1,d,d.j1,d.t1,d.d1,d.m1)}${d.t2?acara(t,d.a2,d,d.j2,d.t2,d.d2,''):''}</section>
+ ${KS.length?`<section class="alt" data-n="k"><h2 class="jd rv">Kisah Kami</h2><div class="ks">${KS.map(i=>`<div class="rv"><h3>${esc(d['w'+i])}</h3><p>${esc(d['s'+i])}</p></div>`).join('')}</div></section>`:''}
+ ${G.length?`<section data-n="g"><h2 class="jd rv">Galeri</h2><div class="gl rv">${G.map((f,i)=>`<button type="button" data-g="${i}" aria-label="Perbesar foto ${i+1}"><img src="${esc(f.u)}" alt="" loading="lazy" style="object-position:${+f.x||50}% ${+f.y||50}%"></button>`).join('')}</div></section>`:''}
  ${wa?`<section class="alt"><div class="rv"><h2 class="jd">Konfirmasi Kehadiran</h2><p style="margin-top:8px">Kabari kami lewat WhatsApp.</p><a class="tb" href="${esc(kirim('saya akan hadir di pernikahan kalian.'))}" target="_blank" rel="noopener">Saya hadir</a><a class="tb g" href="${esc(kirim('mohon maaf saya belum bisa hadir. Selamat untuk kalian berdua!'))}" target="_blank" rel="noopener">Belum bisa hadir</a></div></section>`:''}
  ${d.bn?`<section><div class="rv"><h2 class="jd">Tanda Kasih</h2><div class="atm"><p>${esc(d.bk)}</p><svg viewBox="0 0 46 34" aria-hidden="true"><rect x="1" y="1" width="44" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 12h14v10H1M45 12H31v10h14M15 1v32M31 1v32" fill="none" stroke="currentColor" stroke-width="1.500"/></svg><div><p class="rek">${esc(d.bn)}</p><p>${esc(d.ba)}</p></div></div><button class="tb g salin" type="button" data-s="${esc(d.bn.replace(/[^\d]/g,''))}">Salin nomor</button></div></section>`:''}
+ ${id!==undefined?BUKU(id,tamu):''}
  <section class="hr ak" style="min-height:calc(var(--vh,690px)*.86)">${hias('a','b')}<div class="rv">${d.ps?`<p style="font-size:21px;font-style:italic">${esc(d.ps)}</p>`:''}<p style="margin-top:18px;font-weight:700">${s[2]}</p></div><p class="nm fo rv" style="font-size:calc(var(--ns)*.62cqw);margin-top:14px">${esc(d.n1)} &amp; ${esc(d.n2)}</p></section></div>
- <p class="kred">Undangan ini dibuat gratis di <a href="${DASAR}" target="_blank" rel="noopener">noorpyz.cv</a>. <a href="mailto:noorpyz@gmail.com?subject=Laporan%20undangan">Laporkan undangan ini</a></p></div>`;
+ <p class="kred">Undangan ini dibuat gratis di <a href="${DASAR}" target="_blank" rel="noopener">noorpyz.cv</a>. <a href="mailto:noorpyz@gmail.com?subject=Laporan%20undangan">Laporkan undangan ini</a></p><nav class="nv" aria-label="Bagian undangan">${[['m','Mempelai'],['a','Acara'],['k','Kisah',KS.length],['g','Galeri',G.length],['u','Ucapan',id]].filter(x=>x.length<3||x[2]).map(x=>`<a href="#" data-k="${x[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IK[x[0]]}</svg>${x[1]}</a>`).join('')}</nav></div>`;
 }
 // nama panjang dikecilkan supaya muat satu baris
 const pas=el=>el.querySelectorAll('.nm').forEach(n=>{n.style.fontSize='';const r=n.clientWidth/n.scrollWidth;if(r<1)n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*r*.97+'px'});
 const salin=async(b,s)=>{const o=b.dataset.o||=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent='Tersalin'}catch{b.textContent='Gagal menyalin'}setTimeout(()=>b.textContent=o,2000)};
 document.addEventListener('click',e=>{const o=e.target.closest('.open'),s=e.target.closest('.salin');
  if(o){const v=o.closest('.inv');v.classList.add('buka');pas(v);detik();if(v.closest('#tamu'))mulaiTamu()}
- if(s)salin(s,s.dataset.s)});
+ if(s)salin(s,s.dataset.s);
+ const k=e.target.closest('.nv a'),g=e.target.closest('.gl button');
+ if(k){e.preventDefault();k.closest('.inv').querySelector(`[data-n="${k.dataset.k}"]`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ if(g){const b=document.createElement('div');b.id='besar';b.innerHTML='<button type="button">Tutup</button><div></div>';g.parentNode.querySelectorAll('img').forEach(i=>{const x=new Image();x.src=i.src;x.alt='';b.lastChild.append(x)});document.body.append(b);b.lastChild.scrollLeft=b.clientWidth*g.dataset.g;const t=()=>{b.remove();removeEventListener('keydown',es);g.focus()},es=e=>{if(e.key==='Escape')t();if(e.key==='ArrowRight'||e.key==='ArrowLeft')b.lastChild.scrollBy({left:b.clientWidth*(e.key==='ArrowRight'?1:-1),behavior:'smooth'})};b.firstChild.onclick=t;addEventListener('keydown',es);b.firstChild.focus()}});
 const detik=()=>document.querySelectorAll('.hit').forEach(h=>{const x=Math.max(0,h.dataset.t-Date.now())/1e3;[x/86400,x/3600%24,x/60%60,x%60].forEach((v,i)=>h.children[i].querySelector('b').textContent=Math.floor(v))});
 setInterval(detik,1000);
 
@@ -362,17 +400,22 @@ const kode=(t,d)=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stri
 const baca=s=>{try{const a=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(a[0]!==1)return;const d={};K.forEach((k,i)=>d[k]=String(a[i+2]??'').slice(0,300));return{t:tema(a[1]),d}}catch{}};
 // Penyimpanan: bucket publik "undangan" di Supabase. Kunci ini memang kunci publik; izinnya dibatasi di undangan.sql
 const SB='https://yqxaodeylssumlqkfhpy.supabase.co/storage/v1/object',SK='sb_publishable_DNvdwVukSzWMjLNwLyPJEQ_72bgbd8z';
-const unggah=async(nama,isi,tipe)=>{const x=await fetch(`${SB}/undangan/${nama}`,{method:'POST',headers:{apikey:SK,authorization:'Bearer '+SK,'content-type':tipe,'cache-control':'max-age=31536000'},body:isi});if(!x.ok)throw new Error('simpan '+x.status)};
+const unggah=async(nama,isi,tipe)=>{const x=await fetch(`${SB}/undangan/${nama}`,{method:'POST',headers:{apikey:SK,authorization:'Bearer '+SK,'content-type':tipe,'cache-control':'max-age=31536000'},body:isi});if(!x.ok){const m=await x.text();throw new Error(/exist|duplicate/i.test(m)||x.status===409?'ada':'simpan '+x.status)}};
+const rpc=async(f,b)=>{const x=await fetch(SB.replace('/storage/v1/object','/rest/v1/rpc/')+f,{method:'POST',headers:{apikey:SK,'content-type':'application/json'},body:JSON.stringify(b)});if(!x.ok)throw 0;const t=await x.text();return t?JSON.parse(t):null};
+async function bukuTamu(id){const f=document.querySelector('.bt2'),u=document.querySelector('.uc'),H={hadir:'Hadir',tidak:'Belum bisa hadir',ragu:'Belum pasti'};
+ const isi=async()=>{const a=await rpc('undangan_ucapan_ambil',{p_kode:id});u.innerHTML=a.map(x=>`<div><b>${esc(x.nama)}</b><small>${H[x.hadir]||''}</small><p>${esc(x.pesan)}</p></div>`).join('')};
+ try{await isi()}catch{document.querySelector('[data-n=u]').remove();document.querySelector('.nv [data-k=u]')?.remove();return}
+ f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('.tb'),p=f.querySelector('.ps');b.disabled=true;p.textContent='Mengirim…';try{await rpc('undangan_ucapan_kirim',{p_kode:id,p_nama:f.nama.value.trim(),p_hadir:f.hadir.value,p_pesan:f.pesan.value.trim()});f.pesan.value='';p.textContent='Ucapan terkirim.';await isi()}catch{p.textContent='Ucapan belum terkirim. Coba lagi sebentar lagi.'}b.disabled=false})}
 const idBaru=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
 const link=(h,g)=>DASAR+'#'+h+(g?'.'+encodeURIComponent(g).replace(/\./g,'%2E'):'');
 async function ambil(id){const x=await fetch(`${SB}/public/undangan/d/${id}.json`);if(!x.ok)throw 0;const a=await x.json();if(!Array.isArray(a)||a[0]!==2)throw 0;const d={};K.forEach((k,i)=>d[k]=String(a[i+2]??'').slice(0,300));
- const F=[0,1,2].map(i=>{const f=a[K.length+2]?.[i];return f&&(f[0]==='webp'||f[0]==='jpg')?{u:`${SB}/public/undangan/f/${id}-${i}.${f[0]}`,x:+f[1],y:+f[2]}:null});return{t:tema(a[1]),d,F}}
+ const A=a.find(Array.isArray)||[],P=/^[a-z0-9]{12}$/.test(a[a.length-1])?a[a.length-1]:'',F=Array.from({length:JF},(_,i)=>{const f=A[i];return P&&f&&(f[0]==='webp'||f[0]==='jpg')?{u:`${SB}/public/undangan/f/${P}-${i}.${f[0]}`,x:+f[1],y:+f[2]}:null});return{t:tema(a[1]),d,F,id}}
 
 // ===== suasana undangan: muncul saat digulir, kelopak jatuh, musik =====
 function mulaiTamu(){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ya');io.unobserve(e.target)}}),{threshold:.12});
  setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>io.observe(e)),700);
- scrollTo(0,0);document.body.style.overflow='';musik();
+ scrollTo(0,0);document.body.style.overflow='';if(!document.querySelector('#tamu .inv').dataset.sunyi)musik();
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const c=document.createElement('canvas');c.id='jatuh';document.body.append(c);const x=c.getContext('2d'),w=getComputedStyle(document.querySelector('.inv')).getPropertyValue('--a');
  const uk=()=>{c.width=innerWidth;c.height=innerHeight};uk();addEventListener('resize',uk);
@@ -394,7 +437,7 @@ function musik(){
 const h=/^#(u|k)=([\w-]+)(?:\.(.*))?$/.exec(location.hash);let u=h&&h[1]==='u'&&baca(h[2]);
 const tampil=u=>{
  let g='';try{g=decodeURIComponent(h[3]||'').slice(0,60)}catch{}
- $('buat').remove();$('tamu').hidden=false;$('tamu').innerHTML=lengkap(u.t,u.d,g,u.F);
+ $('buat').remove();$('tamu').hidden=false;$('tamu').innerHTML=lengkap(u.t,u.d,g,u.F,u.id);if(u.id)bukuTamu(u.id);
  document.body.style.overflow='hidden';document.title=`Undangan ${u.d.n1} & ${u.d.n2}`;
  document.body.style.background=getComputedStyle($('tamu').firstChild).backgroundColor;
  pas($('tamu'));document.fonts.ready.then(()=>pas($('tamu')));addEventListener('resize',()=>pas($('tamu')))};
@@ -410,13 +453,13 @@ else if(h&&h[1]==='k'){
  try{const s=JSON.parse(localStorage.getItem('undangan')||'null');if(s){K.forEach(k=>{if(typeof s.d?.[k]==='string')D[k]=s.d[k]});tm=tema(s.t).id}}catch{}
  // datang dari Kampung Noorpyz: #mulai=NamaWanita.NamaPria
  {const m=/^#mulai=([^.]+)\.(.+)$/.exec(location.hash);if(m)try{const x=[m[1],m[2]].map(v=>decodeURIComponent(v).slice(0,24));Object.assign(D,{n1:x[0],n2:x[1],l1:x[0],l2:x[1]});history.replaceState(null,'','#pilih');setTimeout(()=>$('pilih').scrollIntoView(),300)}catch{}}
- let F=[null,null,null],jadi='';
- try{const f=JSON.parse(localStorage.getItem('undangan-foto')||'null');if(Array.isArray(f))F=[0,1,2].map(i=>f[i]&&/^data:image\/(webp|jpeg);base64,/.test(f[i].u)?f[i]:null)}catch{}
+ let F=Array(JF).fill(null),jadi='';
+ try{const f=JSON.parse(localStorage.getItem('undangan-foto')||'null');if(Array.isArray(f))F=F.map((_,i)=>f[i]&&/^data:image\/(webp|jpeg);base64,/.test(f[i].u)?f[i]:null)}catch{}
  const mini=(t,d)=>`<div class="inv t-${t.id}">${sampul(t,d,'',1)}</div>`,cth=t=>({...CONTOH,n1:t.c[0],n2:t.c[1]});
  $('fan').innerHTML=['pantai','malam','zamrud'].map(i=>`<div class="hp">${mini(tema(i),cth(tema(i)))}</div>`).join('');
  $('tiles').innerHTML=T.map(t=>`<button class="tile" type="button" data-t="${t.id}"><div aria-hidden="true">${mini(t,cth(t))}</div><b>${t.n}</b><small>${t.k}</small></button>`).join('');
  K.forEach(k=>$(k).value=D[k]);
- const lihat=()=>{const l=$('live'),lama=l.firstChild,y=lama?.scrollTop||0,b=lama?.classList.contains('buka');l.innerHTML=lengkap(tema(tm),D,'',F);if(b)l.firstChild.classList.add('buka','cepat');l.firstChild.scrollTop=y;pas(l);detik()};
+ const lihat=()=>{const l=$('live'),lama=l.firstChild,y=lama?.scrollTop||0,b=lama?.classList.contains('buka');l.innerHTML=lengkap(tema(tm),D,'',F,'');if(b)l.firstChild.classList.add('buka','cepat');l.firstChild.scrollTop=y;pas(l);detik()};
  const tamu=()=>{const n=[...new Set($('gs').value.split('\n').map(x=>x.trim().slice(0,60)).filter(Boolean))].slice(0,300),siap=!!jadi;
   $('tm').innerHTML=siap?n.map((x,i)=>{const l=link(jadi,x);return `<li><b>${esc(x)}</b><button class="btn dk salin" type="button" data-s="${esc(l)}">Salin</button><a class="btn ln" target="_blank" rel="noopener" href="https://wa.me/?text=${esc(encodeURIComponent(`Kepada Yth. ${x}\n\nKami mengundang Anda ke pernikahan ${D.n1} & ${D.n2}. Buka undangannya di sini:\n${l}`))}">WhatsApp</a></li>`}).join(''):n.length?'<li>Buat link undangan dulu, lalu link tiap tamu muncul di sini.</li>':''};
  const perbarui=()=>{
@@ -430,21 +473,27 @@ else if(h&&h[1]==='k'){
  $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b){tm=b.dataset.t;perbarui();$('isi').scrollIntoView()}});
  $('gs').addEventListener('input',tamu);$('cp').addEventListener('click',e=>salin(e.target,link(jadi)));
  // foto dikecilkan di HP pengguna; data lokasi di dalam foto ikut hilang
- const kecil=async file=>{const url=URL.createObjectURL(file);try{const g=new Image();g.src=url;await g.decode();
-  for(const m of[1100,900,700]){const z=Math.min(1,m/Math.max(g.naturalWidth,g.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(g.naturalWidth*z);c.height=Math.round(g.naturalHeight*z);c.getContext('2d').drawImage(g,0,0,c.width,c.height);
+ const kecil=async(file,mk=1100)=>{const url=URL.createObjectURL(file);try{const g=new Image();g.src=url;await g.decode();
+  for(const m of[mk,900,700]){const z=Math.min(1,m/Math.max(g.naturalWidth,g.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(g.naturalWidth*z);c.height=Math.round(g.naturalHeight*z);c.getContext('2d').drawImage(g,0,0,c.width,c.height);
    for(const q of[.82,.7,.55]){let v=c.toDataURL('image/webp',q);if(!v.startsWith('data:image/webp'))v=c.toDataURL('image/jpeg',q);if(v.length<380000)return v}}}finally{URL.revokeObjectURL(url)}throw 0};
- const NF=['Berdua','Mempelai wanita','Mempelai pria'];
- const slot=()=>document.querySelectorAll('.fs').forEach((e,i)=>{const f=F[i];e.innerHTML=NF[i]+(f?`<button type="button" class="kt ada" aria-label="Atur titik tengah foto ${NF[i]}" style="background-image:url(${f.u});background-position:${f.x}% ${f.y}%"></button><button type="button" class="hp2">Hapus</button>`:`<label class="kt">Unggah foto<input type="file" accept="image/*" aria-label="Unggah foto ${NF[i]}"></label>`)});
+ const NF=['Berdua','Mempelai wanita','Mempelai pria',...[1,2,3,4,5,6].map(x=>'Galeri '+x)];
+ const slot=()=>document.querySelectorAll('.fs').forEach((e,i)=>{const f=F[i];const awalKosong=F.findIndex((x,k)=>k>2&&!x);e.hidden=i>2&&!f&&i!==awalKosong;e.innerHTML=(i>2?'':NF[i])+(f?`<button type="button" class="kt ada" aria-label="Atur titik tengah foto ${NF[i]}" style="background-image:url(${f.u});background-position:${f.x}% ${f.y}%"></button><button type="button" class="hp2">Hapus</button>`:`<label class="kt">Unggah foto<input type="file" accept="image/*"${i>2?' multiple':''} aria-label="Unggah foto ${NF[i]}"></label>`)});
  const ubahFoto=()=>{slot();try{localStorage.setItem('undangan-foto',JSON.stringify(F))}catch{}perbarui()};
- $('fm').querySelector('.ff').addEventListener('change',async e=>{if(e.target.type!=='file')return;const i=+e.target.closest('.fs').dataset.i,f=e.target.files[0];if(!f)return;$('fe').hidden=true;
-  try{F[i]={u:await kecil(f),x:50,y:35};ubahFoto()}catch{$('fe').textContent='Foto itu tidak bisa dibaca. Coba pakai foto JPG atau PNG.';$('fe').hidden=false;slot()}});
+ $('fm').addEventListener('change',async e=>{if(e.target.type!=='file')return;const i=+e.target.closest('.fs').dataset.i,L=[...e.target.files];if(!L.length)return;$('fe').hidden=true;let gagal=0;
+  if(i<3){try{F[i]={u:await kecil(L[0]),x:50,y:35}}catch{gagal++}}
+  else for(const f of L){const k=F.findIndex((x,k)=>k>2&&!x);if(k<0)break;try{F[k]={u:await kecil(f,1000),x:50,y:40}}catch{gagal++}}
+  ubahFoto();if(gagal){$('fe').textContent='Ada foto yang tidak bisa dibaca. Coba pakai foto JPG atau PNG.';$('fe').hidden=false;$('fe').scrollIntoView({block:'center'})}});
  // ketuk wajah di foto untuk mengatur titik tengahnya
- $('fm').querySelector('.ff').addEventListener('click',e=>{const s=e.target.closest('.fs');if(!s)return;const i=+s.dataset.i;if(e.target.closest('.hp2')){F[i]=null;ubahFoto()}
+ $('fm').addEventListener('click',e=>{const s=e.target.closest('.fs');if(!s)return;const i=+s.dataset.i;if(e.target.closest('.hp2')){F[i]=null;if(i>2)F=[...F.slice(0,3),...F.slice(3).filter(Boolean),...Array(JF).fill(null)].slice(0,JF);ubahFoto();return}
   const b=e.target.closest('.ada');if(b&&e.detail){const q=b.getBoundingClientRect(),g=new Image();g.src=F[i].u;g.decode().then(()=>{const k=Math.max(q.width/g.width,q.height/g.height),w=g.width*k,h=g.height*k,px=((e.clientX-q.left)+(w-q.width)*F[i].x/100)/w,py=((e.clientY-q.top)+(h-q.height)*F[i].y/100)/h;F[i].x=Math.round(px*100);F[i].y=Math.round(py*100);ubahFoto()})}});
- $('bt').addEventListener('click',async()=>{const b=$('bt');b.disabled=true;b.textContent='Menyimpan…';$('er').textContent='';const id=idBaru(),ext=f=>f.u.startsWith('data:image/webp')?'webp':'jpg';let h;
-  try{await Promise.all(F.map(async(f,i)=>f&&unggah(`f/${id}-${i}.${ext(f)}`,await(await fetch(f.u)).blob(),ext(f)==='webp'?'image/webp':'image/jpeg')));
-   await unggah(`d/${id}.json`,JSON.stringify([2,tm,...K.map(k=>D[k]||''),F.map(f=>f?[ext(f),f.x,f.y]:0)]),'application/json');h='k='+id}
-  catch{h='u='+kode(tm,D);if(F.some(Boolean))$('er').textContent='Fotonya belum bisa disimpan online, jadi link ini memakai ilustrasi. Coba lagi nanti.'}
+ $('nl').addEventListener('input',e=>{e.target.value=e.target.value.toLowerCase().replace(/[\s_.]+/g,'-').replace(/[^a-z0-9-]/g,'');if(jadi)perbarui()});
+ $('bt').addEventListener('click',async()=>{const b=$('bt'),nl=$('nl').value.replace(/^-+|-+$/g,'');$('er').textContent='';if(nl&&nl.length<5){$('er').textContent='Nama link minimal 5 karakter.';$('nl').focus();return}
+  b.disabled=true;b.textContent='Menyimpan…';const P=idBaru(),id=nl||P,ext=f=>f.u.startsWith('data:image/webp')?'webp':'jpg';let h;
+  try{const ada=nl&&(await fetch(`${SB}/public/undangan/d/${id}.json`)).ok;if(ada)throw new Error('ada');
+   await Promise.all(F.map(async(f,i)=>f&&unggah(`f/${P}-${i}.${ext(f)}`,await(await fetch(f.u)).blob(),ext(f)==='webp'?'image/webp':'image/jpeg')));
+   await unggah(`d/${id}.json`,JSON.stringify([2,tm,...K.map(k=>D[k]||''),F.map(f=>f?[ext(f),f.x,f.y]:0),P]),'application/json');h='k='+id}
+  catch(e){if(e.message==='ada'){$('er').textContent=`Nama link "${id}" sudah dipakai. Coba nama lain.`;b.disabled=false;b.textContent='Buat link undangan';$('nl').focus();return}
+   h='u='+kode(tm,D);$('er').textContent=F.some(Boolean)?'Fotonya belum bisa disimpan online, jadi link ini memakai ilustrasi dan belum ada buku tamu. Coba lagi nanti.':nl?'Nama link belum bisa dipakai saat ini, jadi link-nya masih panjang.':''}
   jadi=h;b.disabled=false;b.hidden=true;$('ok').hidden=false;$('lk').textContent=link(h);$('bk2').href=link(h);tamu()});
  $('intip').addEventListener('click',()=>{$('pv').classList.add('full');document.body.style.overflow='hidden';pas($('live'));$('tutup').focus()});
  const tutup=()=>{if($('pv').classList.contains('full')){$('pv').classList.remove('full');document.body.style.overflow='';$('intip').focus()}};
