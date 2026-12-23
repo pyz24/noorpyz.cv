@@ -1,8 +1,8 @@
 // Main bareng lewat Supabase Realtime (broadcast). Tidak ada data yang disimpan di server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL} from './tokoh.js?v=8fed9e0b';
-import {saring} from './obrolan.js?v=8fed9e0b';
-import {AKSI} from './aksi.js?v=8fed9e0b';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=706bf121';
+import {saring} from './obrolan.js?v=706bf121';
+import {AKSI} from './aksi.js?v=706bf121';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
@@ -19,7 +19,7 @@ const KASAR=/anj(i|e)ng|bangsat|kontol|memek|ngentot|jancok|babi|tolol|goblok|fu
 export const rapi=n=>String(n??'').normalize('NFC').replace(/[^\p{L} ]/gu,'').replace(/\s+/g,' ').trim().slice(0,16)||'Warga';
 export const bersih=n=>{const s=rapi(n);return KASAR.test(s.replace(/ /g,''))?'Warga':s};
 const pilih=(v,L,a)=>L.some(x=>(Array.isArray(x)?x[0]:x)===v)?v:a;
-const gaya=(g,jk)=>{const a=AWAL[jk];g=g&&typeof g==='object'?g:{};const o={kulit:pilih(g.kulit,PILIHAN.kulit,a.kulit),rambut:pilih(g.rambut,PILIHAN.rambut[jk],a.rambut),baju:pilih(g.baju,PILIHAN.baju[jk],a.baju),celana:pilih(g.celana,PILIHAN.celana[jk],a.celana),sepatu:pilih(g.sepatu,PILIHAN.sepatu,a.sepatu)};for(const w of['wRambut','wBaju','wCelana','wSepatu','wHp'])o[w]=pilih(g[w],PILIHAN[w],a[w]);return o};
+const gaya=(g,jk)=>{const a=AWAL[jk];g=g&&typeof g==='object'?g:{};const o={kulit:pilih(g.kulit,PILIHAN.kulit,a.kulit),rambut:pilih(rambutBaru(g.rambut),PILIHAN.rambut[jk],a.rambut),baju:pilih(g.baju,PILIHAN.baju[jk],a.baju),celana:pilih(g.celana,PILIHAN.celana[jk],a.celana),sepatu:pilih(g.sepatu,PILIHAN.sepatu,a.sepatu)};for(const w of['wRambut','wBaju','wCelana','wSepatu','wHp','wHijab'])o[w]=pilih(g[w],PILIHAN[w],a[w]);return o};
 const angka=(v,b)=>Number.isFinite(v)?Math.max(-b,Math.min(b,v)):0;
 export class Jaring{
  // k: {profil(), posisi(), masuk(w), keluar(id), baju(w), sapa(w,teks), like(w), status(teks)}
