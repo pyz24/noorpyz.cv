@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buat undangan nikah online gratis</title>
-<meta name="claude:search" content="Pembuat undangan nikah online gratis dengan enam template bergaya mewah dengan bunga berlapis dan tulisan emas: hitam emas, hitam putih, putih, art deco, zamrud, dan marun. Isi data, lihat hasilnya langsung, lalu salin link dan kirim ke tiap tamu.">
+<meta name="claude:search" content="Pembuat undangan nikah online gratis dengan delapan tema berbeda: emas malam, sampul majalah, lentera, keraton, pantai, sakura, art deco, dan rustic. Foto mempelai bisa diunggah. Isi data, lihat hasilnya langsung, lalu salin link dan kirim ke tiap tamu.">
 <meta name="description" content="Buat undangan nikah online gratis tanpa daftar. Pilih template hitam emas, hitam putih, dan lainnya, isi data, lalu sebar link-nya.">
 <meta property="og:title" content="Undangan nikah online">
 <meta property="og:description" content="Buka undangan, atau buat punyamu sendiri gratis di noorpyz.cv.">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0c0c'/%3E%3Cg fill='none' stroke='%23d9b45b' stroke-width='2.500'%3E%3Ccircle cx='12.500' cy='16' r='6.500'/%3E%3Ccircle cx='19.500' cy='16' r='6.500'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Great+Vibes&family=Limelight&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=El+Messiri:wght@500;700&family=Great+Vibes&family=Kaushan+Script&family=Limelight&family=Parisienne&family=Playfair+Display:wght@500;900&family=Satisfy&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--wall:#1450d2;--sun:#ffd028;--night:#0e1a33;--soft:#4a556e;--line:#d5dbe8;--red:#d7261e}
 *{box-sizing:border-box;min-width:0}
@@ -32,69 +32,127 @@ button{font:inherit;cursor:pointer}
 .fo{background:var(--foil) 0 50%/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .nm{font:var(--nf);width:100%;white-space:nowrap;line-height:1.3;padding:0 .12em;letter-spacing:var(--ls,0)}
 .cover{container-type:size;position:absolute;inset:0 0 auto;height:var(--vh,100%);z-index:4;overflow:hidden;background:var(--bg);transition:opacity .7s .75s,visibility 0s 1.5s}
-.cover>svg{position:absolute;inset:0;width:100%;height:100%}
-.bg{position:absolute;width:var(--bw,84cqw);transition:transform 1.5s cubic-bezier(.6,0,.3,1)}
+.cover>svg,.latar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg{position:absolute;width:var(--bw,70cqw);max-width:none;transition:transform 1.5s cubic-bezier(.6,0,.3,1)}
 .bg.a{left:-9cqw;top:-7cqw}.bg.b{right:-9cqw;bottom:-7cqw;transform:rotate(180deg)}
 .bk{position:absolute;inset:4.500cqw;border:1px solid var(--a);opacity:.75}.bk::after{content:"";position:absolute;inset:1.300cqw;border:1px solid var(--a);opacity:.55}
-.ct{position:absolute;inset:0;padding:0 11cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
-.cover .nm{font-size:calc(var(--ns)*1cqw)}
-.cover .top,.cover .tgl{font:var(--jd);font-size:max(3.600cqw,1px);letter-spacing:.08em}
-.cover .dan{font:var(--nf);font-size:9cqw;line-height:1.1;color:var(--a)}
-.cover .tgl{margin-top:2.500cqh}.cover .yth{font-size:4.600cqw;line-height:1.35;margin-top:3cqh}.cover .yth b{display:block;font-size:5.800cqw;font-weight:700}
-.cover .open{margin-top:2.400cqh}
-.tb{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 28px;border:0;border-radius:var(--r);background:var(--foil) 0 50%/220% 100%;color:var(--oa);font:700 16px/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #0005;margin:18px 5px 0}
+.ct{position:absolute;inset:0;padding:0 9cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s,transform 1.2s}
+.cover *{--u:min(1cqw,.535cqh)}
+.cover .pf{width:calc(var(--u)*var(--pw,44));margin-bottom:calc(var(--u)*4)}
+.cover .nm{font-size:calc(var(--ns)*var(--u));line-height:1.22}
+.cover .top,.cover .tgl{font:var(--jd);font-size:max(calc(var(--u)*3.700),1px);letter-spacing:.05em}
+.cover .dan{font:var(--nf);font-size:calc(var(--u)*7.500);line-height:1.05;color:var(--a)}
+.cover .tgl{margin-top:calc(var(--u)*2)}.cover .yth{font-size:calc(var(--u)*4.500);line-height:1.3;margin-top:calc(var(--u)*4)}.cover .yth b{display:block;font-size:calc(var(--u)*5.600);font-weight:700}
+.cover .open{margin-top:calc(var(--u)*3.500)}
+.tb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 28px;border:0;border-radius:var(--r);background:var(--foil) 0 50%/220% 100%;color:var(--oa);font:700 16px/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px #0004;margin:18px 5px 0}
 .tb.g{background:none;color:var(--f);box-shadow:inset 0 0 0 1.500px var(--a)}
-.buka>.cover{opacity:0;visibility:hidden}.buka>.cover .ct{opacity:0}
+.buka>.cover{opacity:0;visibility:hidden}.buka>.cover .ct{opacity:0;transform:scale(1.150)}
 .buka>.cover .bg.a{transform:translate(-75%,-75%)}.buka>.cover .bg.b{transform:translate(75%,75%) rotate(180deg)}
 .inv.cepat>.cover{display:none}
+
+/* bingkai foto: dasar oval emas, tiap tema menimpa */
+.pf{position:relative;aspect-ratio:4/5;margin-inline:auto}
+.pf>div{position:absolute;inset:0;background:var(--foil);padding:3px;border-radius:50%}
+.pf>div>div{height:100%;padding:5px;background:var(--b);border-radius:50%}
+.pf .ft{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pf>.hs{position:absolute;width:122%;max-width:none;left:-11%;bottom:-11%}
+.ini{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg)}.ini span{font:var(--nf);font-size:calc(var(--ns)*3px);padding:0 .2em;line-height:1.4}
+
 .isi{container-type:inline-size;overflow:hidden}
 .inv:not(.buka) .isi,.inv:not(.buka) .kred{display:none}
 .isi section{position:relative;padding:74px 30px;isolation:isolate}
 .isi .hr{min-height:var(--vh,690px);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);overflow:hidden}
-.dg{position:absolute;inset:0;z-index:-1}.dg svg{width:100%;height:100%;display:block}
-.isi .bg{--bw:78cqw;z-index:-1}.isi .bg.c{right:-8cqw;top:-7cqw;transform:scaleX(-1)}.isi .bg.d{left:-8cqw;bottom:-7cqw;transform:scaleY(-1)}
-.isi .hr .nm{font-size:calc(var(--ns)*.95cqw)}
-.jd{font:var(--jd);font-size:25px;line-height:1.35;letter-spacing:.04em}
-.sk{font:var(--nf);font-size:calc(var(--ns)*2.35px);line-height:1.3;letter-spacing:var(--ls,0);padding:0 .1em}
+.isi .latar,.dg{z-index:-1}.dg{position:absolute;inset:0}.dg svg{width:100%;height:100%;display:block}
+.isi .bg{--bw:70cqw;z-index:-1}.isi .bg.c{right:-8cqw;top:-7cqw;transform:scaleX(-1)}.isi .bg.d{left:-8cqw;bottom:-7cqw;transform:scaleY(-1)}
+.isi .hr .nm{font-size:calc(var(--ns)*.9cqw)}
+.jd{font:var(--jd);font-size:25px;line-height:1.35;letter-spacing:.03em}
+.sk{font:var(--nf);font-size:calc(var(--ns)*2.350px);line-height:1.3;padding:0 .1em}
 .tg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;font:var(--jd);font-size:17px;margin-top:20px;width:min(310px,100%)}
 .tg>*{padding:9px 0}.tg>span{border-block:1px solid var(--a)}.tg b{font-weight:400;font-size:56px;line-height:1;padding:0}
 .tn{width:min(330px,86%);margin:0 auto 26px}
 .alt{background:var(--c)}
-.md{position:relative;width:208px;height:262px;margin:0 auto 58px}
-.md>div{position:absolute;inset:0;border-radius:var(--mr);padding:3px;background:var(--foil)}
-.md>div>div{height:100%;border-radius:var(--mr);background:var(--bg);display:grid;place-items:center;box-shadow:inset 0 0 0 7px var(--b),inset 0 0 0 8px var(--a)}
-.md span{font:var(--nf);font-size:calc(var(--ns)*6.200px);line-height:1.5;padding:0 .2em}
-.md>img,.md>svg{position:absolute;width:250px;max-width:none;left:-21px;bottom:-52px}
+.or .pf{width:min(66%,250px);margin-bottom:34px}
 .hit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:24px auto 6px;max-width:380px}
 .hit div{border-radius:var(--cr);padding:1.500px;background:var(--foil)}.hit div>span{display:block;background:var(--b);border-radius:var(--cr);padding:15px 2px 12px;font-size:16px;line-height:1.3}
 .hit b{display:block;font:var(--jd);font-size:31px;line-height:1.2;font-variant-numeric:tabular-nums}
-.ka{position:relative;overflow:hidden;max-width:400px;margin:28px auto 0;padding:58px 24px 40px;border-radius:var(--kr);background:var(--b);box-shadow:inset 0 0 0 1.500px var(--a),inset 0 0 0 8px var(--b),inset 0 0 0 9px color-mix(in srgb,var(--a) 55%,transparent),0 18px 44px #0004}
-.ka>img{position:absolute;width:150px}.ka>img:nth-of-type(1){left:-26px;top:-24px}.ka>img:nth-of-type(2){right:-26px;bottom:-24px;transform:rotate(180deg)}
+.ka{position:relative;overflow:hidden;max-width:400px;margin:28px auto 0;padding:58px 24px 40px;border-radius:var(--kr);background:var(--b);box-shadow:inset 0 0 0 1.500px var(--a),inset 0 0 0 8px var(--b),inset 0 0 0 9px color-mix(in srgb,var(--a) 55%,transparent),0 18px 44px #0003}
+.ka>img.p1,.ka>img.p2{position:absolute;width:150px;max-width:none}.ka>.p1{left:-26px;top:-24px}.ka>.p2{right:-26px;bottom:-24px;transform:rotate(180deg)}
+.ka>.pt{width:200px;margin:-26px auto 6px}
 .ka strong{display:block;font-size:22px;line-height:1.3;margin-top:12px}.ka .jm{font:var(--jd);font-size:17px;margin-top:4px}
-.atm{max-width:350px;aspect-ratio:1.586;margin:26px auto 0;border-radius:16px;background:var(--foil);color:var(--oa);text-align:left;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 44px #0006}
+.atm{max-width:350px;aspect-ratio:1.586;margin:26px auto 0;border-radius:16px;background:var(--foil);color:var(--oa);text-align:left;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 44px #0004}
 .atm svg{width:46px;display:block}.atm .rek{font:600 24px/1.2 Cinzel,Georgia,serif;letter-spacing:.05em}.atm p{font-weight:700;line-height:1.25}
-.kred{font:400 14px/1.5 "DM Sans",system-ui,sans-serif;padding:26px 20px 34px}.kred a{color:inherit}
-.bg.b,.bg.a,.bg.c,.bg.d{max-width:none}
+.kred{font:400 14px/1.6 "DM Sans",system-ui,sans-serif;padding:26px 20px 34px}.kred a{color:inherit}
 #tamu{--vh:100dvh}#tamu .inv{max-width:520px;margin:auto;min-height:100dvh;overflow:hidden}
 .hp .cover{--vh:100%}
 
-.t-kontras{--b:#0b0b0b;--c:#151515;--f:#f3f3f3;--a:#bdbdbd;--oa:#0b0b0b;--bg:radial-gradient(circle at 50% 45%,#333,#0b0b0b 68%);--foil:linear-gradient(105deg,#8d8d8d,#fff 26%,#a8a8a8 46%,#fff 62%,#8d8d8d 82%,#eee);--nf:400 1em "Pinyon Script",cursive;--ns:18.500;--r:0;--mr:50%;--cr:0;--kr:0}
-.t-malam{--b:#0b0805;--c:#15100a;--f:#f6ebd2;--a:#cf9f42;--oa:#1f1403;--bg:radial-gradient(circle at 50% 45%,#3a2a10,#0b0805 66%);--foil:linear-gradient(105deg,#a06f1c,#fbeab0 26%,#c8932f 46%,#fff4cb 62%,#a87620 82%,#f1d48a);--nf:400 1em "Great Vibes",cursive;--ns:18;--r:99px;--mr:50%;--cr:12px;--kr:22px}
-.t-deco{--b:#0b0a08;--c:#14110b;--f:#f6e9c6;--a:#cf9f42;--oa:#1f1403;--bg:#0b0a08;--foil:linear-gradient(105deg,#a06f1c,#fbeab0 26%,#c8932f 46%,#fff4cb 62%,#a87620 82%,#f1d48a);--nf:400 1em Limelight,Georgia,serif;--ns:14;--r:0;--mr:0;--cr:0;--kr:0}
-.t-kertas{--b:#fff;--c:#f4f3f1;--f:#1a1a1a;--a:#8c8780;--oa:#fff;--bg:radial-gradient(circle at 50% 45%,#fff,#eeece9);--foil:linear-gradient(105deg,#0a0a0a,#5c5c5c 28%,#111 48%,#6a6a6a 64%,#0a0a0a 84%,#444);--nf:400 1em "Pinyon Script",cursive;--ns:18.500;--r:0;--mr:99px 99px 0 0;--cr:0;--kr:200px 200px 0 0}
-.t-zamrud{--b:#053529;--c:#074233;--f:#fbf3dc;--a:#d3aa52;--oa:#1f1403;--bg:radial-gradient(circle at 50% 45%,#0d6a51,#053529 70%);--foil:linear-gradient(105deg,#a8772a,#fbeab0 26%,#cf9d3d 46%,#fff4cb 62%,#ad7d28 82%,#f1d48a);--nf:400 1em "Great Vibes",cursive;--ns:17.500;--r:99px;--mr:99px 99px 10px 10px;--cr:99px 99px 8px 8px;--kr:200px 200px 14px 14px}
-.t-marun{--b:#3d0a17;--c:#4b1020;--f:#fdeae2;--a:#dd9f86;--oa:#3d0a17;--bg:radial-gradient(circle at 50% 45%,#7a1e35,#3d0a17 70%);--foil:linear-gradient(105deg,#c07a62,#ffe6d8 26%,#dc9a80 46%,#fff1e8 62%,#c58069 82%,#f8cdb9);--nf:400 1em Allura,cursive;--ns:20;--r:99px;--mr:50%;--cr:14px;--kr:22px}
-.t-kertas .ka,.t-zamrud .ka{padding-top:104px}
-.t-kertas .ka>img:nth-of-type(1),.t-zamrud .ka>img:nth-of-type(1){left:50%;top:14px;width:190px;transform:translateX(-50%)}
-.t-kertas .hit b{font-size:28px}.t-zamrud .hit div>span{padding-top:28px}
-.t-deco .ct{padding-inline:17cqw}.t-deco .isi .hr{padding-inline:60px}.t-deco .md>svg{bottom:-22px;background:var(--b)}
+/* 1 Emas Malam */
+.t-malam,.t-deco{--emas:linear-gradient(105deg,#a06f1c,#fbeab0 26%,#c8932f 46%,#fff4cb 62%,#a87620 82%,#f1d48a);--foil:var(--emas);--a:#cf9f42;--oa:#1f1403;--f:#f6ebd2}
+.t-malam{--b:#0b0805;--c:#15100a;--bg:radial-gradient(circle at 50% 45%,#3a2a10,#0b0805 66%);--nf:400 1em "Great Vibes",cursive;--ns:16.500;--r:99px;--cr:12px;--kr:22px;--pw:46}
+/* 2 Sampul Majalah */
+.t-kontras{--b:#fff;--c:#f1f1f1;--f:#0b0b0b;--a:#0b0b0b;--oa:#fff;--bg:#fff;--foil:linear-gradient(#0b0b0b,#0b0b0b);--jd:700 1em "DM Sans",system-ui,sans-serif;--nf:900 1em "Playfair Display",Georgia,serif;--ns:20;--r:0;--cr:0;--kr:0;font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+.t-kontras .ft{filter:grayscale(1) contrast(1.080)}
+.t-kontras .pf>div,.t-kontras .pf>div>div,.t-kontras .ft,.t-kontras .ini{border-radius:0;padding:0}
+.t-kontras .cover{color:#fff;background:#0b0b0b}
+.t-kontras .cover .pf{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0}
+.t-kontras .cover .pf::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 24%,#0000 40%,#000c 72%,#000)}
+.t-kontras .cover .ct{align-items:flex-start;justify-content:flex-end;text-align:left;padding:0 7cqw 7cqw}
+.t-kontras .cover .top{position:absolute;top:6cqw;left:7cqw;right:7cqw;font:900 15.500cqw/1 "Playfair Display",Georgia,serif;letter-spacing:-.03em;font-size:15.500cqw}
+.t-kontras .nm{letter-spacing:-.035em;line-height:1;padding:0}.t-kontras .cover .nm{line-height:1.02}
+.t-kontras .cover .fo,.t-kontras .hr .fo{background:none;color:inherit}.t-kontras .cover .dan{color:#fff}
+.t-kontras .cover .tb{background:#fff;color:#0b0b0b;margin-inline:0}
+.t-kontras .isi section{text-align:left}.t-kontras .isi .hr{align-items:flex-start;justify-content:flex-end;color:#fff;background:#0b0b0b;padding-bottom:44px}
+.t-kontras .hr .pf{position:absolute;inset:0;width:100%;height:100%;z-index:-1;aspect-ratio:auto}.t-kontras .hr .pf::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 35%,#000d 80%)}
+.t-kontras .isi .ak{min-height:0!important;padding-top:70px}.t-kontras .hr .sk{color:#fff!important}.t-kontras .tg{--a:#fff;grid-template-columns:auto auto 1fr;width:100%}.t-kontras .tg>span{border:0}
+.t-kontras .or .pf{width:100%;margin-bottom:18px}.t-kontras .or .kn .pf{width:100%}
+.t-kontras .jd{font:900 40px/1.05 "Playfair Display",Georgia,serif;letter-spacing:-.02em}.t-kontras .sk{letter-spacing:-.02em;line-height:1.08;padding:0;font-size:40px}
+.t-kontras .ka{padding:18px 0 0;box-shadow:none;border-top:6px solid #0b0b0b;background:none}.t-kontras .ka .jm{font-weight:700}.t-kontras .tb{margin-inline:0 8px}
+.t-kontras .hit div>span{padding-inline:10px}.t-kontras .hit{max-width:none}
+/* 3 Gatsby */
+.t-deco{--b:#0b0a08;--c:#14110b;--bg:#0b0a08;--nf:400 1em Limelight,Georgia,serif;--ns:12.500;--r:0;--cr:0;--kr:0;--pw:36}
+.t-deco .pf>div,.t-deco .pf>div>div,.t-deco .ft,.t-deco .ini{border-radius:0;clip-path:polygon(28% 0,72% 0,100% 22%,100% 78%,72% 100%,28% 100%,0 78%,0 22%)}
+.t-deco .cover .ct{padding:0 17cqw 13cqh}.t-deco .isi .hr{padding-inline:60px}.t-deco .hr .pf{width:150px}
+.t-deco .ka,.t-deco .hit div,.t-deco .hit div>span,.t-deco .tb{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.t-deco .tb.g{clip-path:none}
+/* 4 Seribu Lentera */
+.t-zamrud{--b:#053529;--c:#07432f;--f:#fbf3dc;--a:#d3aa52;--oa:#1f1403;--bg:#06493a;--foil:linear-gradient(105deg,#b98634,#fbeab0 26%,#d8a94a 46%,#fff4cb 62%,#bd8b36 82%,#f1d48a);--nf:700 1em "El Messiri",Georgia,serif;--jd:500 1em "El Messiri",Georgia,serif;--ns:13.500;--r:99px;--cr:99px 99px 8px 8px;--kr:200px 200px 14px 14px;--pw:42}
+.t-zamrud .pf>div,.t-zamrud .pf>div>div,.t-zamrud .ft,.t-zamrud .ini{border-radius:0;-webkit-mask:var(--kb) center/100% 100%;mask:var(--kb) center/100% 100%}
+.t-zamrud{--kb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M50 0C57 13 100 26 100 62V130H0V62C0 26 43 13 50 0Z'/%3E%3C/svg%3E")}
+.t-zamrud .cover .ct{justify-content:flex-start;padding-top:9cqh}.t-zamrud .hit div>span{padding-top:26px}.t-zamrud .ka{padding-top:52px}
+/* 5 Keraton */
+.t-jawa{--b:#1f0d05;--c:#2c1409;--f:#fbeed6;--a:#c8933f;--oa:#241007;--bg:radial-gradient(circle,#6b3314,#1c0b04 75%);--foil:linear-gradient(105deg,#a06f1c,#fbeab0 26%,#c8932f 46%,#fff4cb 62%,#a87620 82%,#f1d48a);--nf:700 1em "Cinzel Decorative",Georgia,serif;--ns:10;--r:4px;--cr:4px;--kr:4px;--pw:50}
+.t-jawa .pf{aspect-ratio:600/790}.t-jawa .pf>div{background:none;padding:0;border-radius:0}.t-jawa .pf>div>div{background:none;padding:0;border-radius:0}
+.t-jawa .ft,.t-jawa .ini{border-radius:0;height:86%;-webkit-mask:var(--gg) center/100% 100%;mask:var(--gg) center/100% 100%}
+.t-jawa{--gg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 680' preserveAspectRatio='none'%3E%3Cpath d='M300 70C318 135 362 185 412 242 492 338 536 440 528 526 520 600 450 628 420 660H180C150 628 80 600 72 526 64 440 108 338 188 242 238 185 282 135 300 70Z'/%3E%3C/svg%3E")}
+.t-jawa .pf>.bi{position:absolute;inset:0;width:100%;height:100%}
+.t-jawa .cover .ct{padding:0 15cqw}.t-jawa .isi .hr{padding-inline:56px}.t-jawa .cover .nm,.t-jawa .hr .nm{line-height:1.35}
+.t-jawa .ka{padding-top:44px}.t-jawa .isi>section:not(.hr)::before{content:"";position:absolute;inset:0 auto 0 0;width:13px;z-index:-1;background:url(img/jawa-latar.webp) 0 0/390px auto;box-shadow:0 0 0 1px var(--a)}
+.t-jawa .isi>section:not(.hr)::after{content:"";position:absolute;inset:0 0 0 auto;width:13px;z-index:-1;background:url(img/jawa-latar.webp) 0 0/390px auto;box-shadow:0 0 0 1px var(--a)}
+/* 6 Senja di Pantai */
+.t-pantai{--b:#fff6ea;--c:#ffe6cf;--f:#43284f;--a:#e8795f;--oa:#fff;--bg:#d4637a;--foil:linear-gradient(105deg,#d4506a,#f08a5c 45%,#e8627a 75%,#8a4a8a);--nf:400 1em "Kaushan Script",cursive;--jd:700 1em "DM Sans",system-ui,sans-serif;--ns:14.500;--r:99px;--cr:20px;--kr:28px;--pw:42;font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+.t-pantai .pf{aspect-ratio:1}.t-pantai .pf>div{background:#fff;padding:5px}.t-pantai .pf>div>div{padding:0}
+.t-pantai .cover,.t-pantai .isi .hr{color:#fff;text-shadow:0 2px 14px #3b174a99}.t-pantai .cover .fo,.t-pantai .hr .fo{background:none;color:#fff}.t-pantai .cover .dan,.t-pantai .hr .sk{color:#ffe08f!important}
+.t-pantai .cover .ct{justify-content:flex-start;padding-top:8cqh}.t-pantai .isi .hr{justify-content:flex-start;padding-top:80px}.t-pantai .cover .tb{background:#fff;color:#a83a5c;text-shadow:none}
+.t-pantai .hr .tg{--a:#fff}.t-pantai .ka{box-shadow:0 18px 40px #b0503a33;background:#fff;padding-top:44px}
+/* 7 Taman Sakura */
+.t-sakura{--b:#fffafa;--c:#fdeef1;--f:#5d3040;--a:#d77a95;--oa:#fff;--bg:#fff;--foil:linear-gradient(105deg,#a8395f,#e07a98 45%,#b8486c 75%,#d9688a);--nf:400 1em Parisienne,cursive;--ns:15.500;--r:99px;--cr:50%;--kr:30px;--pw:46}
+.t-sakura .pf{aspect-ratio:1}.t-sakura .pf>div>div{background:#fff}
+.t-sakura .hit div>span{aspect-ratio:1;display:grid;place-content:center;padding:0}.t-sakura .hit b{font-size:26px}
+.t-sakura .ka{box-shadow:0 16px 40px #d77a9533;background:#fff;padding-top:50px}
+/* 8 Rustic */
+.t-rustic{--b:#f7ecd9;--c:#e6cfa9;--f:#432a18;--a:#8f5a35;--oa:#fff8ea;--bg:#cfa878;--foil:linear-gradient(105deg,#5a3319,#8f5a35 45%,#6b3d20 75%,#7d4c2a);--nf:400 1em Satisfy,cursive;--ns:14;--r:8px;--cr:6px;--kr:3px;--pw:50}
+.t-rustic .pf{aspect-ratio:.86;rotate:-3deg}.t-rustic .kn .pf,.t-rustic .hr .pf{rotate:2.500deg}
+.t-rustic .pf>div{background:#fffdf7;border-radius:2px;padding:6% 6% 19%;box-shadow:0 14px 30px #3a1f0a66}.t-rustic .pf>div>div{padding:0;border-radius:0}.t-rustic .ft,.t-rustic .ini{border-radius:0;filter:sepia(.18)}
+.t-rustic .pf::before,.t-rustic .ka::before{content:"";position:absolute;z-index:2;left:50%;top:-11px;width:84px;height:24px;margin-left:-42px;rotate:-3deg;background:#e9d3a4d9;box-shadow:0 2px 5px #0002}
+.t-rustic .cover .pf::before{width:34%;margin-left:-17%;height:7%;top:-3%}
+.t-rustic .cover .ct{padding-top:7cqh}.t-rustic .ka{overflow:visible;background:#fffaf0;box-shadow:0 14px 30px #3a1f0a40;rotate:-1deg}.t-rustic .ka+.ka{rotate:1.200deg;margin-top:46px}
+.t-rustic .isi .alt{background:#e6cfa9}
 
 @keyframes kilau{0%,55%{background-position:0 50%}100%{background-position:-220% 50%}}
 @keyframes ayun{50%{rotate:1.600deg;scale:1.025}}
 @keyframes put{to{transform:rotate(360deg)}}@keyframes klp{50%{opacity:.2}}
 #tamu .fo,#tamu .tb:not(.g){animation:kilau 7s ease-in-out infinite}
 #tamu .bg{animation:ayun 9s ease-in-out infinite}
-#tamu .sb{animation:put 180s linear infinite;transform-origin:195px 400px}#tamu .bt{animation:klp 3.6s ease-in-out infinite}
+#tamu .sb{animation:put 180s linear infinite;transform-origin:195px 400px}
 #tamu .rv{opacity:0;translate:0 26px;transition:opacity 1s,translate 1s}#tamu .rv.ya{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){#tamu .rv{opacity:1;translate:none}}
 #jatuh{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
@@ -130,19 +188,19 @@ button{font:inherit;cursor:pointer}
 <div class="hero"><div class="w">
   <div class="nav"><a class="logo" href="/">noorpyz.cv</a><a href="/">Ke warung</a></div>
   <div class="hg"><div class="say"><h1>Bikin undangan nikah online, gratis.</h1>
-    <p>Pilih template, isi data kalian, lalu sebar link-nya. Tidak perlu daftar.</p><a class="btn" href="#pilih">Buat undangan</a></div>
+    <p>Pilih tema, pasang foto kalian, lalu sebar link-nya. Tidak perlu daftar.</p><a class="btn" href="#pilih">Buat undangan</a></div>
     <div class="fan" id="fan" aria-hidden="true"></div></div>
 </div></div>
 
 <style>
 .bag{padding-block:clamp(56px,8vw,92px)}
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:34px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;margin-top:34px}
 .tile{border:0;background:none;padding:0;text-align:left;color:inherit;display:block}
 .tile>div{display:block;aspect-ratio:9/17;overflow:hidden;border-radius:10px;pointer-events:none;box-shadow:0 0 0 1px var(--line)}
 .tile[aria-pressed=true]>div{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--wall)}
 .tile b{display:block;margin-top:14px;line-height:1.3}.tile small{font-size:14px;color:var(--soft)}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}}
-@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.tiles{gap:24px 14px}}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="bag" id="pilih"><div class="w"><h2>Pilih template</h2><div class="tiles" id="tiles"></div></div></section>
 
@@ -158,16 +216,26 @@ legend{float:left;width:100%;grid-column:1/-1;font-weight:700;font-size:20px;pad
 .f [aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .pv{position:sticky;top:20px}.pv .hp{width:340px;height:min(690px,calc(100vh - 110px));margin:auto}
 .pv .inv{overflow-y:auto}.pv>p{font-size:14px;color:var(--soft);text-align:center;margin-top:10px}
+.ff{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fs{position:relative;font-weight:500;font-size:16px}.fs .kt{display:block;position:relative;width:100%;aspect-ratio:4/5;margin-top:5px;border:1.5px dashed #8b97b3;border-radius:6px;background:#fff center/cover;overflow:hidden;padding:0;color:var(--wall);font-weight:700;cursor:pointer}
+.fs label.kt{display:grid;place-items:center;text-align:center}.fs input{position:absolute;inset:0;opacity:0;cursor:pointer}.fs label.kt:focus-within{outline:3px solid var(--red)}
+.fs .kt.ada{border:0;cursor:crosshair}.fs .hp2{border:0;background:none;color:var(--wall);font-weight:700;text-decoration:underline;min-height:44px;padding:0}
+.fs i{position:absolute;width:22px;height:22px;margin:-11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0008;pointer-events:none}
 .intip{display:none}
 @media(max-width:900px){.eg{grid-template-columns:minmax(0,1fr)}.pv{display:none}
  .pv.full{display:block;position:fixed;inset:0;z-index:20;background:#05080f}.pv.full .hp{width:100%;height:100%;border:0;border-radius:0}.pv.full>p{display:none}
  .intip{display:inline-flex;position:sticky;bottom:14px;z-index:5;width:100%;box-shadow:0 0 0 4px #eef2fb}
  .tutup{display:flex!important}}
 .tutup{display:none;position:absolute;right:14px;top:14px;z-index:3;background:#fff;color:#000;border:0;border-radius:99px;min-height:44px;padding:0 18px;align-items:center;font-weight:700}
-@media(max-width:480px){fieldset{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){fieldset:not(.ff){grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="bag ed" id="isi"><div class="w"><h2>Isi data kalian</h2>
   <div class="eg"><form id="fm" novalidate>
+    <fieldset class="ff"><legend>Foto</legend>
+      <div class="fs" data-i="0"></div><div class="fs" data-i="1"></div><div class="fs" data-i="2"></div>
+      <p class="f l" id="fe" role="alert" style="color:#b3180f;font-weight:700" hidden></p>
+      <label class="f l"><span>Kalau fotonya kosong, tampilkan</span><select id="pf"><option value="">Ilustrasi pengantin</option><option value="i">Inisial nama</option></select></label>
+    </fieldset>
     <fieldset><legend>Mempelai</legend>
       <label class="f"><span>Panggilan mempelai wanita</span><input id="n1" maxlength="24" required></label>
       <label class="f"><span>Panggilan mempelai pria</span><input id="n2" maxlength="24" required></label>
@@ -219,8 +287,8 @@ footer{background:var(--night);color:#fff;padding-block:30px}footer .w{display:f
 </style>
 <section class="bag sb2" id="sebar"><div class="w"><h2>Sebar undangannya</h2>
   <div class="sg"><div><h3>Satu link untuk semua tamu</h3><p id="er" class="er" role="alert"></p>
-    <div id="ok"><div class="lk" id="lk"></div><div class="rw"><button class="btn dk" type="button" id="cp">Salin link</button><a class="btn ln" id="bk2" target="_blank" rel="noopener">Buka undangan</a></div></div>
-    <p class="sm2">Data undangan tersimpan di dalam link, bukan di server kami. Kalau datanya kalian ubah, link-nya ikut berubah, jadi sebar setelah semuanya benar.</p></div>
+    <button class="btn dk" type="button" id="bt">Buat link undangan</button><div id="ok" hidden><div class="lk" id="lk"></div><div class="rw"><button class="btn dk" type="button" id="cp">Salin link</button><a class="btn ln" id="bk2" target="_blank" rel="noopener">Buka undangan</a></div></div>
+    <p class="sm2">Isi undangan dan foto disimpan online dan bisa dibuka siapa pun yang punya link-nya. Kalau ada yang diubah, buat link baru. Untuk menghapus undangan, kirim link-nya ke noorpyz@gmail.com.</p></div>
   <div><label class="f"><span style="font-weight:700;font-size:22px">Link dengan nama tamu</span><textarea id="gs" placeholder="Satu nama per baris"></textarea></label><ul class="tm" id="tm"></ul></div></div>
 </div></section>
 <footer><div class="w"><span>Dibuat oleh Afis, noorpyz.cv</span><a href="/#jasa">Lihat jasa lain</a><a href="mailto:noorpyz@gmail.com?subject=Undangan%20online">noorpyz@gmail.com</a></div></footer>
@@ -235,18 +303,20 @@ const svg=s=>`<svg viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice" ar
 const bintang=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20-20h40v40h-40z"/><path d="M-20-20h40v40h-40z" transform="rotate(45)"/><circle r="11"/></g>`;
 const emas=(i,a='#a06f1c',b='#fbeab0',c='#c8932f')=>`<defs><linearGradient id="${i}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset=".3" stop-color="${b}"/><stop offset=".5" stop-color="${c}"/><stop offset=".7" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs>`;
 const kipas=(x,y,r,n)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.74)">${R(n,i=>`<path d="M0 0L${(Math.cos(i*Math.PI/2/(n-1))*150).toFixed(1)} ${(Math.sin(i*Math.PI/2/(n-1))*150).toFixed(1)}"/>`)}${[150,138,100,92,56,50].map(q=>`<path d="M${q} 0A${q} ${q} 0 0 1 0 ${q}"/>`).join('')}</g>`;
-// Template: b = nama bunga di folder img (kosong = tanpa bunga), g = gambar latar. Warna dan huruf ada di CSS .t-id
+// Template: b = bunga sudut, l = gambar latar, f = awalan nama file di folder img. Warna, huruf, dan bingkai ada di CSS .t-id
 const T=[
- {id:'malam',n:'Emas Malam',k:'Hitam emas, bunga emas',c:['Aluna','Bima'],b:'emas',g:()=>'<div class="bk"></div>'+svg(`<g fill="#f1d48a">${R(40,i=>`<circle class="bt" style="animation-delay:${-i%9*.4}s" cx="${(i*151+23)%390}" cy="${(i*263+41)%800}" r="${.7+i%4*.5}"/>`)}</g>`)},
- {id:'kontras',n:'Mawar Hitam',k:'Hitam putih, bunga perak',c:['Kirana','Damar'],b:'mono',g:()=>'<div class="bk"></div>'},
- {id:'kertas',n:'Putih Elegan',k:'Putih hitam, daun hitam',c:['Hana','Raka'],b:'putih',g:()=>'<div class="bk"></div>'},
- {id:'deco',n:'Gatsby',k:'Hitam emas, art deco',c:['Vanya','Dario'],b:'',g:()=>svg(emas('gd')+`<g class="sb" stroke="#cf9f42" stroke-width="1.100" opacity=".5">${R(90,i=>{const a=i*Math.PI/45,q=i%2?190:165;return `<path d="M${(195+Math.cos(a)*q).toFixed(1)} ${(400+Math.sin(a)*q).toFixed(1)}L${(195+Math.cos(a)*640).toFixed(1)} ${(400+Math.sin(a)*640).toFixed(1)}"/>`})}</g><path d="M78 40h234v26h26v26h24v616h-24v26h-26v26H78v-26H52v-26H28V92h24V66h26z" fill="#0b0a08" stroke="url(#gd)" stroke-width="4"/><path d="M87 50h216v26h26v26h23v596h-23v26h-26v26H87v-26H61v-26H38V102h23V76h26z" fill="none" stroke="url(#gd)" stroke-width="1.200"/><g fill="none" stroke="url(#gd)" stroke-width="1.500">${kipas(195,82,0,9)}${kipas(195,82,90,9)}${kipas(195,718,180,9)}${kipas(195,718,270,9)}</g><g fill="url(#gd)"><path d="M195 58l20 24-20 24-20-24zM195 694l20 24-20 24-20-24z"/></g>`)},
- {id:'zamrud',n:'Zamrud',k:'Hijau tua, kubah emas',c:['Fatimah','Ilham'],b:'zamrud',g:()=>svg(emas('gz')+`<g fill="none" stroke="#d3aa52" opacity=".38">${R(15,r=>R(8,c=>bintang(c*56,r*58,1)))}</g><path d="M34 764V268Q34 140 195 38 356 140 356 268v496z" fill="#064334" stroke="url(#gz)" stroke-width="4"/><path d="M45 754V272Q45 150 195 53 345 150 345 272v482z" fill="none" stroke="url(#gz)" stroke-width="1.200"/>`)},
- {id:'marun',n:'Marun',k:'Merah tua, bunga peach',c:['Anya','Galih'],b:'marun',g:()=>'<div class="bk"></div>'}
+ {id:'malam',n:'Emas Malam',k:'Hitam emas, bunga emas',c:['Aluna','Bima'],f:'emas',b:1,p:1,g:()=>'<div class="bk"></div>'},
+ {id:'kontras',n:'Sampul Majalah',k:'Hitam putih, foto penuh',c:['Kirana','Damar'],f:'mono',g:()=>''},
+ {id:'zamrud',n:'Seribu Lentera',k:'Hijau zamrud, masjid malam',c:['Fatimah','Ilham'],f:'zamrud',l:1,p:1,g:()=>''},
+ {id:'jawa',n:'Keraton',k:'Batik kawung dan gunungan',c:['Sekar','Bagas'],f:'jawa',l:1,p:1,g:()=>''},
+ {id:'pantai',n:'Senja di Pantai',k:'Matahari terbenam dan nyiur',c:['Kayla','Rama'],f:'pantai',l:1,p:1,g:()=>''},
+ {id:'sakura',n:'Taman Sakura',k:'Merah muda dan cat air',c:['Hana','Raka'],f:'sakura',l:1,p:1,g:()=>''},
+ {id:'deco',n:'Gatsby',k:'Art deco hitam emas',c:['Vanya','Dario'],f:'deco',p:1,g:()=>svg(emas('gd')+`<g class="sb" stroke="#cf9f42" stroke-width="1.100" opacity=".5">${R(90,i=>{const a=i*Math.PI/45,q=i%2?190:165;return `<path d="M${(195+Math.cos(a)*q).toFixed(1)} ${(400+Math.sin(a)*q).toFixed(1)}L${(195+Math.cos(a)*640).toFixed(1)} ${(400+Math.sin(a)*640).toFixed(1)}"/>`})}</g><path d="M78 40h234v26h26v26h24v616h-24v26h-26v26H78v-26H52v-26H28V92h24V66h26z" fill="#0b0a08" stroke="url(#gd)" stroke-width="4"/><path d="M87 50h216v26h26v26h23v596h-23v26h-26v26H87v-26H61v-26H38V102h23V76h26z" fill="none" stroke="url(#gd)" stroke-width="1.200"/><g fill="none" stroke="url(#gd)" stroke-width="1.500">${kipas(195,732,180,9)}${kipas(195,732,270,9)}</g><g fill="url(#gd)"><path d="M195 24l16 18-16 18-16-18zM195 712l16 18-16 18-16-18z"/></g>`)},
+ {id:'rustic',n:'Kebun Rustic',k:'Kertas kraft dan polaroid',c:['Anya','Galih'],f:'rustic',l:1,p:1,g:()=>''}
 ];
-const K='n1 n2 l1 l2 o1 o2 sl a1 tg j1 zn t1 d1 m1 a2 j2 t2 d2 ps wa bk bn ba'.split(' ');
+const K='n1 n2 l1 l2 o1 o2 sl a1 tg j1 zn t1 d1 m1 a2 j2 t2 d2 ps wa bk bn ba pf'.split(' ');
 const depan=(()=>{const d=new Date();d.setMonth(d.getMonth()+6);while(d.getDay()!==6)d.setDate(d.getDate()+1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
-const CONTOH={n1:'Kirana',n2:'Damar',l1:'Kirana Ayu Lestari',l2:'Damar Wicaksono',o1:'Putri dari Bapak Hadi dan Ibu Ratna',o2:'Putra dari Bapak Seno dan Ibu Wulan',sl:'i',a1:'Akad Nikah',tg:depan,j1:'09:00',zn:'7',t1:'Gedung Serbaguna',d1:'Jl. Contoh No. 1, Tegal',m1:'',a2:'Resepsi',j2:'11:00',t2:'Gedung Serbaguna',d2:'Jl. Contoh No. 1, Tegal',ps:'Kehadiran dan doa restu kalian adalah hadiah terindah untuk kami.',wa:'',bk:'',bn:'',ba:''};
+const CONTOH={n1:'Kirana',n2:'Damar',l1:'Kirana Ayu Lestari',l2:'Damar Wicaksono',o1:'Putri dari Bapak Hadi dan Ibu Ratna',o2:'Putra dari Bapak Seno dan Ibu Wulan',sl:'i',a1:'Akad Nikah',tg:depan,j1:'09:00',zn:'7',t1:'Gedung Serbaguna',d1:'Jl. Contoh No. 1, Tegal',m1:'',a2:'Resepsi',j2:'11:00',t2:'Gedung Serbaguna',d2:'Jl. Contoh No. 1, Tegal',ps:'Kehadiran dan doa restu kalian adalah hadiah terindah untuk kami.',wa:'',bk:'',bn:'',ba:'',pf:''};
 const tema=i=>T.find(t=>t.id===i)||T[0];
 const tgl=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return '';const x=new Date(Date.UTC(m[1],m[2]-1,m[3]));return isNaN(x)?'':x.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
 const mulai=d=>{const j=/^\d\d:\d\d$/.test(d.j1)?d.j1:'08:00',z=['7','8','9'].includes(d.zn)?d.zn:'7';return new Date(`${d.tg}T${j}:00+0${z}:00`)};
@@ -255,24 +325,29 @@ const nomorWA=s=>{let n=String(s||'').replace(/\D/g,'');if(n.startsWith('0'))n='
 const peta=(u,t,a)=>{try{const x=new URL(u);if(x.protocol==='https:'&&/(^|\.)(google\.com|google\.co\.id|goo\.gl)$/.test(x.hostname))return x.href}catch{}return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([t,a].filter(Boolean).join(', '))};
 const SALAM={i:['Assalamu’alaikum Warahmatullahi Wabarakatuh','Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i ke pernikahan kami.','Wassalamu’alaikum Warahmatullahi Wabarakatuh'],k:['Salam sejahtera','Atas kasih karunia Tuhan, kami mengundang Bapak/Ibu/Saudara/i ke pernikahan kami.','Tuhan memberkati'],h:['Om Swastyastu','Atas asung kertha wara nugraha Ida Sang Hyang Widhi Wasa, kami mengundang Bapak/Ibu/Saudara/i ke pernikahan kami.','Om Shanti, Shanti, Shanti, Om'],u:['Salam hangat','Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i ke pernikahan kami.','Sampai jumpa di hari bahagia kami']};
 
-const im=(t,j,k='')=>!t.b?j==='tengah'?`<svg class="${k}" viewBox="0 0 300 96" aria-hidden="true">${emas('gk')}<g fill="none" stroke="url(#gk)" stroke-width="1.600"><g transform="translate(150 84)">${R(13,i=>`<path d="M0 0L${(Math.cos(i*Math.PI/12)*70).toFixed(1)} ${(-Math.sin(i*Math.PI/12)*70).toFixed(1)}"/>`)}<path d="M-70 0a70 70 0 0 1 140 0M-62 0a62 62 0 0 1 124 0M-36 0a36 36 0 0 1 72 0M-145 0h290M-120 6h240"/></g></g><path d="M150 66l14 18-14 12-14-12z" fill="url(#gk)"/></svg>`:'':t.b?`<img class="${k}" src="img/${t.b}-${j}.webp" alt="" loading="lazy">`:'';
-const sampul=(t,d,tamu,mini)=>`<div class="cover${mini?' mini':''}">${t.g()}${im(t,'sudut','bg a')}${im(t,'sudut','bg b')}<div class="ct"><p class="top">Undangan Pernikahan</p><p class="nm fo" style="margin-top:1.500cqh">${esc(d.n1)}</p><p class="dan">&amp;</p><p class="nm fo">${esc(d.n2)}</p><p class="tgl">${esc(tgl(d.tg))}</p>${mini?'':`<p class="yth">Kepada Yth.<b>${esc(tamu||'Bapak/Ibu/Saudara/i')}</b></p><button class="open tb" type="button">Buka undangan</button>`}</div></div>`;
-const acara=(T0,n,d,jam,t,a,m)=>`<div class="ka rv">${T0.id==='kertas'||T0.id==='zamrud'?im(T0,'tengah'):im(T0,'sudut')+im(T0,'sudut')}<h3 class="sk fo" style="margin:0">${esc(n||'Acara')}</h3><p class="jm">${esc(tgl(d.tg))}</p>${jam?`<p class="jm">Pukul ${esc(jam.replace(':','.'))} ${zona(d.zn)}</p>`:''}<strong>${esc(t)}</strong><p>${esc(a)}</p><a class="tb" href="${esc(peta(m,t,a))}" target="_blank" rel="noopener">Lihat lokasi</a></div>`;
-function lengkap(t,d,tamu){
+const im=(t,j,k='')=>t.id==='deco'&&j==='tengah'?`<svg class="${k}" viewBox="0 0 300 96" aria-hidden="true">${emas('gk')}<g fill="none" stroke="url(#gk)" stroke-width="1.600"><g transform="translate(150 84)">${R(13,i=>`<path d="M0 0L${(Math.cos(i*Math.PI/12)*70).toFixed(1)} ${(-Math.sin(i*Math.PI/12)*70).toFixed(1)}"/>`)}<path d="M-70 0a70 70 0 0 1 140 0M-62 0a62 62 0 0 1 124 0M-36 0a36 36 0 0 1 72 0M-145 0h290M-120 6h240"/></g></g><path d="M150 66l14 18-14 12-14-12z" fill="url(#gk)"/></svg>`:(j==='sudut'?t.b:t.p)?`<img class="${k}" src="img/${t.f}-${j}.webp" alt="" loading="lazy">`:'';
+const latar=t=>t.l?`<img class="latar" src="img/${t.f}-latar.webp" alt="">`:'';
+// i: 0 berdua, 1 wanita, 2 pria. Tanpa foto: ilustrasi tema, atau inisial kalau dipilih
+const foto=(t,d,i,F)=>{const f=F?.[i],nm=[`${d.n1} dan ${d.n2}`,d.n1,d.n2][i];
+ const isi=f?`<img class="ft" src="${esc(f.u)}" alt="Foto ${esc(nm)}" style="object-position:${+f.x||50}% ${+f.y||50}%">`:d.pf==='i'?`<div class="ini"><span class="fo">${esc(i?[...nm][0]||'':([...d.n1][0]||'')+([...d.n2][0]||''))}</span></div>`:`<img class="ft" src="img/${t.f}-${['berdua','wanita','pria'][i]}.webp" alt="Ilustrasi pengantin" style="object-position:50% 40%">`;
+ return `<div class="pf"><div><div>${isi}</div></div>${t.id==='jawa'?'<img class="bi" src="img/jawa-bingkai.webp" alt="">':t.id==='sakura'||t.id==='malam'&&i?im(t,'tengah','hs'):''}</div>`};
+const sampul=(t,d,tamu,mini,F)=>`<div class="cover${mini?' mini':''}">${latar(t)}${t.g()}${im(t,'sudut','bg a')}${im(t,'sudut','bg b')}<div class="ct">${t.id==='kontras'?foto(t,d,0,F)+'<p class="top" style="z-index:1">Undangan</p><div style="position:relative;width:100%">':foto(t,d,0,F)+'<p class="top">Undangan Pernikahan</p>'}<p class="nm fo">${esc(d.n1)}</p><p class="dan">&amp;</p><p class="nm fo">${esc(d.n2)}</p><p class="tgl">${esc(tgl(d.tg))}</p>${mini?'':`<p class="yth">Kepada Yth.<b>${esc(tamu||'Bapak/Ibu/Saudara/i')}</b></p><button class="open tb" type="button">Buka undangan</button>`}${t.id==='kontras'?'</div>':''}</div></div>`;
+const acara=(T0,n,d,jam,t,a,m)=>`<div class="ka rv">${T0.b?im(T0,'sudut','p1')+im(T0,'sudut','p2'):im(T0,'tengah','pt')}<h3 class="sk fo" style="margin:0">${esc(n||'Acara')}</h3><p class="jm">${esc(tgl(d.tg))}</p>${jam?`<p class="jm">Pukul ${esc(jam.replace(':','.'))} ${zona(d.zn)}</p>`:''}<strong>${esc(t)}</strong><p>${esc(a)}</p><a class="tb" href="${esc(peta(m,t,a))}" target="_blank" rel="noopener">Lihat lokasi</a></div>`;
+function lengkap(t,d,tamu,F){
  const s=SALAM[d.sl]||SALAM.u,wa=nomorWA(d.wa),m=mulai(d),ada=!isNaN(m),f=x=>x.toISOString().replace(/[-:]|\.\d+/g,'');
  const kal=ada?'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Pernikahan ${d.n1} & ${d.n2}`)+`&dates=${f(m)}/${f(new Date(+m+3*36e5))}&location=`+encodeURIComponent([d.t1,d.d1].filter(Boolean).join(', ')):'';
  const kirim=h=>`https://wa.me/${wa}?text=`+encodeURIComponent(`Halo ${d.n1} & ${d.n2}, ${tamu?`saya ${tamu}, `:''}${h}`);
- const h=/^(.+?), (\d+) (\S+) (\d+)$/.exec(tgl(d.tg)),org=(n,l,o,k)=>`<div class="rv"><div class="md ${k}"><div><div><span class="fo">${esc([...n][0]||'')}</span></div></div>${im(t,'tengah')}</div><h3 class="sk fo">${esc(l||n)}</h3><p>${esc(o)}</p></div>`;
- return `<div class="inv t-${t.id}">${sampul(t,d,tamu)}<div class="isi">
- <section class="hr">${t.b?'':`<div class="dg">${t.g()}</div>`}${im(t,'sudut','bg c')}${im(t,'sudut','bg d')}<p class="jd rv" style="font-size:18px">Kami akan menikah</p><p class="nm fo rv">${esc(d.n1)}</p><p class="sk" style="color:var(--a);line-height:1">&amp;</p><p class="nm fo rv">${esc(d.n2)}</p>${h?`<div class="tg rv"><span>${h[1]}</span><b class="fo">${h[2]}</b><span>${h[3]} ${h[4]}</span></div>`:''}</section>
+ const h=/^(.+?), (\d+) (\S+) (\d+)$/.exec(tgl(d.tg)),org=(n,l,o,k,i)=>`<div class="rv ${k}">${foto(t,d,i,F)}<h3 class="sk fo">${esc(l||n)}</h3><p>${esc(o)}</p></div>`,hias=(c,e)=>`${latar(t)}${t.id==='deco'?`<div class="dg">${t.g()}</div>`:''}${im(t,'sudut','bg '+c)}${im(t,'sudut','bg '+e)}`;
+ return `<div class="inv t-${t.id}">${sampul(t,d,tamu,0,F)}<div class="isi">
+ <section class="hr">${hias('c','d')}${['kontras','deco'].includes(t.id)?foto(t,d,0,F):''}<p class="jd rv" style="font-size:18px">Kami akan menikah</p><p class="nm fo rv">${esc(d.n1)}</p><p class="sk" style="color:var(--a);line-height:1">&amp;</p><p class="nm fo rv">${esc(d.n2)}</p>${h?`<div class="tg rv"><span>${h[1]}</span><b class="fo">${h[2]}</b><span>${h[3]} ${h[4]}</span></div>`:''}</section>
  <section class="alt">${im(t,'tengah','tn rv')}<div class="rv"><p style="font-size:21px;font-weight:700">${s[0]}</p><p style="margin-top:12px">${s[1]}</p></div></section>
- <section>${org(d.n1,d.l1,d.o1,'')}<p class="sk rv" style="color:var(--a);font-size:58px;margin:26px 0">&amp;</p>${org(d.n2,d.l2,d.o2,'kn')}</section>
+ <section class="or">${org(d.n1,d.l1,d.o1,'',1)}<p class="sk rv" style="color:var(--a);font-size:58px;margin:26px 0">&amp;</p>${org(d.n2,d.l2,d.o2,'kn',2)}</section>
  ${ada?`<section class="alt"><h2 class="jd rv">Menuju Hari Bahagia</h2><div class="hit rv" data-t="${+m}">${['Hari','Jam','Menit','Detik'].map(x=>`<div><span><b>0</b>${x}</span></div>`).join('')}</div><a class="tb g rv" href="${esc(kal)}" target="_blank" rel="noopener">Simpan ke kalender</a></section>`:''}
  <section><h2 class="jd rv">Waktu dan Tempat</h2>${acara(t,d.a1,d,d.j1,d.t1,d.d1,d.m1)}${d.t2?acara(t,d.a2,d,d.j2,d.t2,d.d2,''):''}</section>
  ${wa?`<section class="alt"><div class="rv"><h2 class="jd">Konfirmasi Kehadiran</h2><p style="margin-top:8px">Kabari kami lewat WhatsApp.</p><a class="tb" href="${esc(kirim('saya akan hadir di pernikahan kalian.'))}" target="_blank" rel="noopener">Saya hadir</a><a class="tb g" href="${esc(kirim('mohon maaf saya belum bisa hadir. Selamat untuk kalian berdua!'))}" target="_blank" rel="noopener">Belum bisa hadir</a></div></section>`:''}
  ${d.bn?`<section><div class="rv"><h2 class="jd">Tanda Kasih</h2><div class="atm"><p>${esc(d.bk)}</p><svg viewBox="0 0 46 34" aria-hidden="true"><rect x="1" y="1" width="44" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 12h14v10H1M45 12H31v10h14M15 1v32M31 1v32" fill="none" stroke="currentColor" stroke-width="1.500"/></svg><div><p class="rek">${esc(d.bn)}</p><p>${esc(d.ba)}</p></div></div><button class="tb g salin" type="button" data-s="${esc(d.bn.replace(/[^\d]/g,''))}">Salin nomor</button></div></section>`:''}
- <section class="hr" style="min-height:calc(var(--vh,690px)*.86)">${t.b?'':`<div class="dg">${t.g()}</div>`}${im(t,'sudut','bg a')}${im(t,'sudut','bg b')}<div class="rv">${d.ps?`<p style="font-size:21px;font-style:italic">${esc(d.ps)}</p>`:''}<p style="margin-top:18px;font-weight:700">${s[2]}</p></div><p class="nm fo rv" style="font-size:calc(var(--ns)*.62cqw);margin-top:14px">${esc(d.n1)} &amp; ${esc(d.n2)}</p></section></div>
- <p class="kred">Undangan ini dibuat gratis di <a href="${DASAR}" target="_blank" rel="noopener">noorpyz.cv</a></p></div>`;
+ <section class="hr ak" style="min-height:calc(var(--vh,690px)*.86)">${hias('a','b')}<div class="rv">${d.ps?`<p style="font-size:21px;font-style:italic">${esc(d.ps)}</p>`:''}<p style="margin-top:18px;font-weight:700">${s[2]}</p></div><p class="nm fo rv" style="font-size:calc(var(--ns)*.62cqw);margin-top:14px">${esc(d.n1)} &amp; ${esc(d.n2)}</p></section></div>
+ <p class="kred">Undangan ini dibuat gratis di <a href="${DASAR}" target="_blank" rel="noopener">noorpyz.cv</a>. <a href="mailto:noorpyz@gmail.com?subject=Laporan%20undangan">Laporkan undangan ini</a></p></div>`;
 }
 // nama panjang dikecilkan supaya muat satu baris
 const pas=el=>el.querySelectorAll('.nm').forEach(n=>{n.style.fontSize='';const r=n.clientWidth/n.scrollWidth;if(r<1)n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*r*.97+'px'});
@@ -285,7 +360,13 @@ setInterval(detik,1000);
 
 const kode=(t,d)=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([1,t,...K.map(k=>d[k]||'')])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const baca=s=>{try{const a=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(a[0]!==1)return;const d={};K.forEach((k,i)=>d[k]=String(a[i+2]??'').slice(0,300));return{t:tema(a[1]),d}}catch{}};
-const link=(t,d,g)=>DASAR+'#u='+kode(t,d)+(g?'.'+encodeURIComponent(g).replace(/\./g,'%2E'):'');
+// Penyimpanan: bucket publik "undangan" di Supabase. Kunci ini memang kunci publik; izinnya dibatasi di undangan.sql
+const SB='https://yqxaodeylssumlqkfhpy.supabase.co/storage/v1/object',SK='sb_publishable_DNvdwVukSzWMjLNwLyPJEQ_72bgbd8z';
+const unggah=async(nama,isi,tipe)=>{const x=await fetch(`${SB}/undangan/${nama}`,{method:'POST',headers:{apikey:SK,authorization:'Bearer '+SK,'content-type':tipe,'cache-control':'max-age=31536000'},body:isi});if(!x.ok)throw new Error('simpan '+x.status)};
+const idBaru=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+const link=(h,g)=>DASAR+'#'+h+(g?'.'+encodeURIComponent(g).replace(/\./g,'%2E'):'');
+async function ambil(id){const x=await fetch(`${SB}/public/undangan/d/${id}.json`);if(!x.ok)throw 0;const a=await x.json();if(!Array.isArray(a)||a[0]!==2)throw 0;const d={};K.forEach((k,i)=>d[k]=String(a[i+2]??'').slice(0,300));
+ const F=[0,1,2].map(i=>{const f=a[K.length+2]?.[i];return f&&(f[0]==='webp'||f[0]==='jpg')?{u:`${SB}/public/undangan/f/${id}-${i}.${f[0]}`,x:+f[1],y:+f[2]}:null});return{t:tema(a[1]),d,F}}
 
 // ===== suasana undangan: muncul saat digulir, kelopak jatuh, musik =====
 function mulaiTamu(){
@@ -310,41 +391,63 @@ function musik(){
  document.addEventListener('visibilitychange',()=>{document.hidden?a.suspend():nyala&&a.resume()})}
 
 // ===== sisi tamu =====
-const h=/^#u=([\w-]+)(?:\.(.*))?$/.exec(location.hash),u=h&&baca(h[1]);
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#u=')||u)location.reload()});
-if(u){
- let g='';try{g=decodeURIComponent(h[2]||'').slice(0,60)}catch{}
- $('buat').remove();$('tamu').hidden=false;$('tamu').innerHTML=lengkap(u.t,u.d,g);
+const h=/^#(u|k)=([\w-]+)(?:\.(.*))?$/.exec(location.hash);let u=h&&h[1]==='u'&&baca(h[2]);
+const tampil=u=>{
+ let g='';try{g=decodeURIComponent(h[3]||'').slice(0,60)}catch{}
+ $('buat').remove();$('tamu').hidden=false;$('tamu').innerHTML=lengkap(u.t,u.d,g,u.F);
  document.body.style.overflow='hidden';document.title=`Undangan ${u.d.n1} & ${u.d.n2}`;
  document.body.style.background=getComputedStyle($('tamu').firstChild).backgroundColor;
- pas($('tamu'));document.fonts.ready.then(()=>pas($('tamu')));addEventListener('resize',()=>pas($('tamu')));
+ pas($('tamu'));document.fonts.ready.then(()=>pas($('tamu')));addEventListener('resize',()=>pas($('tamu')))};
+addEventListener('hashchange',()=>{if(/^#[uk]=/.test(location.hash)||!$('buat'))location.reload()});
+if(u)tampil(u);
+else if(h&&h[1]==='k'){
+ $('buat').hidden=true;$('tamu').hidden=false;$('tamu').innerHTML='<p style="min-height:100dvh;display:grid;place-items:center">Membuka undangan…</p>';
+ ambil(h[2]).then(tampil).catch(()=>{$('tamu').innerHTML='<p style="min-height:100dvh;display:grid;place-items:center;text-align:center;padding:30px">Undangan tidak bisa dibuka. Periksa koneksi, lalu muat ulang halaman ini.</p>'});
 }else{
 // ===== sisi pembuat =====
  if(h){const p=document.createElement('p');p.textContent='Link undangannya tidak lengkap. Minta pengirim menyalin ulang link-nya.';p.style.cssText='background:#d7261e;color:#fff;padding:12px 20px;font-weight:700;text-align:center';document.body.prepend(p)}
  let D={...CONTOH},tm='malam';
  try{const s=JSON.parse(localStorage.getItem('undangan')||'null');if(s){K.forEach(k=>{if(typeof s.d?.[k]==='string')D[k]=s.d[k]});tm=tema(s.t).id}}catch{}
+ let F=[null,null,null],jadi='';
+ try{const f=JSON.parse(localStorage.getItem('undangan-foto')||'null');if(Array.isArray(f))F=[0,1,2].map(i=>f[i]&&/^data:image\/(webp|jpeg);base64,/.test(f[i].u)?f[i]:null)}catch{}
  const mini=(t,d)=>`<div class="inv t-${t.id}">${sampul(t,d,'',1)}</div>`,cth=t=>({...CONTOH,n1:t.c[0],n2:t.c[1]});
- $('fan').innerHTML=['kertas','malam','marun'].map(i=>`<div class="hp">${mini(tema(i),cth(tema(i)))}</div>`).join('');
+ $('fan').innerHTML=['pantai','malam','zamrud'].map(i=>`<div class="hp">${mini(tema(i),cth(tema(i)))}</div>`).join('');
  $('tiles').innerHTML=T.map(t=>`<button class="tile" type="button" data-t="${t.id}"><div aria-hidden="true">${mini(t,cth(t))}</div><b>${t.n}</b><small>${t.k}</small></button>`).join('');
  K.forEach(k=>$(k).value=D[k]);
- const lihat=()=>{const l=$('live'),lama=l.firstChild,y=lama?.scrollTop||0,b=lama?.classList.contains('buka');l.innerHTML=lengkap(tema(tm),D,'');if(b)l.firstChild.classList.add('buka','cepat');l.firstChild.scrollTop=y;pas(l);detik()};
- const tamu=()=>{const n=[...new Set($('gs').value.split('\n').map(x=>x.trim().slice(0,60)).filter(Boolean))].slice(0,300),siap=!$('ok').hidden;
-  $('tm').innerHTML=siap?n.map((x,i)=>{const l=link(tm,D,x);return `<li><b>${esc(x)}</b><button class="btn dk salin" type="button" data-s="${esc(l)}">Salin</button><a class="btn ln" target="_blank" rel="noopener" href="https://wa.me/?text=${esc(encodeURIComponent(`Kepada Yth. ${x}\n\nKami mengundang Anda ke pernikahan ${D.n1} & ${D.n2}. Buka undangannya di sini:\n${l}`))}">WhatsApp</a></li>`}).join(''):''};
+ const lihat=()=>{const l=$('live'),lama=l.firstChild,y=lama?.scrollTop||0,b=lama?.classList.contains('buka');l.innerHTML=lengkap(tema(tm),D,'',F);if(b)l.firstChild.classList.add('buka','cepat');l.firstChild.scrollTop=y;pas(l);detik()};
+ const tamu=()=>{const n=[...new Set($('gs').value.split('\n').map(x=>x.trim().slice(0,60)).filter(Boolean))].slice(0,300),siap=!!jadi;
+  $('tm').innerHTML=siap?n.map((x,i)=>{const l=link(jadi,x);return `<li><b>${esc(x)}</b><button class="btn dk salin" type="button" data-s="${esc(l)}">Salin</button><a class="btn ln" target="_blank" rel="noopener" href="https://wa.me/?text=${esc(encodeURIComponent(`Kepada Yth. ${x}\n\nKami mengundang Anda ke pernikahan ${D.n1} & ${D.n2}. Buka undangannya di sini:\n${l}`))}">WhatsApp</a></li>`}).join(''):n.length?'<li>Buat link undangan dulu, lalu link tiap tamu muncul di sini.</li>':''};
  const perbarui=()=>{
   const kr=[['n1','panggilan mempelai wanita'],['n2','panggilan mempelai pria'],['tg','tanggal'],['t1','tempat acara']].filter(([k])=>!D[k]);
   ['n1','n2','tg','t1'].forEach(k=>$(k).setAttribute('aria-invalid',!D[k]));
-  $('er').textContent=kr.length?'Lengkapi dulu: '+kr.map(x=>x[1]).join(', ')+'.':'';$('ok').hidden=!!kr.length;
-  const l=link(tm,D);$('lk').textContent=l;$('bk2').href=l;
+  $('er').textContent=kr.length?'Lengkapi dulu: '+kr.map(x=>x[1]).join(', ')+'.':'';$('bt').disabled=!!kr.length;jadi='';$('ok').hidden=true;$('bt').hidden=false;$('bt').textContent='Buat link undangan';
   document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tm));
   lihat();tamu();try{localStorage.setItem('undangan',JSON.stringify({t:tm,d:D}))}catch{}};
  $('fm').addEventListener('input',e=>{if(K.includes(e.target.id)){D[e.target.id]=e.target.value.trim();perbarui()}});
  $('fm').addEventListener('submit',e=>e.preventDefault());
  $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b){tm=b.dataset.t;perbarui();$('isi').scrollIntoView()}});
- $('gs').addEventListener('input',tamu);$('cp').addEventListener('click',e=>salin(e.target,link(tm,D)));
+ $('gs').addEventListener('input',tamu);$('cp').addEventListener('click',e=>salin(e.target,link(jadi)));
+ // foto dikecilkan di HP pengguna; data lokasi di dalam foto ikut hilang
+ const kecil=async file=>{const url=URL.createObjectURL(file);try{const g=new Image();g.src=url;await g.decode();
+  for(const m of[1100,900,700]){const z=Math.min(1,m/Math.max(g.naturalWidth,g.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(g.naturalWidth*z);c.height=Math.round(g.naturalHeight*z);c.getContext('2d').drawImage(g,0,0,c.width,c.height);
+   for(const q of[.82,.7,.55]){let v=c.toDataURL('image/webp',q);if(!v.startsWith('data:image/webp'))v=c.toDataURL('image/jpeg',q);if(v.length<380000)return v}}}finally{URL.revokeObjectURL(url)}throw 0};
+ const NF=['Berdua','Mempelai wanita','Mempelai pria'];
+ const slot=()=>document.querySelectorAll('.fs').forEach((e,i)=>{const f=F[i];e.innerHTML=NF[i]+(f?`<button type="button" class="kt ada" aria-label="Atur titik tengah foto ${NF[i]}" style="background-image:url(${f.u});background-position:${f.x}% ${f.y}%"></button><button type="button" class="hp2">Hapus</button>`:`<label class="kt">Unggah foto<input type="file" accept="image/*" aria-label="Unggah foto ${NF[i]}"></label>`)});
+ const ubahFoto=()=>{slot();try{localStorage.setItem('undangan-foto',JSON.stringify(F))}catch{}perbarui()};
+ $('fm').querySelector('.ff').addEventListener('change',async e=>{if(e.target.type!=='file')return;const i=+e.target.closest('.fs').dataset.i,f=e.target.files[0];if(!f)return;$('fe').hidden=true;
+  try{F[i]={u:await kecil(f),x:50,y:35};ubahFoto()}catch{$('fe').textContent='Foto itu tidak bisa dibaca. Coba pakai foto JPG atau PNG.';$('fe').hidden=false;slot()}});
+ // ketuk wajah di foto untuk mengatur titik tengahnya
+ $('fm').querySelector('.ff').addEventListener('click',e=>{const s=e.target.closest('.fs');if(!s)return;const i=+s.dataset.i;if(e.target.closest('.hp2')){F[i]=null;ubahFoto()}
+  const b=e.target.closest('.ada');if(b&&e.detail){const q=b.getBoundingClientRect(),g=new Image();g.src=F[i].u;g.decode().then(()=>{const k=Math.max(q.width/g.width,q.height/g.height),w=g.width*k,h=g.height*k,px=((e.clientX-q.left)+(w-q.width)*F[i].x/100)/w,py=((e.clientY-q.top)+(h-q.height)*F[i].y/100)/h;F[i].x=Math.round(px*100);F[i].y=Math.round(py*100);ubahFoto()})}});
+ $('bt').addEventListener('click',async()=>{const b=$('bt');b.disabled=true;b.textContent='Menyimpan…';$('er').textContent='';const id=idBaru(),ext=f=>f.u.startsWith('data:image/webp')?'webp':'jpg';let h;
+  try{await Promise.all(F.map(async(f,i)=>f&&unggah(`f/${id}-${i}.${ext(f)}`,await(await fetch(f.u)).blob(),ext(f)==='webp'?'image/webp':'image/jpeg')));
+   await unggah(`d/${id}.json`,JSON.stringify([2,tm,...K.map(k=>D[k]||''),F.map(f=>f?[ext(f),f.x,f.y]:0)]),'application/json');h='k='+id}
+  catch{h='u='+kode(tm,D);if(F.some(Boolean))$('er').textContent='Fotonya belum bisa disimpan online, jadi link ini memakai ilustrasi. Coba lagi nanti.'}
+  jadi=h;b.disabled=false;b.hidden=true;$('ok').hidden=false;$('lk').textContent=link(h);$('bk2').href=link(h);tamu()});
  $('intip').addEventListener('click',()=>{$('pv').classList.add('full');document.body.style.overflow='hidden';pas($('live'));$('tutup').focus()});
  const tutup=()=>{if($('pv').classList.contains('full')){$('pv').classList.remove('full');document.body.style.overflow='';$('intip').focus()}};
  $('tutup').addEventListener('click',tutup);document.addEventListener('keydown',e=>{if(e.key==='Escape')tutup()});
- perbarui();const semua=()=>pas(document.body);semua();document.fonts.ready.then(semua);addEventListener('resize',semua);
+ slot();perbarui();const semua=()=>pas(document.body);semua();document.fonts.ready.then(semua);addEventListener('resize',semua);
 }
 }
 </script>
