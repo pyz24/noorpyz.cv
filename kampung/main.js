@@ -1,22 +1,23 @@
-import {T,Tumpuk,TANAHLIAT,bola,tabung,buang} from './alat.js?v=ac928003';
-import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=ac928003';
-import {studio} from './studio.js?v=ac928003';
-import {Rumput,U,jagungG,TUMBUHAN} from './nyata.js?v=ac928003';
-import {Santap} from './santap.js?v=ac928003';
-import {PINTU,dekatkan,sinar,berumput,bukitT,TITIKKOL,buatKol,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LUBANG,LADANG,TITIKJAGUNG,MEJA,MOBIL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAYAR,JALAN,LAHAN,HALANG_CABANG,buatCabang,buatMobil,bibitSawit,KULIT,diRuang,KASIR,keDunia} from './desa.js?v=ac928003';
-import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=ac928003';
-import {Bunyi} from './bunyi.js?v=ac928003';
-import {Suara} from './suara.js?v=ac928003';
-import {Film} from './film.js?v=ac928003';
-import {buatPlang} from './plang.js?v=ac928003';
-import {Akun} from './akun.js?v=ac928003';import{muka,formProfil,profilSaya}from'./profil.js?v=ac928003';
-import {Alam} from './hewan.js?v=ac928003';
-import {Obrolan} from './obrolan.js?v=ac928003';
-import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=ac928003';
-import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian} from './jajan.js?v=ac928003';
-import {Kerja,GERAK} from './kerja.js?v=ac928003';
-import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=ac928003';
-import {Dana,PROYEK,PAPAN} from './dana.js?v=ac928003';
+import {T,Tumpuk,TANAHLIAT,bola,tabung,buang} from './alat.js?v=c6b1a18f';
+import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=c6b1a18f';
+import {studio} from './studio.js?v=c6b1a18f';
+import {Rumput,U,jagungG,TUMBUHAN} from './nyata.js?v=c6b1a18f';
+import {Santap} from './santap.js?v=c6b1a18f';
+import {PINTU,dekatkan,sinar,berumput,bukitT,TITIKKOL,buatKol,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LUBANG,LADANG,TITIKJAGUNG,MEJA,MOBIL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAYAR,JALAN,LAHAN,HALANG_CABANG,buatCabang,buatMobil,bibitSawit,KULIT,diRuang,KASIR,keDunia} from './desa.js?v=c6b1a18f';
+import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=c6b1a18f';
+import {Bunyi} from './bunyi.js?v=c6b1a18f';
+import {Suara} from './suara.js?v=c6b1a18f';
+import {Film} from './film.js?v=c6b1a18f';
+import {buatPlang} from './plang.js?v=c6b1a18f';
+import {Awan} from './awan.js?v=c6b1a18f';
+import {Akun} from './akun.js?v=c6b1a18f';import{muka,formProfil,profilSaya}from'./profil.js?v=c6b1a18f';
+import {Alam} from './hewan.js?v=c6b1a18f';
+import {Obrolan} from './obrolan.js?v=c6b1a18f';
+import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=c6b1a18f';
+import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian} from './jajan.js?v=c6b1a18f';
+import {Kerja,GERAK} from './kerja.js?v=c6b1a18f';
+import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=c6b1a18f';
+import {Dana,PROYEK,PAPAN} from './dana.js?v=c6b1a18f';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),UJI=location.search.includes('uji'),LAIN={cowo:'cewe',cewe:'cowo'};
 // ---- simpanan
 const KUNCI='kampung3d';let S={jk:'cowo',nama:{cowo:'',cewe:''},gaya:structuredClone(AWAL),uang:0,like:10,kenyang:80,hari:1,jam:.12,kerja:0,bekal:[],foto:[],pos:{},online:null,tunai:0,menara:0,rumah:{},mobil:[],parkir:null,sawit:0,salam:0,wid:'',izin:{},usaha:{},setor:0,tahap:0,mulai:false};
@@ -209,7 +210,7 @@ $('ly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  if(b.dataset.bg){klikBagi(b);return}if(b.dataset.bk){bgBuka=bgBuka===+b.dataset.bk?0:+b.dataset.bk;if(bgBuka)riwayat.besar(bgBuka);isiRiwayat()}if(b.dataset.hf){if(b.dataset.y)riwayat.hapus(+b.dataset.hf).then(isiRiwayat);else{b.dataset.y=1;b.textContent='Yakin hapus?'}}if(p==='caradapat'){tutupHp();cariHati()}
  if(p==='dana')halDana();if(b.dataset.dn)aksiDana(b);
  if(p==='profil')bukaProfil();if(b.dataset.pr!==undefined)bukaProfil(b.dataset.pr);if(p==='ubahprofil')ubahProfil();
- if(p==='keluarakun'){idku='';S.kd=false;hud();FT.clear();akun.keluar();obrolan.lupakan();hal(wargaJudul(),halWarga())}if(p==='hapusdaftar'){if(b.dataset.y)akun.rpc('keluar').then(()=>{idku='';akun.keluar();obrolan.lupakan();hal('Daftar warga',halWarga());kabar('Kamu sudah dihapus dari daftar')},()=>kabar('Belum berhasil. Coba lagi.'));else{b.dataset.y=1;b.textContent='Yakin? Teman juga ikut terhapus. Ketuk sekali lagi.'}}
+ if(p==='keluarakun'){idku='';S.kd=false;hud();FT.clear();akun.keluar();obrolan.lupakan();hal(wargaJudul(),halWarga())}if(p==='hapusdaftar'){if(b.dataset.y)awan.hapus().catch(()=>{}).then(()=>akun.rpc('keluar')).then(()=>{idku='';akun.keluar();obrolan.lupakan();hal('Daftar warga',halWarga());kabar('Kamu sudah dihapus dari daftar')},()=>kabar('Belum berhasil. Coba lagi.'));else{b.dataset.y=1;b.textContent='Yakin? Teman juga ikut terhapus. Ketuk sekali lagi.'}}
  if(p==='gantiid'||p==='batalid'){idUbah=p==='gantiid';idPesan='';kartuId();if(idUbah)$('iu').focus()}
  if(p==='salinid')navigator.clipboard.writeText('@'+idku).then(()=>kabar('ID kamu disalin'),()=>kabar('Tahan ID-nya untuk menyalin',3000));
  if(p==='simpanid'){const v=$('iu').value;b.disabled=true;akun.rpc('username',{p_baru:v}).then(h=>{idku=h;idUbah=false;idPesan='';kartuId();kabar('ID kamu sekarang @'+h,3000)},e=>{idPesan=galatRpc(e);kartuId();const i=$('iu');if(i)i.value=v})}
@@ -259,7 +260,8 @@ const kartuId=()=>{const e=$('kid');if(!e)return;e.hidden=!idku;e.innerHTML=`<b>
 const muatId=async()=>{try{idku=await akun.rpc('username',{})||''}catch{}kartuId()};
 const halWarga=()=>!akun.login?`<div class="ks"><b>${akun.ada?'Daftar jadi warga tetap':'Login Google belum dibuka'}</b>${akun.ada?'Masuk dengan Google supaya namamu ada di daftar warga dan bisa menambah teman. Email kamu tidak ditampilkan ke siapa pun.<button class="b" data-p="masukgoogle">Masuk dengan Google</button>':'Pemilik kampung sedang menyiapkannya. Setelah dibuka, daftar warga muncul di sini. Sementara itu kamu tetap bisa ketemu warga yang sedang main.'}</div>`:'<div class="ks" id="kid"></div><div class="ks"><b>Tambah teman pakai ID</b><input id="tu" class="in" maxlength="17" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="send" aria-label="ID teman" placeholder="@id_temanmu"><div id="tue" role="status" hidden></div><button class="b" data-p="tambahid">Tambah teman</button></div><p id="dwn" style="font-weight:700"></p><input id="cw" class="in" maxlength="17" autocapitalize="off" autocomplete="off" aria-label="Cari nama atau ID warga" placeholder="Cari nama atau ID" style="margin:0 0 12px;flex:none"><div id="dw"></div><button class="kb" data-p="keluarakun">Keluar dari akun</button><button class="kb" data-p="hapusdaftar" style="color:#b3201a">Hapus saya dari daftar</button>';
 $('ly').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const p={tu:'tambahid',iu:'simpanid'}[e.target.id];if(p)$('ly').querySelector(`[data-p=${p}]`)?.click()});$('ly').addEventListener('input',e=>{if(e.target.id!=='cw')return;cariW=e.target.value.trim();clearTimeout(muatWarga.t);muatWarga.t=setTimeout(()=>muatWarga(),350)});
-const siapAkun=async()=>{const k=window.hasilLogin||'';await akun.cek();if(akun.login){let bikin=false;try{bikin=!!sessionStorage.getItem('kampungnama');sessionStorage.removeItem('kampungnama')}catch{}const p=await profilSaya(akun);if(p&&!p.baru){S.kd=!!p.kades;if(!bikin&&p.nama&&p.nama!=='Warga')S.nama[S.jk]=p.nama;hud();if(jaring.siap)jaring.hai(0)}await catatWarga();hadir();cekPimpin();if(k==='ok')kabar('Kamu sudah terdaftar sebagai warga!',3200);obrolan.segar();muatDana()}setInterval(()=>{if(!document.hidden)muatDana()},60000);bonusHarian();setInterval(()=>{hadir();cekPimpin()},60000);setInterval(()=>{if(!obrolan.terbuka)obrolan.segar()},20000)};
+const awan=new Awan(akun,{S:()=>S,simpan,siap:()=>mode==='main'&&!naik&&!misiK&&!duduk,terap:N=>{if(N.jk&&N.jk!==S.jk||!N.gaya){localStorage.setItem(KUNCI,JSON.stringify({...S,...N}));location.reload();return}const r0=JSON.stringify(S.rumah),g0=JSON.stringify(S.gaya);Object.assign(S,structuredClone(N));simpan();if(JSON.stringify(S.rumah)!==r0){RUMAH.forEach((_,i)=>pasangRumah(i));urusPlang.t=0}if(JSON.stringify(S.gaya)!==g0)O[S.jk].dandan(S.gaya[S.jk]);pasangMobil();tataLahan();hud();if(jaring.siap)jaring.hai(0);kabar('Progres dari perangkatmu yang lain sudah masuk',3200)}});
+const siapAkun=async()=>{const k=window.hasilLogin||'';await akun.cek();if(akun.login){let bikin=false;try{bikin=!!sessionStorage.getItem('kampungnama');sessionStorage.removeItem('kampungnama')}catch{}const p=await profilSaya(akun);if(p&&!p.baru){S.kd=!!p.kades;if(!bikin&&p.nama&&p.nama!=='Warga')S.nama[S.jk]=p.nama;hud();if(jaring.siap)jaring.hai(0)}awan.mulai();await catatWarga();hadir();cekPimpin();if(k==='ok')kabar('Kamu sudah terdaftar sebagai warga!',3200);obrolan.segar();muatDana()}setInterval(()=>{if(!document.hidden)muatDana()},60000);bonusHarian();setInterval(()=>{hadir();cekPimpin()},60000);setInterval(()=>{if(!obrolan.terbuka)obrolan.segar()},20000)};
 // ---- dana kampung: kas bersama di server, diisi dari panen sawit
 const muatDana=async()=>{if(!akun.login)return;try{dana.pakai(await akun.rpc('dana',{}));hud();if($('dnk'))isiDana()}catch{}};
 const setorSawit=async()=>{const u=`Upahmu ${rp(UPAH)} dan 3 hati.`;if(!akun.login){kabar(`Panen selesai. ${u}`,3600);return}kabar(`Panen selesai. ${u}`,3600);try{const h=await akun.rpc('dana_setor',{});dana.pakai(h.dana);hud();kabar(`Hasil sawit ${rp(h.jumlah)} masuk Dana Desa! ${u}`,5200)}catch(e){kabar(e.kode==='P0001'?galatRpc(e)+' '+u:`Panen selesai, tapi hasilnya belum masuk Dana Desa. ${u}`,4800)}};
@@ -387,5 +389,5 @@ let ringan=false;function ukur(){const w=innerWidth,h=innerHeight;R.setPixelRati
 addEventListener('resize',ukur);addEventListener('pagehide',()=>jaring.siap&&jaring.kirim({t:'bye'}));const gambar=()=>R.render(D,K);
 const jajan=new Jajan(D,{R,label,taruh}),santap=new Santap(D,{jajan,taruh,selesai:a=>{mode='main';baru=true;pit=.3;if(a.cara==='bungkus'){yaw=a.r;kabar(`${a.nama} dibungkus. Ketuk "Makan bekal" kapan saja.`,3600)}else{S.kenyang=Math.min(100,S.kenyang+a.en);yaw=saya().root.rotation.y+Math.PI;kabar(`${a.nama} habis. Energi bertambah ${a.en}!`,3200)}hud()}});
 tataLahan();{mode='main';letak();setTimeout(()=>{if(!cekRuang()&&S.online===null)tanyaOnline()},UJI?0:900);if(S.online)jaring.mulai()}ukur();hud();await langkah(95,'Menyalakan lampu');maju(.016);gambar();await window.muat.selesai();siapAkun();
-if(UJI)window.uji={R,D,fotoMenu,diRuang,KASIR,keDunia,tinggi,riwayat,tataSawit,alatKerja,dana,muatDana,upah,jajan,santap,obrolan,aksiku,terimaAksi,KD,Tokoh,get gendong(){return gendong},BY,PJ,showroom,naikMobil,turun,dudukSini,pasangMobil,setir,sinar,get duduk2(){return duduk},K,set zum(v){zum=v},info:()=>R.info.render,film,get mataku(){return[mataku,lensa,pit]},get muka(){return[dkMuka,zum,nyataZum]},bukitT,TITIKKOL,set pit(v){pit=v},set jamUji(v){langit.uji=1;S.jam=v},set pukul(v){langit.uji=1;langit.jam=v;let i=0;while(v>JW[i+1][0])i++;const a=JW[i],b=JW[i+1];S.jam=(a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0]))%1},alam,get naik(){return naik},get duduk(){return duduk},get misiK(){return misiK},get laju(){return laju},suara,KURSI,MEJA,LUBANG,BT,set yaw2(v){yaw=v},langkah:(n,dt)=>{for(let i=0;i<n;i++)maju(dt)},get yaw(){return yaw},maju:(n,dt=.03)=>{for(let i=0;i<n;i++)maju(dt);gambar()},S,O,TITIK,jaring,LW,zoom,uang,get mode(){return mode},ke:(x,z,y)=>{saya().root.position.set(x,0,z);if(ikut)dia().root.position.set(x+1,0,z+.5);if(y!==undefined)yaw=y},hud,tuts,arah};
+if(UJI)window.uji={awan,pasangRumah,R,D,fotoMenu,diRuang,KASIR,keDunia,tinggi,riwayat,tataSawit,alatKerja,dana,muatDana,upah,jajan,santap,obrolan,aksiku,terimaAksi,KD,Tokoh,get gendong(){return gendong},BY,PJ,showroom,naikMobil,turun,dudukSini,pasangMobil,setir,sinar,get duduk2(){return duduk},K,set zum(v){zum=v},info:()=>R.info.render,film,get mataku(){return[mataku,lensa,pit]},get muka(){return[dkMuka,zum,nyataZum]},bukitT,TITIKKOL,set pit(v){pit=v},set jamUji(v){langit.uji=1;S.jam=v},set pukul(v){langit.uji=1;langit.jam=v;let i=0;while(v>JW[i+1][0])i++;const a=JW[i],b=JW[i+1];S.jam=(a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0]))%1},alam,get naik(){return naik},get duduk(){return duduk},get misiK(){return misiK},get laju(){return laju},suara,KURSI,MEJA,LUBANG,BT,set yaw2(v){yaw=v},langkah:(n,dt)=>{for(let i=0;i<n;i++)maju(dt)},get yaw(){return yaw},maju:(n,dt=.03)=>{for(let i=0;i<n;i++)maju(dt);gambar()},S,O,TITIK,jaring,LW,zoom,uang,get mode(){return mode},ke:(x,z,y)=>{saya().root.position.set(x,0,z);if(ikut)dia().root.position.set(x+1,0,z+.5);if(y!==undefined)yaw=y},hud,tuts,arah};
 else{let l=performance.now(),berat=0;const putar=t=>{requestAnimationFrame(putar);if(document.hidden){l=t;return}const dt=Math.min(.05,(t-l)/1000);l=t;maju(dt);gambar();if(berat>=0){berat=dt>.034?berat+1:Math.max(0,berat-2);if(berat>90){berat=-1;ringan=true;ukur();M.shadow.mapSize.set(1024,1024);M.shadow.map?.dispose();M.shadow.map=null}}};requestAnimationFrame(putar)}
