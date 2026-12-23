@@ -17,7 +17,7 @@ const gelap=(w,k=.8)=>'#'+new T.Color(w).multiplyScalar(k).getHexString();
 const terang=(w,k=.25)=>'#'+new T.Color(w).lerp(new T.Color('#fff'),k).getHexString();
 const PI=Math.PI;
 export class Tokoh{
- constructor(jk,gaya,nikah=false){this.jk=jk;this.root=new T.Group;this.badan=new T.Group;this.root.add(this.badan);this.fase=0;this.laju=0;this.hp=0;this.lambai=0;this.dandan(gaya,nikah)}
+ constructor(jk,gaya,nikah=false){this.jk=jk;this.root=new T.Group;this.badan=new T.Group;this.root.add(this.badan);this.fase=0;this.laju=0;this.hp=0;this.lambai=0;this.udara=0;this.joget=0;this.uang=0;this.dandan(gaya,nikah)}
  dandan(g,nikah=this.nikah){this.gaya={...g};this.nikah=nikah;buang(this.badan);this.badan.clear();const w=this.jk==='cewe';
   if(nikah)g={...g,baju:'nikah',celana:'bawah',wBaju:w?'#8f1d33':'#17120f',wCelana:w?'#5b2a16':'#5b2a16',sepatu:'bot',wSepatu:'#17120f',rambut:w?(g.rambut==='kerudung'?'kerudung':'sanggul'):'blangkon'};
   const K=g.kulit,kg=gelap(K,.86),R=g.wRambut,B=g.wBaju,C=g.wCelana,S=g.wSepatu;
@@ -56,6 +56,7 @@ export class Tokoh{
   // ---- HP: Ipong 18 Promax burgundy (desain sendiri)
   const h=new T.Group,ht=new Tumpuk;ht.isi(kotakB(.105,.205,.02,.009),g.wHp||'#6d1230');ht.isi(kotakB(.093,.19,.006,.002),'#11131a',{p:[0,0,.0095]});ht.isi(kotakB(.08,.045,.008,.003),terang(g.wHp||'#6d1230',.18),{p:[0,.07,-.012]});for(const x of[-.024,0,.024])ht.isi(tabung(.0095,.0095,.01,14),'#15161c',{p:[x,.07,-.018],r:[PI/2,0,0]});
   h.add(ht.jadi(KILAP));h.position.set(-.012,-.435,.075);h.rotation.set(-1.25,0,0);h.visible=false;this.lenKa.add(h);this.ipong=h;
+  const u=new T.Group;u.position.set(-.01,-.45,.1);u.rotation.set(-1.1,0,0);this.lenKa.add(u);this.kertas=u;this.pegang(this.uang);
   // ---- kepala
   this.kepala=grup(0,1.33,0,t=>{const r=.33;
    t.isi(bola(36,28),K,{s:[r,r*.97,r*.94]});
@@ -70,13 +71,21 @@ export class Tokoh{
    rambut(t,g.rambut,R,B,nikah,w);
   });
  }
+ pegang(n){this.uang=n;this.kertas.clear();if(n)this.kertas.add(uangKertas(n))}
  // dt detik; laju 0..1
  gerak(dt,laju,wkt){this.laju+=(laju-this.laju)*Math.min(1,dt*10);const L=this.laju;this.fase+=dt*(7.5+3*L)*L;const a=Math.sin(this.fase),n=Math.sin(wkt*2.1);
   this.kakiKi.rotation.x=a*.78*L;this.kakiKa.rotation.x=-a*.78*L;const rok=this.nikah||this.gaya.celana==='bawah';if(rok){this.kakiKi.rotation.x*=.6;this.kakiKa.rotation.x*=.6}
   this.lenKi.rotation.x=-a*.72*L+n*.03;const h=this.hp;this.lenKa.rotation.x=(a*.72*L-n*.03)*(1-h)-1.28*h-(this.lambai>0?2.55:0);this.lenKa.rotation.z=.16*(1-h)-.24*h+(this.lambai>0?.35+Math.sin(wkt*11)*.3:0);this.lambai=Math.max(0,this.lambai-dt);
   this.badan.position.y=Math.abs(Math.cos(this.fase))*.055*L;this.torso.scale.y=1+n*.008*(1-L);this.badan.rotation.x=L*.07;this.badan.rotation.z=a*.025*L;
-  this.kepala.position.y=1.33+n*.006*(1-L);this.kepala.rotation.x=h*.2-L*.04;this.kepala.rotation.z=n*.018*(1-L);this.ipong.visible=h>.4}
+  this.kepala.position.y=1.33+n*.006*(1-L);this.kepala.rotation.x=h*.2-L*.04;this.kepala.rotation.z=n*.018*(1-L);this.ipong.visible=h>.4;
+  if(this.uang&&h<.4&&!this.lambai){this.lenKa.rotation.x=-1.05+a*.1*L;this.lenKa.rotation.z=.02}
+  if(this.udara>.02){const k=this.udara;this.lenKi.rotation.x=-2.5*k;this.lenKa.rotation.x=-2.5*k;this.lenKi.rotation.z=-.35;this.lenKa.rotation.z=.35;this.kakiKi.rotation.x=-.75*k;this.kakiKa.rotation.x=.45*k}
+  if(this.joget>0){this.joget-=dt;const j=wkt*8.4,s=Math.sin(j);this.lenKi.rotation.x=-1.5-s*1.1;this.lenKa.rotation.x=-1.5+s*1.1;this.lenKi.rotation.z=-.3;this.lenKa.rotation.z=.3;this.badan.rotation.z=s*.12;this.badan.rotation.y=Math.sin(j/2)*.45;this.badan.position.y=Math.abs(s)*.1;this.kakiKi.rotation.x=s*.35;this.kakiKa.rotation.x=-s*.35;this.kepala.rotation.z=-s*.12}else this.badan.rotation.y*=.85}
 }
+// uang permainan dengan desain sendiri, bukan tiruan uang asli
+export const PECAHAN=[[5000,'#c98a3f'],[10000,'#8d6bc4'],[20000,'#4f9f6a'],[50000,'#3f86c9'],[100000,'#d1495b']];
+const gu=new Map;export function uangKertas(n){if(!gu.has(n)){const w=(PECAHAN.find(p=>p[0]===n)||PECAHAN[0])[1],c=document.createElement('canvas');c.width=512;c.height=240;const x=c.getContext('2d');x.fillStyle=w;x.fillRect(0,0,512,240);x.strokeStyle='#fff';x.lineWidth=10;x.strokeRect(16,16,480,208);x.fillStyle='#ffffff40';for(let i=0;i<6;i++){x.beginPath();x.arc(420,120,20+i*16,0,7);x.lineWidth=3;x.strokeStyle='#ffffff70';x.stroke()}x.fillStyle='#fff';x.font='88px Anton, sans-serif';x.fillText(n/1000+' RIBU',42,130);x.font='bold 34px sans-serif';x.fillText('UANG KAMPUNG',44,190);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;gu.set(n,t)}
+ const m=new T.Mesh(new T.PlaneGeometry(.3,.14),new T.MeshStandardMaterial({map:gu.get(n),side:T.DoubleSide,roughness:.8}));m.castShadow=true;return m}
 function rambut(t,j,R,B,nikah,w){const g2=gelap(R,.82),r=.33;
  const topi=(sc,rx,th)=>t.isi(new T.SphereGeometry(r*sc,34,20,0,PI*2,0,th),R,{r:[rx,0,0]});
  const poni=(L)=>L.forEach(([x,y,z,a,b,c,rz=0,ry=0])=>t.isi(bola(),R,{p:[x,y,z],r:[0,ry,rz],s:[a,b,c]}));

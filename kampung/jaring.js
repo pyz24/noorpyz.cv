@@ -2,8 +2,8 @@
 // Yang dikirim hanya nama karakter, baju, posisi, sapaan dari daftar, dan like. Tidak ada obrolan bebas.
 import {PILIHAN,AWAL} from './tokoh.js';
 const ALAMAT='https://yqxaodeylssumlqkfhpy.supabase.co/realtime/v1/websocket?apikey=sb_publishable_DNvdwVukSzWMjLNwLyPJEQ_72bgbd8z&vsn=1.0.0';
-export const SAPAAN=['Halo!','Salam kenal','Ayo ke warung','Ayo ke taman','Bajumu bagus','Semangat kerja','Terima kasih','Dadah'];
-const PENUH=14,acak=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+export const SAPAAN=['Halo!','Salam kenal','Ayo ke warung','Ayo ke taman','Bajumu bagus','Semangat kerja','Terima kasih','Dadah','Joget yuk!','Lomba ke menara!'];
+const PEC=[5000,10000,20000,50000,100000],PENUH=14,acak=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
 // nama: huruf dan spasi saja, supaya nomor telepon dan alamat web tidak bisa dititipkan
 const KASAR=/anj(i|e)ng|bangsat|kontol|memek|ngentot|jancok|babi|tolol|goblok|fuck|bitch/i;
 export const bersih=n=>{const s=String(n??'').normalize('NFC').replace(/[^\p{L} ]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);return !s||KASAR.test(s.replace(/ /g,''))?'Warga':s};
@@ -31,11 +31,13 @@ export class Jaring{
  gerak(paksa){if(!this.siap||!this.warga.size)return;const n=performance.now(),q=this.k.posisi(),s=q.map(v=>Math.round(v*50)/50),k=s.join();if(!paksa&&(n-(this.tp||0)<300||k===this.lk))return;this.tp=n;this.tg=Date.now();this.lk=k;this.kirim({t:'g',p:s})}
  sapa(i){this.kirim({t:'s',s:i})}
  like(id){this.kirim({t:'l',ke:id})}
+ uang(id,n){this.kirim({t:'u',ke:id,n})}
  terima(m){if(m.event==='phx_reply'&&m.topic===this.topik&&m.ref===this.jr){if(m.payload?.status==='ok'){this.siap=true;this.gagal=0;this.k.status('nyala');this.hai(1);const r=this.ruang;setTimeout(()=>{if(this.siap&&r===this.ruang&&this.warga.size>=PENUH&&r<8){this.kirim({t:'bye'});this.mentah(this.topik,'phx_leave',{});this.kosong();this.ruang++;this.gabung()}},2500)}else{this.k.status('gagal');this.nyala&&this.ws.close()}return}
   if(m.event!=='broadcast'||m.topic!==this.topik)return;const d=m.payload?.payload;if(!d||typeof d.i!=='string'||d.i.length>12||d.i===this.id||this.sembunyi.has(d.i))return;
-  let w=this.warga.get(d.i);const pos=Array.isArray(d.p)?[angka(d.p[0],43),angka(d.p[1],43),angka(d.p[2],100),Math.abs(angka(d.p[3],1))]:null;
+  let w=this.warga.get(d.i);const pos=Array.isArray(d.p)?[angka(d.p[0],43),angka(d.p[1],43),angka(d.p[2],100),Math.abs(angka(d.p[3],1)),Math.max(0,angka(d.p[4],25))]:null;
   if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=PENUH+6)return;const g=gaya(d.g,jk),tanda=JSON.stringify([jk,g]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18};this.warga.set(d.i,w)}w.nama=bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.tanda=tanda;if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(d.b||baru){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
   if(!w){if(d.t==='g'&&Date.now()-(this.tanya||0)>2500){this.tanya=Date.now();this.hai(1)}return}w.lihat=Date.now();
   if(d.t==='g'&&pos)w.p=pos;if(d.t==='bye')this.hapus(d.i);if(d.t==='s'&&SAPAAN[d.s]&&Date.now()-(w.ts||0)>700){w.ts=Date.now();this.k.sapa(w,SAPAAN[d.s])}
+  if(d.t==='u'&&d.ke===this.id&&PEC.includes(d.n)&&Date.now()-(w.tu||0)>4000){w.tu=Date.now();this.k.uang(w,d.n)}
   if(d.t==='l'&&d.ke===this.id&&Date.now()-(this.lastLike.get(d.i)||0)>55000){this.lastLike.set(d.i,Date.now());this.k.like(w)}}
 }

@@ -1,4 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>Cek</title><pre id="o"></pre><script type="module">
-import {Jaring} from './jaring.js';import {AWAL} from './tokoh.js';const o=t=>document.getElementById('o').textContent+=t+'\n',n=new URLSearchParams(location.search).get('n')||'Uji';
-const j=new Jaring({profil:()=>({jk:'cewe',nama:n,gaya:AWAL.cewe}),posisi:()=>[Date.now()/500%9,2,0,1],masuk:w=>{o('masuk '+w.nama);setTimeout(()=>{j.sapa(1);j.like(w.id)},1500)},keluar:i=>o('keluar'),baju:()=>{},sapa:(w,t)=>o(w.nama+': '+t),like:w=>o('like dari '+w.nama),status:s=>o('status '+s)});j.mulai();setInterval(()=>{j.gerak();const w=[...j.warga.values()][0];if(w&&!j.x&&w.p){j.x=1;o('posisi diterima')}},400);
-</script>
