@@ -1,14 +1,13 @@
 // Kebun sawit di luar kampung, di ujung terusan Jalan Utama: pohon dewasa berbaris segitiga, jalan panen, tumpukan tandan, pos kebun, dan parit.
-import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=9c3e327e';
-import {PELEPAH,sawitTuaG} from './nyata.js?v=9c3e327e';
-import {diSawit,KEBUN,JALUR,jarakKebun} from './denah.js?v=9c3e327e';
-import {tanahNyata} from './nyata.js?v=9c3e327e';
-import {kebunT} from './kota.js?v=9c3e327e';
-const PI=Math.PI,JX=-150,JZ=-144,PETAK=[-141.3,-134.3],acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
-export const LUBANG=[-4.2,0,4.2].flatMap(x=>[-4.2,0,4.2].map(z=>[PETAK[0]+x,PETAK[1]+z]));
-const jalan=(x,z,m=0)=>Math.abs(x-JX)<1.9+m||Math.abs(z-JZ)<1.7+m,diPetak=(x,z,m=0)=>Math.abs(x-PETAK[0])<6.4+m&&Math.abs(z-PETAK[1])<7+m;
+import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=3fa70b1f';
+import {PELEPAH,sawitTuaG,bibitG} from './nyata.js?v=3fa70b1f';
+import {diSawit,KEBUN,JALUR,jarakKebun} from './denah.js?v=3fa70b1f';
+import {tanahNyata} from './nyata.js?v=3fa70b1f';
+import {kebunT} from './kota.js?v=3fa70b1f';
+const PI=Math.PI,JX=-150,JZ=-144,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
+const jalan=(x,z,m=0)=>Math.abs(x-JX)<1.9+m||Math.abs(z-JZ)<1.7+m;
 // baris segitiga, 7,4 meter antar pohon
-const POHON=[];for(let r=0,z=-115;z>-181;z-=6.5,r++)for(let x=-185+(r%2)*3.7;x<-114;x+=7.4){const X=x+(acak()-.5)*.5,Z=z+(acak()-.5)*.5;if(!diSawit(X,Z,1)||jalan(X,Z,2.1)||diPetak(X,Z,2.6)||Math.hypot(X-JX-7.6,Z+120)<6)continue;POHON.push([X,Z,.90+acak()*.22,acak()*6.28])}
+const POHON=[];for(let r=0,z=-115;z>-181;z-=6.5,r++)for(let x=-185+(r%2)*3.7;x<-114;x+=7.4){const X=x+(acak()-.5)*.5,Z=z+(acak()-.5)*.5;if(!diSawit(X,Z,1)||jalan(X,Z,2.1)||Math.hypot(X-JX-7.6,Z+120)<6)continue;POHON.push([X,Z,.90+acak()*.22,acak()*6.28])}
 // tanah kebun: permukaan sendiri dengan gambar rumput, piringan bersih, jalan panen, petak bibit, dan aspal
 const tanahKebun=()=>{const{x0,z0,x1,z1}=KEBUN,k=RINGAN?9.5:13,W=Math.round((-98-x0)*k),N=Math.round((z1-z0)*k),c=document.createElement('canvas');c.width=W;c.height=N;const x=c.getContext('2d'),PX=v=>(v-x0)*k,PZ=v=>(v-z0)*k;x.fillStyle='#5f7a3c';x.fillRect(0,0,W,N);
  for(let i=0;i<9000;i++){x.fillStyle=['#587236','#6c8745','#5b7639','#668040','#4c6732'][i%5];x.globalAlpha=.5;x.beginPath();x.ellipse(acak()*W,acak()*N,4+acak()*15,3+acak()*8,acak()*3,0,7);x.fill()}
@@ -16,20 +15,17 @@ const tanahKebun=()=>{const{x0,z0,x1,z1}=KEBUN,k=RINGAN?9.5:13,W=Math.round((-98
  for(const[X,Z]of POHON){const e=x.createRadialGradient(PX(X),PZ(Z),0,PX(X),PZ(Z),1.9*k);e.addColorStop(0,'rgba(96,74,50,.95)');e.addColorStop(.72,'rgba(104,82,56,.85)');e.addColorStop(1,'rgba(104,82,56,0)');x.fillStyle=e;x.fillRect(PX(X-2),PZ(Z-2),4*k,4*k)}
  const garis=(P,l,w,ds)=>{x.strokeStyle=w;x.lineWidth=l*k;x.lineJoin='round';x.lineCap=ds?'butt':'round';x.setLineDash(ds?ds.map(v=>v*k):[]);x.beginPath();P.forEach(([a,b],i)=>i?x.lineTo(PX(a),PZ(b)):x.moveTo(PX(a),PZ(b)));x.stroke();x.setLineDash([])},J=JALUR[0].p.filter(q=>q[0]<-90);
  for(const[l,w]of[[2.4,'#7d6d55'],[1.9,'#a8977a']]){garis([[JX,-108],[JX,-178]],l*1.3,w);garis([[-184,JZ],[-116,JZ]],l,w)}
- x.fillStyle='#6b5236';x.fillRect(PX(PETAK[0]-6.6),PZ(PETAK[1]-7.3),13.2*k,14.6*k);
  garis(J,8.1,'#8f8b82');garis(J,5.96,'#c2beb3');garis(J,5.4,'#4a4c50');for(let i=0;i<1800;i++){const q=J[(acak()*J.length)|0];x.fillStyle=i%2?'#3f4145':'#575a5e';x.globalAlpha=.35;x.beginPath();x.arc(PX(q[0]+(acak()-.5)*3.4),PZ(q[1]+(acak()-.5)*3.4),.6+acak()*1.8,0,7);x.fill()}x.globalAlpha=1;garis(J,.17,'#d9d4c4',[1.5,1.5]);
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.onUpdate=()=>{c.width=c.height=1;t.onUpdate=null};
  const S=2.5,nx=Math.ceil((-98-x0)/S),nz=Math.ceil((z1-z0)/S),P=[],U=[],I=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx+1;i++){const a=i>nx?x1:-98-(nx-i)*S,b=Math.min(z1,z0+j*S),y=i>nx?-.5:kebunT(a,b);P.push(a,y,b);U.push((a-x0)/(-98-x0),1-(b-z0)/(z1-z0))}
  for(let j=0;j<nz;j++)for(let i=0;i<=nx;i++){const a=j*(nx+2)+i,b=a+nx+2;I.push(a,b,a+1,a+1,b,b+1)}
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();const m=new T.Mesh(g,tanahNyata(new T.MeshStandardMaterial({map:t,roughness:.95})));m.receiveShadow=true;return m};
-export const buatKebun=({t,g,tanam,bulat,blok,papan,LAMPU,KURSI,LANTAI,RIMBUN})=>{
+export const buatKebun=({t,g,tanam,bulat,blok,papan,LAMPU,KURSI,LANTAI,RIMBUN,halangan})=>{
  g.add(tanahKebun());
  // penunjuk arah di tepi kampung
  for(const[X,Z,r]of[[-84.4,-43.6,PI*.78]]){for(const e of[-1,1])t.isi(tabung(.05,.05,2.5,8),'#8d9299',{p:[X+Math.cos(r)*e*.9,1.25,Z-Math.sin(r)*e*.9]});const p=papan('KEBUN SAWIT  100 M',2.6,.5,'#1f7a4a','#ffffff');p.position.set(X+Math.sin(r)*.07,2.2,Z+Math.cos(r)*.07);p.rotation.y=r;g.add(p);bulat(X,Z,.3)}
  // pohon: rinci di dekat, sederhana di jauh
- const n=POHON.length,buat=(j,b)=>{const q=new T.InstancedMesh(sawitTuaG(j),[TANAHLIAT,PELEPAH],n);q.frustumCulled=false;q.castShadow=b;q.receiveShadow=true;q.count=0;g.add(q);return q},D=buat(0,true),J=buat(1,false),M=POHON.map(([X,Z,e,r])=>new T.Matrix4().compose(new T.Vector3(X,0,Z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),r),new T.Vector3(e,e,e)));for(const[X,Z,e]of POHON){bulat(X,Z,.42);RIMBUN.push({x:X,y:4.7*e,z:Z,r:2.5*e,h:.95*e})}
- // petak kerja: 9 lubang tanam
- {const[X,Z]=PETAK;t.isi(kotakB(12.8,.1,14,.04),'#5f4831',{p:[X,.03,Z]});for(let i=0;i<9;i++)t.isi(kotakB(12.4,.07,.5,.03),'#6f553b',{p:[X,.08,Z-6+i*1.5]});for(const[a,b]of LUBANG){t.isi(donat(.62,.09),'#4b3622',{p:[a,.12,b],r:[PI/2,0,0]});t.isi(tabung(.55,.55,.04),'#38261a',{p:[a,.11,b]})}LANTAI.push([X,Z,12.8,14,.1])}
+ const n=POHON.length,buat=(j,b)=>{const q=new T.InstancedMesh(sawitTuaG(j),[TANAHLIAT,PELEPAH],n);q.frustumCulled=false;q.castShadow=b;q.receiveShadow=true;q.count=0;g.add(q);return q},D=buat(0,true),J=buat(1,false),Bb=new T.InstancedMesh(bibitG(),[TANAHLIAT,PELEPAH],n),HL=[],RM=[],M=POHON.map(([X,Z,e,r])=>new T.Matrix4().compose(new T.Vector3(X,0,Z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),r),new T.Vector3(e,e,e)));Bb.frustumCulled=false;Bb.receiveShadow=true;Bb.count=0;g.add(Bb);for(const[X,Z,e]of POHON){bulat(X,Z,.42);HL.push(halangan[halangan.length-1]);const q={x:X,y:4.7*e,z:Z,r:2.5*e,h:.95*e};RM.push(q);RIMBUN.push(q)}
  // tumpukan tandan di tepi jalan, gerobak
  const tandan=(X,Y,Z,e)=>{t.isi(bola(9,7),'#5b1c12',{p:[X,Y,Z],s:[.20*e,.17*e,.22*e],r:[acak(),acak()*6,0]});for(let i=0;i<11;i++){const b=i*2.4,h=1-i/5.5,q=.19*Math.sqrt(Math.max(.05,1.05-h*h));t.isi(bola(6,4),i%3?'#b8401c':'#d8701f',{p:[X+Math.cos(b)*q*e,Y+h*.13*e,Z+Math.sin(b)*q*e],s:.062*e})}};
  for(const[X,Z]of[[-146.8, -115], [-153.2, -136], [-146.8, -149], [-166, -141.3], [-138, -146.7], [-153.2, -154], [-146.8, -168]]){for(let i=0;i<9;i++)tandan(X+(i%3-1)*.42+(acak()-.5)*.1,.16+(i>6?.26:0),Z+((i/3|0)%3-1)*.44*(i>6?.3:1),.95+acak()*.2);bulat(X,Z,.75)}
@@ -40,4 +36,6 @@ export const buatKebun=({t,g,tanam,bulat,blok,papan,LAMPU,KURSI,LANTAI,RIMBUN})=
  RIMBUN.push({x:JX,y:3.4,z:-112,r:3.6,h:.7});
  for(const e of[-1,1]){t.isi(kotakB(.42,3.5,.42,.04),'#6b4630',{p:[JX+e*2.9,1.75,-112]});bulat(JX+e*2.9,-112,.34)}t.isi(kotakB(6.8,.95,.20,.04),'#2f6b33',{p:[JX,3.35,-112]});t.isi(kotakB(7.1,.14,.34,.03),'#6b4630',{p:[JX,3.90,-112]});{const p=papan('KEBUN SAWIT',5.6,.72,'#2f6b33','#ffffff');p.position.set(JX,3.36,-111.88);g.add(p)}
  for(const[X,Z]of[[-152.7,-115],[-152.7,-131.5],[-152.7,-148],[-147.3,-164],[-152.7,-178]]){t.isi(tabung(.05,.07,3,10),'#2c3034',{p:[X,1.5,Z]});t.isi(bola(14,10),'#ffe9ae',{p:[X,3.08,Z],s:.16});LAMPU.push([X,2.9,Z]);bulat(X,Z,.14)}
- let ax=1e9,az=0;return kp=>{if((kp.x-ax)**2+(kp.z-az)**2<9)return;ax=kp.x;az=kp.z;let a=0,b=0;POHON.forEach(([X,Z],i)=>{const d=Math.hypot(X-kp.x,Z-kp.z);if(d<27)D.setMatrixAt(a++,M[i]);else if(d<170)J.setMatrixAt(b++,M[i])});D.count=a;J.count=b;D.instanceMatrix.needsUpdate=J.instanceMatrix.needsUpdate=true;D.visible=a>0;J.visible=b>0}};
+ let ax=1e9,az=0;const tua=new Float32Array(n).fill(1),muda=new Float32Array(n),m4=new T.Matrix4,K=new T.Vector3;
+ const f=kp=>{if((kp.x-ax)**2+(kp.z-az)**2<9)return;ax=kp.x;az=kp.z;let a=0,b=0,c=0;POHON.forEach(([X,Z,e],i)=>{const d=Math.hypot(X-kp.x,Z-kp.z),s=tua[i],y=muda[i];HL[i].r=s>.3?.42:.001;RM[i].r=s>.6?2.5*e:.001;if(d>170)return;if(s>.02){m4.copy(M[i]);if(s<.999)m4.scale(K.set(s,s,s));if(d<27)D.setMatrixAt(a++,m4);else J.setMatrixAt(b++,m4)}if(y>.02&&d<90)Bb.setMatrixAt(c++,m4.copy(M[i]).scale(K.set(y*1.5,y*1.5,y*1.5)))});D.count=a;J.count=b;Bb.count=c;for(const q of[D,J,Bb]){q.instanceMatrix.needsUpdate=true;q.visible=q.count>0}};
+ return Object.assign(f,{pohon:POHON,tua,muda,segar(){ax=1e9}})};

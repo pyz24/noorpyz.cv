@@ -1,8 +1,8 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=9c3e327e';
-import {Tokoh,AWAL} from './tokoh.js?v=9c3e327e';
-import {halangan,tinggi,keDunia} from './desa.js?v=9c3e327e';
-import {diKios,KIOS,KIOSKU} from './denah.js?v=9c3e327e';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=3fa70b1f';
+import {Tokoh,AWAL} from './tokoh.js?v=3fa70b1f';
+import {halangan,tinggi,keDunia} from './desa.js?v=3fa70b1f';
+import {diKios,KIOS,KIOSKU} from './denah.js?v=3fa70b1f';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z),KK=(id,x,z)=>diKios(KIOSKU[id],x,z),RK=id=>KIOS[KIOSKU[id]][2];
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
@@ -94,7 +94,7 @@ export class Jajan{
   if(w<3){const t=new Tumpuk,L=tinggi({x,z},0);t.dalam(x,0,z,r,()=>{t.isi(kotakB(w+.1,w*rs+.1,.06,.02),'#6b3d20',{p:[0,y,-.04]});for(const s of[-1,1])t.isi(kotakB(.07,y+w*rs/2-L,.07,.02),'#6b3d20',{p:[s*(w/2-.1),(y+w*rs/2+L)/2,-.08]})});g.add(t.jadi(TANAHLIAT))}
   if(j==='kafe'||j==='resto'){const[a,b]=LK(j,2.55,-4.7),k=new T.Mesh(new T.BoxGeometry(1.96,.6,.76),KACA);k.position.set(a,1.23,b);k.rotation.y=-PI/2;k.renderOrder=3;g.add(k)}
   for(const[n,a,b,h,q]of PAJANG[j]||[]){const o=sajian(n,1.5);o.position.set(a,h+o.userData.dasar,b);o.rotation.y=q;g.add(o)}this.D.add(g);return g}
- penjual(j){if(!this.P[j]){const[x,z,r,,jk,gaya,,y]=PENJUAL[j],o=new Tokoh(jk,{...AWAL[jk],...gaya});o.root.position.set(x,y??tinggi({x,z},0),z);o.root.rotation.y=r;this.D.add(o.root);this.P[j]=o}return this.P[j]}
+ penjual(j){if(!this.P[j]){const[x,z,r,,jk,gaya,,y]=PENJUAL[j],o=new Tokoh(jk,{...AWAL[jk],...gaya});o.root.position.set(x,y??tinggi({x,z},0),z);o.root.rotation.y=r;o.suara={warung:'ibu',angkringan:'bapak'}[j]||jk;this.D.add(o.root);this.P[j]=o}return this.P[j]}
  // ucapan singkat di luar adegan jajan
  ucap(j,t){if(this.P[j]?.masak!==undefined)return;this.kata(t);this.u={j,t:2.6}}
  bilang(j,t){this.kata(t);this.u=t?{j,t:9}:null}

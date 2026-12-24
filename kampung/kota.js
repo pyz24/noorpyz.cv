@@ -1,11 +1,11 @@
 // Bangunan dan alam kampung menurut denah: gambar tanah, lereng pantai, perbukitan jauh, balai desa, mushola, kios, lahan perumahan, dan hutan tepi.
-import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT} from './alat.js?v=9c3e327e';
-import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=9c3e327e';
-import {bahan,jadiU} from './istana.js?v=9c3e327e';
-import {genteng,atapG} from './rumah.js?v=9c3e327e';
-import {buatMobil} from './mobil.js?v=9c3e327e';
-import {buatMotor} from './motor.js?v=9c3e327e';
-import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=9c3e327e';
+import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT} from './alat.js?v=3fa70b1f';
+import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=3fa70b1f';
+import {bahan,jadiU} from './istana.js?v=3fa70b1f';
+import {genteng,atapG} from './rumah.js?v=3fa70b1f';
+import {buatMobil} from './mobil.js?v=3fa70b1f';
+import {buatMotor} from './motor.js?v=3fa70b1f';
+import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,KEBUNBUNGA,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=3fa70b1f';
 const PI=Math.PI,LAMPUW='#fff0b8',acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(2027),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const LB=IR.x1-IR.x0,DL=IR.z1-IR.z0;let PETAR=null;const NR=900;
 export const rumputDi=(x,z)=>{const i=Math.floor((x-IR.x0)/LB*NR),j=Math.floor((z-IR.z0)/DL*NR);return PETAR&&i>=0&&j>=0&&i<NR&&j<NR?PETAR[j*NR+i]:0};
@@ -20,6 +20,7 @@ export const buatTanah=({lubang,kolam,halamanVila})=>{
  {x.save();x.beginPath();CADANGAN.forEach(([a,b],i)=>i?x.lineTo(X(a),Z(b)):x.moveTo(X(a),Z(b)));x.closePath();x.clip();x.fillStyle='#a9a571';x.fillRect(X(10),Z(10),36*k,55*k);for(let i=0;i<2600;i++){x.fillStyle=['#9c9a66','#b5b07e','#a3a06a'][i%3];x.globalAlpha=.5;x.beginPath();x.arc(X(12+acak()*32),Z(12+acak()*50),1+acak()*6,0,7);x.fill()}x.globalAlpha=1;garis([[28,12],[28,62]],2.4,'#b9ad8b');for(const z of[30.5,43.5])garis([[12,z],[42,z]],2.2,'#b9ad8b');for(let z=16;z<62;z+=4.6)garis([[14,z],[42,z]],.10,'#e9e3c4');garis([[21,12],[21,62]],.10,'#e9e3c4');x.restore();garis([...CADANGAN,CADANGAN[0]],.20,'#e9e3c4',[1.1,.7])}
  for(const L of SETAPAK)garis(L,2.4,'#7d6d55');for(const L of SETAPAK)garis(L,1.9,'#a8977a');
  for(const[a,b,e,f]of LADANG)poli([[a,b],[e,b],[e,f],[a,f]],'#6b5236');
+ {const[a,b,c,d]=KEBUNBUNGA;poli([[a-.6,b-.6],[c+.6,b-.6],[c+.6,d+.6],[a-.6,d+.6]],'#a8977a');for(let i=0;i<4;i++)for(let j=0;j<3;j++){const w=(c-a)/4,h=(d-b)/3,u=a+w*i+.3,v=b+h*j+.3;poli([[u,v],[u+w-.6,v],[u+w-.6,v+h-.6],[u,v+h-.6]],'#5f4831')}}
  halamanVila(x,X,Z,k);
  // sawah berundak: tiap undakan beda umur padinya, pematang gelap di tepinya
  for(const U of UNDAK)for(let i=0;i<U[4];i++){const L=Array.from({length:73},(_,k)=>tepiUndak(U,i,k/72*PI*2));poli(L,['#7f9f3c','#a3a845','#6c9438','#b7ab4c','#5f8a36','#8fae45'][(i+Math.abs(U[0]|0))%6]);for(let r=0;r<5;r++)garis(Array.from({length:73},(_,k)=>tepiUndak(U,i+.14+r*.17,k/72*PI*2)),.16,r%2?'#5d7f30':'#93ab4a');garis(L,.62,'#4f4a2c')}
@@ -40,7 +41,7 @@ export const buatTanah=({lubang,kolam,halamanVila})=>{
 // ---- perbukitan dan gunung di luar kampung. Timur tetap laut
 const h1=x=>{const f=Math.sin(x*127.1)*43758.5453;return f-Math.floor(f)},ns=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=t=>t*t*(3-2*t),q=(a,b)=>h1(a+b*57.31);return(q(i,j)*(1-s(u))+q(i+1,j)*s(u))*(1-s(v))+(q(i,j+1)*(1-s(u))+q(i+1,j+1)*s(u))*s(v)};
 export const GUNUNG={x:50,z:338,r:198,h:166};
-import {DAKI,dekatJejak,KEBUN,jarakKebun} from './denah.js?v=9c3e327e';
+import {DAKI,dekatJejak,KEBUN,jarakKebun} from './denah.js?v=3fa70b1f';
 // punggung bukit di jalur pendakian: x, z, jari-jari, tinggi
 const GUNDUK=[[45,172,60,34],[50,208,34,-15],[17,126,17,8],[67,147,19,12],[36,137,10,-2],[57,155,9,-2.5]];
 export const luarT=(x,z)=>{const e=Math.max(IR.x0+3-x,IR.z0+3-z,z-IR.z1+3,0);if(e&&x>KEBUN.x0+12&&x<-99&&z>KEBUN.z0+12&&z<KEBUN.z1-12)return -9;if(e&&x>DAKI.x0+12&&x<DAKI.x1-12&&z<DAKI.z1-12&&z>107)return -9;if(!e)return Math.min(x-IR.x0,z-IR.z0,IR.z1-z)>12||pantai(x,z)>-9?-6:-.4;return alamT(x,z)};

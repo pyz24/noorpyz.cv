@@ -1,7 +1,7 @@
 // Adegan makan: dimasak, dihidangkan di meja, dimakan sambil duduk, atau dibungkus.
-import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=9c3e327e';
-import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=9c3e327e';
-import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=9c3e327e';
+import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=3fa70b1f';
+import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=3fa70b1f';
+import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=3fa70b1f';
 const PI=Math.PI,MASAK=3.6,SERAH=2.2,MULAI=.7,SUAP=1.15,N=4,HABIS=MULAI+SUAP*N,B=new T.Vector3,C=new T.Vector3;
 // tinggi kompor atau meja tempat memasak di tiap penjual
 const TM={kafe:1.07,resto:1.12,warung:1.085,angkringan:1.085,alun:1.085};
@@ -23,7 +23,7 @@ export class Santap{
  bersihDapur(){const a=this.a;this.dapur.visible=false;this.nyala.intensity=0;if(a?.gelas){this.dapur.remove(a.gelas);a.gelas=null}if(a?.o){a.o.pose=null;a.o.masak=undefined;a.o.root.position.copy(a.asal)}}
  tutup(diam){const a=this.a;if(!a)return;this.bersihDapur();this.a=null;a.s.pose=null;this.tas.visible=false;if(a.b)for(const g of[a.b.g,a.b.suap])if(g)this.D.remove(g);this.jajan.kata('');this.lewati.hidden=true;if(!diam)this.selesai(a)}
  poseMasak(k){const a=this.a;if(!a)return;const p=POSE[a.o.jk],g=a.t*7;if(a.minum){lengan(k,'R',campur(p.pegang,p.sodor,.62));lengan(k,'L',campur(p.kiri,p.sodor,.35))}else{lengan(k,'R',campur(p.pegang,p.sodor,.52+Math.sin(g)*.09));lengan(k,'L',campur(p.kiri,p.sodor,.42+Math.sin(g+.6)*.04))}k('kepala',.34);k('perut',.06)}
- hidang(){const a=this.a;this.bersihDapur();a.saji=1;this.potong=true;if(a.cara==='bungkus'){const r=a.r,q=a.s.root;a.s.duduk=0;q.position.set(a.asal.x+Math.sin(r)*PENJUAL[a.j][6],0,a.asal.z+Math.cos(r)*PENJUAL[a.j][6]);q.position.y=tinggi(q.position,0);q.rotation.y=r+PI;a.o.root.rotation.y=r;this.tas.visible=true;a.o.pose=k=>lengan(k,'R',campur(POSE[a.o.jk].pegang,POSE[a.o.jk].sodor,halus(a.u/.6)));a.s.pose=k=>lengan(k,'R',campur(POSE[a.s.jk].sodor,POSE[a.s.jk].pegang,halus((a.u-1.1)/.5)));this.jajan.kata('Ini pesanannya. Makasih ya, hati-hati di jalan!');this.ucap?.('Ini pesanannya. Makasih ya, hati-hati di jalan!',a.o.jk);return}if(a.o)this.ucap?.('Silakan, selamat makan!',a.o.jk);
+ hidang(){const a=this.a;this.bersihDapur();a.saji=1;this.potong=true;if(a.cara==='bungkus'){const r=a.r,q=a.s.root;a.s.duduk=0;q.position.set(a.asal.x+Math.sin(r)*PENJUAL[a.j][6],0,a.asal.z+Math.cos(r)*PENJUAL[a.j][6]);q.position.y=tinggi(q.position,0);q.rotation.y=r+PI;a.o.root.rotation.y=r;this.tas.visible=true;a.o.pose=k=>lengan(k,'R',campur(POSE[a.o.jk].pegang,POSE[a.o.jk].sodor,halus(a.u/.6)));a.s.pose=k=>lengan(k,'R',campur(POSE[a.s.jk].sodor,POSE[a.s.jk].pegang,halus((a.u-1.1)/.5)));this.jajan.kata('Ini pesanannya. Makasih ya, hati-hati di jalan!');this.ucap?.('Ini pesanannya. Makasih ya, hati-hati di jalan!',a.o.suara||a.o.jk);return}if(a.o)this.ucap?.('Silakan, selamat makan!',a.o.suara||a.o.jk);
   const b=a.b=(BENDA[a.nama]||BENDA['Tahu aci'])();b.g.scale.setScalar(1.35);b.g.rotation.order='YXZ';this.D.add(b.g);if(b.suap){b.suap.scale.setScalar(1.3);b.suap.rotation.order='YXZ';this.D.add(b.suap)}
   if(a.kursi){const[x,z]=a.kursi,m=[...MEJA.kafe,...MEJA.resto].map(q=>[Math.hypot(q[0]-x,q[1]-z),q]).sort((p,q)=>p[0]-q[0])[0];if(m[0]<1.5)a.meja=m[1]}
   if(a.meja&&b.cara==='suap'){const[x,z]=a.kursi,[X,Z]=a.meja,d=Math.hypot(x-X,z-Z)||1;b.g.position.set(X+(x-X)/d*.555,tinggi({x:X,z:Z},0)+.848+.016*1.35+(b.naik?.02:0),Z+(z-Z)/d*.555);b.g.rotation.y=Math.atan2(x-X,z-Z);a.tetap=1}

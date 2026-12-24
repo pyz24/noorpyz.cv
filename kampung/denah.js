@@ -23,7 +23,7 @@ export const JALUR=[
  {n:'Jalan Mushola',p:haluskan([[0,-J],[3.5,-43],[14,-52.5],[26,-61.5],[36,-69],[43,-73]],2),w:4.6,g:1},
  {n:'Jalan Perumahan',p:[[J-1,0],[91,0]],w:4.8,g:1},{n:'Blok A',p:[[46,0],[46,80]],w:4.6},{n:'Blok B',p:[[91,0],[91,46.5]],w:4.6},{n:'Blok C',p:[[46,23],[91,23]],w:4.6},{n:'Blok D',p:[[46,46.5],[106,46.5]],w:4.8}];
 // jalan setapak
-export const SETAPAK=[haluskan([[30,-66],[24,-75],[13,-84],[9,-93],[12,-104]],2),haluskan([[52,-45],[58,-40],[62,-38]],2),haluskan([[73,-38],[78,-38]],2),haluskan([[-42,-10],[-52,2],[-62,14],[-67.3,22]],2),[[-67.3,20],[-67.3,64]],[[-86,62.8],[-46,62.8]],haluskan([[-46,62.8],[-40,58],[-33,52]],2),haluskan([[44,62.6],[40,64.4],[34,68],[29,74],[25.5,80],[27.5,87],[33,92],[35,99],[36,110]],2)];
+export const SETAPAK=[haluskan([[-54.6,-20],[-57.2,-29],[-57.4,-42],[-57.4,-56]],2),haluskan([[30,-66],[24,-75],[13,-84],[9,-93],[12,-104]],2),haluskan([[52,-45],[58,-40],[62,-38]],2),haluskan([[73,-38],[78,-38]],2),haluskan([[-42,-10],[-52,2],[-62,14],[-67.3,22]],2),[[-67.3,20],[-67.3,64]],[[-86,62.8],[-46,62.8]],haluskan([[-46,62.8],[-40,58],[-33,52]],2),haluskan([[44,62.6],[40,64.4],[34,68],[29,74],[25.5,80],[27.5,87],[33,92],[35,99],[36,110]],2)];
 export const jarakJalan=(x,z)=>{let d=99;for(const j of JALUR)d=Math.min(d,jarakGaris(j.p,x,z)-j.w/2);return d},jarakSetapak=(x,z)=>{let d=99;for(const L of SETAPAK)d=Math.min(d,jarakGaris(L,x,z)-.95);return d};
 // titik tiap jarak s di sepanjang jalan: [x, z, arah]
 export const titikJalan=(P,s,o=0)=>{const L=[];let u=o;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],l=Math.hypot(P[i][0]-a,P[i][1]-b),e=(P[i][0]-a)/l,f=(P[i][1]-b)/l;while(u<l){L.push([a+e*u,b+f*u,Math.atan2(e,f)]);u+=s}u-=l}return L};
@@ -41,10 +41,11 @@ export const KIOS=[...KU.map(u=>[-13.4+u*.7071,-13.4-u*.7071,PI/4]),...KU.map(u=
 export const diKios=(k,x,z)=>{const[X,Z,r]=KIOS[k],c=Math.cos(r),s=Math.sin(r);return[X+x*c+z*s,Z-x*s+z*c]};
 export const KIOSKU={angkringan:1,warung:2,alun:5};// tempat makan di kios nomor berapa
 // ---- letak tempat
-export const TEMPAT={gapura:[12.9,63],taman:[0,0],kantor:[-15,-60.5],balai:[-33,-59],mushola:[48,-81],warung:KIOS[2].slice(0,2),angkringan:KIOS[1].slice(0,2),alun:KIOS[5].slice(0,2),kafe:[47,-40],resto:[47,-53],rumah1:[58,33.4],rumah2:[77,32],rumah3:[58,11.4],rumah5:[77.5,11],rumah6:[57.5,60.6],pos:[42.2,8.6],showroom:[-22.5,33],motor:[-12.6,42.9],bukit:[-46,80],sawit:[-141.3,-134.3],vila:[92.8,65.5],sawah:[-67.3,31],jagung:[-67.5,53],usaha:[34,37],hijau:[28,84.5]};
+export const TEMPAT={gapura:[12.9,63],taman:[0,0],kantor:[-15,-60.5],balai:[-33,-59],mushola:[48,-81],warung:KIOS[2].slice(0,2),angkringan:KIOS[1].slice(0,2),alun:KIOS[5].slice(0,2),kafe:[47,-40],resto:[47,-53],rumah1:[58,33.4],rumah2:[77,32],rumah3:[58,11.4],rumah5:[77.5,11],rumah6:[57.5,60.6],pos:[42.2,8.6],showroom:[-22.5,33],motor:[-12.6,42.9],bukit:[-46,80],sawit:[-141.3,-134.3],vila:[92.8,65.5],sawah:[-67.3,31],bunga:[-62,-64.5],jagung:[-67.5,53],usaha:[34,37],hijau:[28,84.5]};
 export const RUMAH_ARAH={rumah1:0,rumah2:0,rumah3:0,rumah5:0,rumah6:PI};
 export const LAHAN={kafe:[34,24,PI/2],showroom:[34,37,PI/2],angkringan:[34,50,PI/2]};
 export const LADANG=[[-86,24,-69.4,38],[-65.2,24,-50,38],[-84,46,-51,60.8]],TITIKJAGUNG=[-80,-76,-72,-63,-59,-55].map(x=>[x,61]);
+export const KEBUNBUNGA=[-75,-72.4,-49,-57.2];// petak bunga: x0, z0, x1, z1
 export const MENARA=[83,-38];
 // poligon berpaving dan lahan khusus
 const kotakP=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]],miring=(cx,cz,a,b,c,d,r)=>kotakP(a,b,c,d).map(([x,z])=>[cx+x*Math.cos(r)+z*Math.sin(r),cz-x*Math.sin(r)+z*Math.cos(r)]);

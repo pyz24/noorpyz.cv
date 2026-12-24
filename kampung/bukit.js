@@ -1,9 +1,9 @@
 // Bukit Kabut: dataran tinggi berundak dengan sawah terasering, kol, wortel, ubi, dan teh. Kabut turun malam sampai pagi.
-import {T,Tumpuk,TANAHLIAT,tabung,kotakB,bola,kapsul,donat} from './alat.js?v=9c3e327e';
-import {tanahNyata,U,BTANAM,DAUN} from './nyata.js?v=9c3e327e';
-import {kebunT} from './kota.js?v=9c3e327e';
-import {dakiT} from './daki.js?v=9c3e327e';
-import {hijauT,putar,PUTAR} from './denah.js?v=9c3e327e';
+import {T,Tumpuk,TANAHLIAT,tabung,kotakB,bola,kapsul,donat} from './alat.js?v=3fa70b1f';
+import {tanahNyata,U,BTANAM,DAUN} from './nyata.js?v=3fa70b1f';
+import {kebunT} from './kota.js?v=3fa70b1f';
+import {dakiT} from './daki.js?v=3fa70b1f';
+import {hijauT,putar,PUTAR} from './denah.js?v=3fa70b1f';
 const PI=Math.PI,CX=-27,CZ=-53,AX=23.5,AZ=13.2,JL=-25,K=5,NA=1.25,KP=K*1.12,Z0=-39.7,Z1=-49.7,ATAS=K*NA,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(91),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const mentah=(x,z)=>(1-Math.hypot((x-CX)/AX,(z-CZ)/AZ)+.045*Math.sin(x*.33+1)+.035*Math.sin(z*.47+x*.21)+.018*Math.sin(x*.93-z*.4))*KP;
 const tepi=()=>1;
@@ -43,10 +43,10 @@ export const buatBukit=({t,g,LAMPU,KURSI,LANTAI,blok,papan})=>{
  // tanaman
  const M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,V=new T.Vector3,S=new T.Vector3,c=new T.Color,tebar=(G,B,L,w,GJ)=>{if(!L.length)return;const m=new T.InstancedMesh(G,B,L.length);L.forEach(([x,y,z,s,r],i)=>{m.setMatrixAt(i,M.compose(V.set(x,y,z),Q.setFromEuler(E.set(0,r,0)),S.setScalar(s)));m.setColorAt(i,w(c,i))});m.receiveShadow=true;m.computeBoundingSphere();g.add(m);if(GJ)LOD.push([m,G,GJ])},LOD=[],Lk=[],Lu=[],Lw=[],Lp=[],Lt=[];
  for(const i of[0,1])baris(i,[.42,.56,.70,.84],.50,(x,z)=>Lp.push([x+(acak()-.5)*.08,NA*(i+1),z+(acak()-.5)*.08,.62+acak()*.16,acak()*6]));
- baris(2,[.35,.58,.80],.66,(x,z,a)=>{if(KOL0.some(q=>Math.hypot(q[0]-x,q[1]-z)<.62))return;const s=Math.sin(a*2.5)>-.15;(s?Lk:Lw).push([x,bukitL(x,z)+.0,z,s?.92+acak()*.28:.95+acak()*.3,acak()*6])});
+ baris(2,[.35,.58,.80],.66,(x,z,a)=>{const s=Math.sin(a*2.5)>-.15;(s?Lk:Lw).push([x,bukitL(x,z)+.0,z,s?.92+acak()*.28:.95+acak()*.3,acak()*6])});
  baris(3,[.35,.58,.80],.60,(x,z,a)=>{const s=Math.sin(a*1.5+1)>0;(s?Lu:Lk).push([x,bukitL(x,z),z,s?1+acak()*.35:.95+acak()*.25,acak()*6])});
  baris(4,[.30,.62],.62,(x,z)=>{if(z<CZ+.4&&Math.hypot(x+28.4,z+53.4)>3.6)Lt.push([x,ATAS-.04,z,.66+acak()*.12,acak()*6])});
- tebar(BTANAM.padi[0](),BTANAM.padi[1],Lp,(c,i)=>c.setRGB(.62+acak()*.12,.95+acak()*.15,.52));tebar(KG||=kolG(),bahanDaun(),Lk,c=>c.setScalar(.85+acak()*.3),jadiG(o=>{for(let i=0;i<5;i++)lembar(o,0,{a:i*1.256,naik:.45,l:.36,w:.42,lengkung:.6,cekung:.5,r0:.02,y0:.05,c:[.85,1,.88],nx:1,ny:1});for(let i=0;i<3;i++)lembar(o,0,{a:i*2.1,naik:1.2,l:.28,w:.34,lengkung:-.9,cekung:.4,r0:.10,y0:.05,c:[1.15,1.2,1],nx:1,ny:1})}));tebar(ubiG(),bahanDaun(),Lu,c=>c.setScalar(.8+acak()*.35),jadiG(o=>{for(let i=0;i<9;i++)lembar(o,1,{a:i*2.4,naik:.6,l:.24,w:.24,lengkung:.8,cekung:.1,r0:.05+.03*i,y0:.08,c:[1,.98,.9],nx:1,ny:1})}));tebar(wortelG(),bahanDaun(),Lw,c=>c.setScalar(.85+acak()*.3));tebar(BTANAM.semak[0](),[TANAHLIAT,DAUN],Lt,c=>c.setRGB(.72,.92,.62));
+ tebar(BTANAM.padi[0](),BTANAM.padi[1],Lp,(c,i)=>c.setRGB(.62+acak()*.12,.95+acak()*.15,.52));tebar(KG||=kolG(),bahanDaun(),Lk,c=>c.setScalar(.85+acak()*.3),jadiG(o=>{for(let i=0;i<5;i++)lembar(o,0,{a:i*1.256,naik:.45,l:.36,w:.42,lengkung:.6,cekung:.5,r0:.02,y0:.05,c:[.85,1,.88],nx:1,ny:1});for(let i=0;i<3;i++)lembar(o,0,{a:i*2.1,naik:1.2,l:.28,w:.34,lengkung:-.9,cekung:.4,r0:.10,y0:.05,c:[1.15,1.2,1],nx:1,ny:1})}));g.userData.kol={m:g.children[g.children.length-1],L:Lk};tebar(ubiG(),bahanDaun(),Lu,c=>c.setScalar(.8+acak()*.35),jadiG(o=>{for(let i=0;i<9;i++)lembar(o,1,{a:i*2.4,naik:.6,l:.24,w:.24,lengkung:.8,cekung:.1,r0:.05+.03*i,y0:.08,c:[1,.98,.9],nx:1,ny:1})}));tebar(wortelG(),bahanDaun(),Lw,c=>c.setScalar(.85+acak()*.3));tebar(BTANAM.semak[0](),[TANAHLIAT,DAUN],Lt,c=>c.setRGB(.72,.92,.62));
  // tangga batu
  {const n=30;for(let i=0;i<n;i++){const u=(i+.5)/n,z=Z0-(Z0-Z1)*u,y=ATAS*u;t.isi(kotakB(1.9-(i%3)*.06,.22,.40,.03),['#9a917f','#8d8473','#a59c8a'][i%3],{p:[JL+(i%2-.5)*.05,y-.06,z],r:[0,(i%5-2)*.012,0]})}for(const s of[-1,1])for(let i=0;i<6;i++){const u=(i+.3)/6,z=Z0-(Z0-Z1)*u,y=ATAS*u;t.isi(tabung(.045,.055,1.0,8),'#6b4a30',{p:[JL+s*1.12,y+.45,z]});if(i<5){const L=Math.hypot((Z0-Z1)/6,ATAS/6);t.isi(tabung(.028,.028,L,7),'#8a6242',{p:[JL+s*1.12,y+.90+ATAS/12,z-(Z0-Z1)/12],r:[-PI/2+Math.atan2(ATAS,Z0-Z1),0,0]})}}}
  // saung di puncak
