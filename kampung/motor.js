@@ -1,5 +1,5 @@
 // Motor: matik, bebek, naked, sport, dan klasik. Semua model dan mereknya rekaan sendiri. Menghadap +z
-import {T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=2c02080c';
+import {T,Tumpuk,tabung,donat,kotakB,putar,bola,kapsul} from './alat.js?v=0d516058';
 const PI=Math.PI;
 export const MOTOR=[
  {n:'Kliwir Matic 125',s:'Matic',h:300000,v:11.5,r:.245,w:1.26},
@@ -43,8 +43,8 @@ export function buatMotor(j,w){const m=MOTOR[j]||MOTOR[0],jn=['matik','bebek','k
  if(jn!=='sport'){const z={matik:.125,bebek:.115,klasik:.165,naked:.150}[jn],y={matik:.0,bebek:.0,klasik:-.05,naked:-.075}[jn];const a=new T.Mesh(bola(18,12),LAMPU);a.scale.set(jn==='klasik'?.078:.062,jn==='klasik'?.078:.042,.022);a.position.set(0,y,z);F.add(a)}
  const zt={matik:-.765,bebek:-.745,klasik:-.76,naked:-.80,sport:-.80}[jn],yt={matik:.70,bebek:.72,klasik:.70,naked:.955,sport:.955}[jn];const st=new T.Mesh(bola(14,10),STOP);st.scale.set(jn==='sport'||jn==='naked'?.05:.065,.026,.02);st.position.set(0,yt,zt);g.add(st);h.isi(kotakB(.17,.10,.008,.003),'#efefe9',{p:[0,yt-.14,zt-.02],r:[.18,0,0]});h.isi(kotakB(.05,.16,.03,.01),'#17181b',{p:[0,yt-.09,zt+.02],r:[.18,0,0]});
  if(jn==='matik'||jn==='bebek'){const s=new T.Mesh(new T.TorusGeometry(r+.02,.045,8,20,1.5).rotateZ(1.5).rotateY(-PI/2),HTm);s.position.set(0,r,zb);g.add(s)}
- h.isi(tabung(.009,.009,.26,8),'#17181b',{p:[.16,.13,-.05],r:[0,0,.62]});for(const s of[-1,1])h.isi(tabung(.014,.014,.10,10),'#17181b',{p:[s*(step[0]+.02),step[1]-.02,step[2]],r:[0,0,PI/2]});
+ const sd=new T.Mesh(tabung(.009,.009,.26,8),new T.MeshStandardMaterial({color:'#17181b',roughness:.5}));sd.position.set(.16,.13,-.05);sd.rotation.z=.62;sd.castShadow=true;g.add(sd);for(const s of[-1,1])h.isi(tabung(.014,.014,.10,10),'#17181b',{p:[s*(step[0]+.02),step[1]-.02,step[2]],r:[0,0,PI/2]});
  g.add(h.jadi(HT),l.jadi(LG));F.add(fh.jadi(HT),fl.jadi(LG));if(fc.p.length){const a=fc.jadi(cat);F.add(a)}
  const[ba,pe]=rodaM(jn,r),rd=(P,x,y,z)=>{const e=new T.Group;for(const[a,M]of[[ba,BAN],[pe,LG]]){const s=new T.Mesh(a,M);s.castShadow=a===ba;e.add(s)}e.position.set(x,y,z);P.add(e);return e},R=[rd(g,0,r,zb),rd(F,0,r-yh,zd-zh)];
- q.userData={roda:R,r,duduk:[jok,dudukZ],motor:jn,F,badan:g,step,setang};return q}
+ q.userData={roda:R,r,duduk:[jok,dudukZ],motor:jn,F,badan:g,step,setang,standar:sd};return q}
 const HTm=new T.MeshStandardMaterial({color:'#17181b',roughness:.7}),COK=new T.MeshStandardMaterial({color:'#5b3a24',roughness:.6});
