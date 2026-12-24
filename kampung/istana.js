@@ -1,7 +1,7 @@
 // Rumah kepala desa: ruang bawah menyatu tanpa sekat, dua ruang setinggi dua lantai, dinding kaca, garasi kaca, balkon senja.
 // Titik lokal sama dengan rumah.js: x ke timur, z ke arah jalan. Lantai bawah FL, lantai atas Y2.
-import {T,Tumpuk,DEKAT} from './alat.js?v=4f983ecb';
-import {bahanApi} from './vila.js?v=4f983ecb';
+import {T,Tumpuk,DEKAT} from './alat.js?v=3c088177';
+import {bahanApi} from './vila.js?v=3c088177';
 const PI=Math.PI,HT='#17191c',EMAS='#b8965a',KREM='#e9e2d4',ABU='#8f8b84',LMP='#ffe2ac';
 export const MALAMI={value:0};
 // ---- gambar bahan, semuanya bisa diulang tanpa sambungan
@@ -20,7 +20,7 @@ const CITRA={
  bulu:()=>gambar(256,(u,v)=>{const k=206+(ns(u*64,v*64,64,64)-.5)*70+(ns(u*32,v*32,32,32)-.5)*40;return[k,k,k]}),
  cat:()=>gambar(256,(u,v)=>{const k=247+(ns(u*64,v*64,64,64)-.5)*7+(fb(u,v,4)-.5)*7;return[k,k,k]})};
 // bahan menyala lembut waktu malam supaya ruangan terasa diterangi lampu
-const hangat=(m,k=.42)=>{m.onBeforeCompile=s=>{s.uniforms.uMl=MALAMI;s.fragmentShader='uniform float uMl;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*(vec3(1.,.80,.56)*uMl*${k.toFixed(2)}+vec3(.115,.075,.070)*${(k>.2?1:0).toFixed(1)}*(1.-uMl));`)};m.customProgramCacheKey=()=>'hangat'+k;return m};
+const hangat=(m,k=.42)=>{m.onBeforeCompile=s=>{s.uniforms.uMl=MALAMI;s.uniforms.uHg={value:new T.Vector2(k,k>.2?1:0)};s.fragmentShader='uniform float uMl;uniform vec2 uHg;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*(vec3(1.,.80,.56)*uMl*uHg.x+vec3(.115,.075,.070)*uHg.y*(1.-uMl));`)};m.customProgramCacheKey=()=>'hangat';return m};
 let BH;export const bahan=()=>BH||=(()=>{const C={};for(const k in CITRA)C[k]=CITRA[k]();const b=(k,o,h)=>hangat(new T.MeshStandardMaterial({vertexColors:true,map:C[k],...o}),h);return{
  marmer:[b('marmer',{roughness:.16,envMapIntensity:.55}),2.4],gelap:[b('gelap',{roughness:.2,envMapIntensity:.7}),2.6],batu:[b('batu',{roughness:.85,bumpMap:C.batu,bumpScale:1.4}),2.0],kayu:[b('kayu',{roughness:.5,envMapIntensity:.6}),1.6],lantai:[b('kayu',{roughness:.34,envMapIntensity:.6}),1.6],
  kain:[b('kain',{roughness:.95,bumpMap:C.kain,bumpScale:.6,side:T.DoubleSide}),.34],bulu:[b('bulu',{roughness:1,bumpMap:C.bulu,bumpScale:2}),.6],cat:[b('cat',{roughness:.9}),2],polos:[hangat(new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.05})),0],logam:[hangat(new T.MeshStandardMaterial({vertexColors:true,roughness:.24,metalness:.85}),.25),0],nyala:[new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}),0],
