@@ -1,7 +1,7 @@
 // Kebun sawit di semenanjung utara: pohon dewasa berbaris segitiga, jalan panen, tumpukan tandan, pos kebun, dan parit.
-import {T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=3c088177';
-import {PELEPAH,sawitTuaG} from './nyata.js?v=3c088177';
-import {diSawit} from './denah.js?v=3c088177';
+import {T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=c2d0dd68';
+import {PELEPAH,sawitTuaG} from './nyata.js?v=c2d0dd68';
+import {diSawit} from './denah.js?v=c2d0dd68';
 const PI=Math.PI,JX=-58,JZ=-62,PETAK=[-69,-42],acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
 export const LUBANG=[-73.2,-69,-64.8].flatMap(x=>[-46.2,-42,-37.8].map(z=>[x,z]));
 const jalan=(x,z,m=0)=>Math.abs(x-JX)<1.9+m&&z<-22||Math.abs(z-JZ)<1.7+m,diPetak=(x,z,m=0)=>Math.abs(x-PETAK[0])<7+m&&Math.abs(z-PETAK[1])<7+m;
