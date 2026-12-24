@@ -1,9 +1,9 @@
 // Main bareng lewat Supabase Realtime (broadcast). Tidak ada data yang disimpan di server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=c4f9a3bf';
-import {saring} from './obrolan.js?v=c4f9a3bf';
-import {AKSI} from './aksi.js?v=c4f9a3bf';
-import {sahBk,sahVp} from './kunci.js?v=c4f9a3bf';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=4f983ecb';
+import {saring} from './obrolan.js?v=4f983ecb';
+import {AKSI} from './aksi.js?v=4f983ecb';
+import {sahBk,sahVp} from './kunci.js?v=4f983ecb';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
