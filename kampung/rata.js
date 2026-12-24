@@ -1,0 +1,15 @@
+// Meratakan waktu tiap gambar di video MP4 hasil rekaman ke kelipatan tepat 1/30 detik, supaya mulus di aplikasi edit.
+// Hanya angka waktunya yang diubah di tempat, gambarnya tidak disentuh. Kalau bentuk filenya tidak dikenal, file asli dikembalikan.
+const WADAH=new Set(['moov','trak','mdia','minf','stbl','moof','traf']);
+export function ratakan(buf,fps=30){const v=new DataView(buf),nama=i=>String.fromCharCode(v.getUint8(i),v.getUint8(i+1),v.getUint8(i+2),v.getUint8(i+3)),u64=i=>v.getUint32(i)*4294967296+v.getUint32(i+4),tulis64=(i,n)=>{v.setUint32(i,Math.floor(n/4294967296));v.setUint32(i+4,n%4294967296)};
+ const pohon=(a,z)=>{const L=[];while(a+8<=z){let n=v.getUint32(a),h=8;if(n===1){n=u64(a+8);h=16}else if(n===0)n=z-a;if(n<h||a+n>z)break;const t=nama(a+4),b={t,i:a+h,z:a+n};if(WADAH.has(t))b.L=pohon(b.i,b.z);L.push(b);a+=n}return L},cari=(L,...p)=>{let q={L};for(const t of p){q=q?.L?.find(b=>b.t===t);if(!q)return null}return q};
+ const A=pohon(0,buf.byteLength),moov=cari(A,'moov');if(!moov)return false;const trak=moov.L.find(b=>{if(b.t!=='trak')return false;const h=cari(b.L,'mdia','hdlr');return h&&nama(h.i+8)==='vide'});if(!trak)return false;
+ const th=cari(trak.L,'tkhd'),mh=cari(trak.L,'mdia','mdhd'),id=v.getUint32(th.i+(v.getUint8(th.i)?20:12)),sk=v.getUint32(mh.i+(v.getUint8(mh.i)?20:12)),S=[],TF=[];if(!sk)return false;
+ // berkas biasa: tabel stts
+ const stbl=cari(trak.L,'mdia','minf','stbl'),stts=cari(stbl.L,'stts');if(cari(stbl.L,'ctts'))return false;let t=0;const nt=v.getUint32(stts.i+4),GB=[];for(let k=0;k<nt;k++){const o=stts.i+8+k*8,n=v.getUint32(o),d=v.getUint32(o+4);GB.push({o:o+4,n,m:S.length});for(let j=0;j<n;j++){S.push({t,d,g:k});t+=d}}
+ // berkas berpotongan: tiap moof punya tfdt dan trun
+ for(const mf of A.filter(b=>b.t==='moof'))for(const tr of mf.L.filter(b=>b.t==='traf')){const hd=cari(tr.L,'tfhd');if(v.getUint32(hd.i+4)!==id)continue;const f=v.getUint32(hd.i)&0xffffff;let o=hd.i+8,dd=0,od=0;if(f&1)o+=8;if(f&2)o+=4;if(f&8){dd=v.getUint32(o);od=o}const dt=cari(tr.L,'tfdt');if(dt){t=v.getUint8(dt.i)?u64(dt.i+4):v.getUint32(dt.i+4);TF.push({b:dt,m:S.length})}
+  for(const r of tr.L.filter(b=>b.t==='trun')){const g=v.getUint32(r.i)&0xffffff,n=v.getUint32(r.i+4);if(g&0x800)return false;let p=r.i+8;if(g&1)p+=4;if(g&4)p+=4;for(let k=0;k<n;k++){let d=dd,w=n===1?od:0;if(g&0x100){d=v.getUint32(p);w=p;p+=4}if(g&0x200)p+=4;if(g&0x400)p+=4;S.push({t,d,w});t+=d}}}
+ if(S.length<3)return false;const gr=n=>Math.round(n*sk/fps),a0=Math.round(S[0].t*fps/sk);let i=a0-1;for(const s of S){i=Math.max(i+1,Math.round(s.t*fps/sk));s.i=i}if(i*sk/fps-S.at(-1).t>sk*.25)return false;// terlalu banyak bergeser: suara bisa tidak pas
+ const P=[];for(let k=0;k<S.length;k++){const s=S[k],n=S[k+1]?.i??s.i+1,d=gr(n)-gr(s.i);if(s.g!==undefined){const g=GB[s.g];if(g.d===undefined)g.d=d;else if(Math.abs(g.d-d)>1)return false;continue}if(s.w)P.push([s.w,d]);else if(Math.abs(d-s.d)>1)return false}
+ for(const g of GB)if(g.d!==undefined)P.push([g.o,g.d]);for(const[o,d]of P)v.setUint32(o,d);for(const{b,m}of TF)if(S[m])v.getUint8(b.i)?tulis64(b.i+4,gr(S[m].i)):v.setUint32(b.i+4,gr(S[m].i));return true}

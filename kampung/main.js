@@ -1,32 +1,32 @@
-import {PANDANG,aturPandang,pasangPandang,RINGAN,HP,T,Tumpuk,TANAHLIAT,bola,tabung,buang,pisahBahan,samakanBahan,varian,kotakB} from './alat.js?v=90e90f86';
-import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=90e90f86';
-import {studio} from './studio.js?v=90e90f86';
-import {Rumput,U} from './nyata.js?v=90e90f86';
-import {Santap} from './santap.js?v=90e90f86';
-import {Kunci,AMAN} from './kunci.js?v=90e90f86';
-import {Bicara,lama,sebut} from './bicara.js?v=90e90f86';
-import {Lahan,TANI,BOS,MAKS,JATAH,MUATAN,URUT} from './lahan.js?v=90e90f86';
-import {Sholat} from './sholat.js?v=90e90f86';
-import {Ronda} from './ronda.js?v=90e90f86';
-import {pasangBayang} from './bayang.js?v=90e90f86';
-import {FOTODAKI,dakiT} from './daki.js?v=90e90f86';
-import {Nikah,HATI} from './nikah.js?v=90e90f86';import {Masak} from './masakan.js?v=90e90f86';import {Sinema} from './sinema.js?v=90e90f86';
-import {DAPUR} from './rumah.js?v=90e90f86';import {ARAHSR,diShowroom,JALUR,CADANGAN,PUTAR,alihkan,garisPantai,SUNGAI,HIJAU,diKios,KIOSKU,dSungai,pantai,KUNCIAN,buatRumahVila,lantaiMobil,jarakSungai,PINTU,dekatkan,pisahGanti,sinar,berumput,bukitT,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LADANG,MEJA,MOBIL,JUAL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAHAN,HALANG_CABANG,buatCabang,buatMobil,KULIT,diRuang,dalamRuang,KASIR,keDunia} from './desa.js?v=90e90f86';
-import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=90e90f86';
-import {Bunyi} from './bunyi.js?v=90e90f86';
-import {Suara} from './suara.js?v=90e90f86';
+import {PANDANG,aturPandang,pasangPandang,RINGAN,HP,T,Tumpuk,TANAHLIAT,bola,tabung,buang,pisahBahan,samakanBahan,varian,kotakB} from './alat.js?v=38a81f81';
+import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=38a81f81';
+import {studio} from './studio.js?v=38a81f81';
+import {Rumput,U} from './nyata.js?v=38a81f81';
+import {Santap} from './santap.js?v=38a81f81';
+import {Kunci,AMAN} from './kunci.js?v=38a81f81';
+import {Bicara,lama,sebut} from './bicara.js?v=38a81f81';
+import {Lahan,TANI,BOS,MAKS,JATAH,MUATAN,URUT} from './lahan.js?v=38a81f81';
+import {Sholat} from './sholat.js?v=38a81f81';
+import {Ronda} from './ronda.js?v=38a81f81';
+import {pasangBayang} from './bayang.js?v=38a81f81';
+import {FOTODAKI,dakiT} from './daki.js?v=38a81f81';
+import {Nikah,HATI} from './nikah.js?v=38a81f81';import {Masak} from './masakan.js?v=38a81f81';import {Sinema} from './sinema.js?v=38a81f81';
+import {DAPUR} from './rumah.js?v=38a81f81';import {ARAHSR,diShowroom,JALUR,CADANGAN,PUTAR,alihkan,garisPantai,SUNGAI,HIJAU,diKios,KIOSKU,dSungai,pantai,KUNCIAN,buatRumahVila,lantaiMobil,jarakSungai,PINTU,dekatkan,pisahGanti,sinar,berumput,bukitT,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LADANG,MEJA,MOBIL,JUAL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAHAN,HALANG_CABANG,buatCabang,buatMobil,KULIT,diRuang,dalamRuang,KASIR,keDunia} from './desa.js?v=38a81f81';
+import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=38a81f81';
+import {Bunyi} from './bunyi.js?v=38a81f81';
+import {Suara} from './suara.js?v=38a81f81';
 
-import {Tv} from './tv.js?v=90e90f86';
-import {buatPlang} from './plang.js?v=90e90f86';
-import {Awan} from './awan.js?v=90e90f86';
-import {Akun} from './akun.js?v=90e90f86';import{muka,formProfil,profilSaya}from'./profil.js?v=90e90f86';
-import {Alam} from './hewan.js?v=90e90f86';
-import {Obrolan} from './obrolan.js?v=90e90f86';
-import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=90e90f86';
-import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian} from './jajan.js?v=90e90f86';
-import {Kerja,GERAK} from './kerja.js?v=90e90f86';
-import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=90e90f86';
-import {Dana,PROYEK,PAPAN} from './dana.js?v=90e90f86';
+import {Tv} from './tv.js?v=38a81f81';
+import {buatPlang} from './plang.js?v=38a81f81';
+import {Awan} from './awan.js?v=38a81f81';
+import {Akun} from './akun.js?v=38a81f81';import{muka,formProfil,profilSaya}from'./profil.js?v=38a81f81';
+import {Alam} from './hewan.js?v=38a81f81';
+import {Obrolan} from './obrolan.js?v=38a81f81';
+import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=38a81f81';
+import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian} from './jajan.js?v=38a81f81';
+import {Kerja,GERAK} from './kerja.js?v=38a81f81';
+import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=38a81f81';
+import {Dana,PROYEK,PAPAN} from './dana.js?v=38a81f81';
 let KN;const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),UJI=location.search.includes('uji'),LAIN={cowo:'cewe',cewe:'cowo'};
 // ---- simpanan
 const KUNCI='kampung3d';let S={jk:'cowo',nama:{cowo:'',cewe:''},gaya:structuredClone(AWAL),uang:0,like:10,kenyang:80,hari:1,jam:.12,kerja:0,bekal:[],foto:[],pos:{},online:null,tunai:0,menara:0,rumah:{},mobil:[],parkir:null,sawit:0,salam:0,wid:'',izin:{},usaha:{},setor:0,tahap:0,mulai:false};
@@ -485,7 +485,7 @@ const MUTU=RINGAN?[[/Android/i.test(navigator.userAgent)?1.3:1.5,1024,0],[1.15,1
 const pasangMutu=n=>{mutu=n;if(!RINGAN)MUTU[0][0]=grafis==='bagus'?1.75:1.5;const b=MUTU[n][1];if(M.shadow.mapSize.x!==b){M.shadow.mapSize.set(b,b);M.shadow.map?.dispose();M.shadow.map=null}ukur()};M.shadow.mapSize.set(MUTU[mutu][1],MUTU[mutu][1]);
 let berat=0;const pilihGrafis=g=>{grafis=g;try{localStorage.setItem('kampunggrafis2',g)}catch{}berat=0;try{localStorage.removeItem('kampungmutu3')}catch{}if((g==='hemat'||g!=='bagus'&&HP)!==RINGAN){simpan();if(!UJI){kabar('Grafis diganti, game dimuat ulang…',3000);setTimeout(()=>location.reload(),900)}}pasangMutu(g==='hemat'&&RINGAN?2:g==='hemat'?1:0)},laju2={n:0,t:0,b:0,ms:0,jelek:0},jaga=(ms,f=1)=>{const q=laju2;if(ms>400)return;q.n++;q.t+=ms;q.b=Math.max(q.b,ms);if(q.t<2500)return;q.ms=q.t/q.n;q.jelek=q.b;const g=$('ukurlaju');if(g)g.textContent=tulisLaju();q.n=q.t=q.b=0;if(grafis!=='auto'||mutu>=MUTU.length-1)return;berat=q.ms*f>23&&!(q.ms>32&&q.ms<34.6&&q.jelek<45)?berat+1:0;if(berat>1){berat=0;pasangMutu(mutu+1);try{localStorage.setItem('kampungmutu3',mutu)}catch{}}},tulisLaju=()=>laju2.ms?`Kelancaran sekarang: ${Math.round(1000/laju2.ms)} gambar per detik, tersendat paling lama ${Math.round(laju2.jelek)} ms, ${RINGAN?'mode ringan':'mode bagus'} ${mutu+1}, gambar ${R.info.render.calls}, segitiga ${Math.round(R.info.render.triangles/1e3)} ribu`:'Kelancaran sedang diukur…';
 // batas gambar per detik. auto: paling cepat 60, dan 30 saat tidak ada yang digerakkan. adem: selalu 30
-const LJ={hz:60,g:16,n:'auto',ti:0,bagi(s){const m=SN.on?60:this.n==='adem'||s&&this.n==='auto'?30:this.n==='halus'?90:60;return Math.max(1,Math.ceil(Math.min(this.hz,1080/this.g)/(m+3)))}};try{LJ.n=localStorage.getItem('kampunglaju')||'auto';aturPandang(localStorage.getItem('kampungpandang')||(RINGAN?'sedang':'jauh'))}catch{}
+const LJ={hz:60,g:16,n:'auto',ti:0,bagi(s){const m=SN.rekaman?30:SN.on?60:this.n==='adem'||s&&this.n==='auto'?30:this.n==='halus'?90:60;return Math.max(1,Math.ceil(Math.min(this.hz,1080/this.g)/(m+3)))}};try{LJ.n=localStorage.getItem('kampunglaju')||'auto';aturPandang(localStorage.getItem('kampungpandang')||(RINGAN?'sedang':'jauh'))}catch{}
 for(const n of['pointerdown','pointermove','keydown','wheel'])addEventListener(n,()=>{LJ.ti=performance.now()},{passive:true,capture:true});
 const santai=t=>{if(['main','foto'].includes(mode))return t-LJ.ti>4500&&!arah.x&&!arah.y&&!naik&&!tumpang&&!jari.size&&tapak&&saya().laju<.04&&!saya().aksi&&!(saya().joget>0);return['panel','hp','obrol','sholat','tidur','layar'].includes(mode)&&t-LJ.ti>900};
 pasangPandang(K);
@@ -504,4 +504,4 @@ if(UJI)window.uji={IZ,LJ,santai,PANDANG,aturPandang,jari,suaraObj:()=>suara,klik
 else{let l=performance.now(),r=l,n=0,S1=[];const putar=t=>{requestAnimationFrame(putar);if(document.hidden){l=r=t;return}
  // kecepatan layar HP (60, 90, 120 Hz) diukur, lalu yang digambar dibatasi. Jaraknya selalu rata supaya tidak patah-patah
  const g=t-r;r=t;LJ.g+=(Math.min(g,300)-LJ.g)*.06;if(g>4&&g<60){S1.push(g);if(S1.length>=90){S1.sort((a,b)=>a-b);const z=[30,60,72,90,120,144,165].find(z=>Math.abs(S1[45]*z/1000-1)<.09);if(z)LJ.hz=z;S1=[]}}
- const k=window.lajuG=LJ.bagi(santai(t));if(++n<k)return;n=0;const ms=t-l,dt=Math.min(.05,ms/1000);l=t;maju(SN.on&&SN.lambat?dt*.42:dt);gambar();if(!SN.rekaman)jaga(ms,Math.min(1,1000/60/(k*1000/LJ.hz)))};requestAnimationFrame(putar)}
+ const k=window.lajuG=LJ.bagi(santai(t));if(++n<k)return;n=0;const ms=t-l,dt=Math.min(.05,ms/1000);l=t;maju(SN.on&&SN.lambat?dt*.42:dt);gambar();if(SN.rekaman)SN.bingkai();else jaga(ms,Math.min(1,1000/60/(k*1000/LJ.hz)))};requestAnimationFrame(putar)}
