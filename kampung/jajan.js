@@ -1,8 +1,8 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=f0785e00';
-import {Tokoh,AWAL} from './tokoh.js?v=f0785e00';
-import {halangan,tinggi,keDunia} from './desa.js?v=f0785e00';
-import {diKios,KIOS,KIOSKU} from './denah.js?v=f0785e00';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=20429775';
+import {Tokoh,AWAL} from './tokoh.js?v=20429775';
+import {halangan,tinggi,keDunia} from './desa.js?v=20429775';
+import {diKios,KIOS,KIOSKU} from './denah.js?v=20429775';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z),KK=(id,x,z)=>diKios(KIOSKU[id],x,z),RK=id=>KIOS[KIOSKU[id]][2];
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
@@ -10,7 +10,8 @@ export const PENJUAL={
  kafe:[...LK('kafe',-1.3,-4.95),-PI/2,-1,'cowo',{rambut:'rapi',baju:'kemeja',wBaju:'#22252e',celana:'chino',wCelana:'#c9a878'},1.45],
  resto:[...LK('resto',-1.3,-4.95),-PI/2,-1,'cewe',{rambut:'kuncir',baju:'kemeja',wBaju:'#d7261e',celana:'chino',wCelana:'#22252e'},1.45],
  angkringan:[...KK('angkringan',-.3,.45),RK('angkringan'),1,'cowo',{rambut:'peci',baju:'kaos',wBaju:'#ffd028',celana:'bawah',wCelana:'#7a1e35',sepatu:'sandal',wSepatu:'#8a5429'},1.72,.14],
- alun:[...KK('alun',-.3,.45),RK('alun'),1,'cowo',{rambut:'poni',baju:'kaos',wBaju:'#d7261e',celana:'pendek',wCelana:'#c9a878',sepatu:'sandal',wSepatu:'#22252e'},1.72,.14]};
+ alun:[...KK('alun',-.3,.45),RK('alun'),1,'cowo',{rambut:'poni',baju:'kaos',wBaju:'#d7261e',celana:'pendek',wCelana:'#c9a878',sepatu:'sandal',wSepatu:'#22252e'},1.72,.14],
+ loket:[39.75,98.8,-PI/2,1,'cewe',{rambut:'hijab_segiempat',wHijab:'#7d1730',baju:'kemeja',wBaju:'#39b7a5',celana:'chino',wCelana:'#22252e'},1.6,.12]};
 // ---- menu: nama, harga hati, energi. Paling banyak 10 per tempat
 export const MENU={
  warung:[['Nasi lengko',5,38],['Nasi goreng',6,46],['Ayam goreng',7,55],['Sate kambing',8,65],['Tahu aci',3,20],['Kopi hitam',2,12],['Teh poci',2,12],['Es teh',2,12],['Pisang goreng',4,30],['Puding karamel',3,18]],
@@ -99,6 +100,6 @@ export class Jajan{
  bilang(j,t){this.kata(t);this.u=t?{j,t:9}:null}
  kata(t){const e=this.l.firstChild;e.textContent=t;e.hidden=!t}
  // dipanggil setelah semua tokoh bergerak
- gerak(dt,wkt,p,kam){for(const j in PENJUAL){const[x,z,r]=PENJUAL[j],d=Math.hypot(p.x-x,p.z-z);if(d>30){if(this.P[j])this.P[j].root.visible=false;if(this.X[j])this.X[j].visible=false;continue}if(!this.X[j]&&!this.baru){this.baru=1;setTimeout(()=>{this.pajang(j);this.baru=0},60)}else if(this.X[j])this.X[j].visible=true;const o=this.penjual(j);o.root.visible=true;o.jarak(Math.hypot(kam.x-x,kam.z-z));let ar=r;if(o.masak!==undefined)ar=o.masak;else if(o.aksi)ar=o.root.rotation.y;else if(d<4)ar=r+Math.max(-1.1,Math.min(1.1,Math.atan2(Math.sin(Math.atan2(p.x-x,p.z-z)-r),Math.cos(Math.atan2(p.x-x,p.z-z)-r))));o.root.rotation.y+=(ar-o.root.rotation.y)*Math.min(1,dt*5);o.gerak(dt,0,wkt+x)}
+ gerak(dt,wkt,p,kam){for(const j in PENJUAL){const[x,z,r]=PENJUAL[j],d=Math.hypot(p.x-x,p.z-z);if(d>30){if(this.P[j])this.P[j].root.visible=false;if(this.X[j])this.X[j].visible=false;continue}if(!this.X[j]&&!this.baru&&PAPAN[j]){this.baru=1;setTimeout(()=>{this.pajang(j);this.baru=0},60)}else if(this.X[j])this.X[j].visible=true;const o=this.penjual(j);o.root.visible=true;o.jarak(Math.hypot(kam.x-x,kam.z-z));let ar=r;if(o.masak!==undefined)ar=o.masak;else if(o.aksi)ar=o.root.rotation.y;else if(d<4)ar=r+Math.max(-1.1,Math.min(1.1,Math.atan2(Math.sin(Math.atan2(p.x-x,p.z-z)-r),Math.cos(Math.atan2(p.x-x,p.z-z)-r))));o.root.rotation.y+=(ar-o.root.rotation.y)*Math.min(1,dt*5);o.gerak(dt,0,wkt+x)}
   if(this.u&&(this.u.t-=dt)>0)this.taruh(this.l,this.P[this.u.j].root.position,2.02);else if(this.u||!this.l.firstChild.textContent){this.u=null;this.l.style.display='none'}}
 }
