@@ -1,7 +1,7 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=b386e6c5';
-import {Tokoh,AWAL} from './tokoh.js?v=b386e6c5';
-import {halangan,tinggi,keDunia} from './desa.js?v=b386e6c5';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=6a8db654';
+import {Tokoh,AWAL} from './tokoh.js?v=6a8db654';
+import {halangan,tinggi,keDunia} from './desa.js?v=6a8db654';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z);
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
@@ -9,14 +9,13 @@ export const PENJUAL={
  kafe:[...LK('kafe',-1.3,-4.95),-PI/2,-1,'cowo',{rambut:'rapi',baju:'kemeja',wBaju:'#22252e',celana:'chino',wCelana:'#c9a878'},1.45],
  resto:[...LK('resto',-1.3,-4.95),-PI/2,-1,'cewe',{rambut:'kuncir',baju:'kemeja',wBaju:'#d7261e',celana:'chino',wCelana:'#22252e'},1.45],
  angkringan:[48,-11.4,0,1,'cowo',{rambut:'peci',baju:'kaos',wBaju:'#ffd028',celana:'bawah',wCelana:'#7a1e35',sepatu:'sandal',wSepatu:'#8a5429'},1.66],
- alun:[-10.6,8.8,0,1,'cowo',{rambut:'poni',baju:'kaos',wBaju:'#d7261e',celana:'pendek',wCelana:'#c9a878',sepatu:'sandal',wSepatu:'#22252e'},1.66],
- bioskop:[28.05,-24.2,0,1,'cewe',{rambut:'bob',baju:'kaos',wBaju:'#d7261e',celana:'panjang',wCelana:'#22252e'},1.66]};
+ alun:[-10.6,8.8,0,1,'cowo',{rambut:'poni',baju:'kaos',wBaju:'#d7261e',celana:'pendek',wCelana:'#c9a878',sepatu:'sandal',wSepatu:'#22252e'},1.66]};
 // ---- menu: nama, harga hati, energi. Paling banyak 10 per tempat
 export const MENU={
  warung:[['Nasi lengko',5,38],['Nasi goreng',6,46],['Ayam goreng',7,55],['Sate kambing',8,65],['Tahu aci',3,20],['Kopi hitam',2,12],['Teh poci',2,12],['Es teh',2,12],['Pisang goreng',4,30],['Puding karamel',3,18]],
  kafe:[['Spageti',7,55],['Roti bakar',4,28],['Espresso',2,12],['Cappuccino',3,16],['Es kopi susu',3,14],['Es matcha latte',4,18],['Es cokelat',4,18],['Teh tarik',3,15],['Kue cokelat',5,34],['Es krim',4,24]],
  resto:[['Nasi goreng',6,46],['Mi goreng',5,42],['Spageti',7,55],['Ayam goreng',7,55],['Sate kambing',8,65],['Sauto Tegal',6,48],['Kopi hitam',2,12],['Es jeruk',3,14],['Es campur',5,30],['Puding karamel',3,18]],
- bioskop:[['Popcorn',3,18],['Sosis bakar',4,28],['Es teh',2,12],['Es cokelat',4,18],['Es krim',4,24]],
+
  alun:[['Bakso',5,40],['Mendoan',3,22],['Es dawet',3,16],['Es jeruk',3,14],['Es campur',5,30],['Klepon',3,18]],
  angkringan:[['Nasi kucing',3,22],['Mi goreng',5,42],['Sate usus',2,14],['Sate telur puyuh',3,20],['Gorengan',2,15],['Kopi hitam',2,12],['Teh poci',2,12],['Wedang jahe',3,16],['Klepon',3,18],['Pisang goreng',4,30]]};
 const KOPI=['Kopi hitam','Espresso','Cappuccino','Es kopi susu'],NONKOPI=['Teh poci','Es teh','Teh tarik','Es matcha latte','Es cokelat','Es jeruk','Es dawet','Wedang jahe'],MANIS=['Kue cokelat','Es krim','Es campur','Puding karamel','Klepon','Pisang goreng'];
@@ -79,7 +78,7 @@ export const fotoMenu=(R,n)=>{if(FOTO.has(n))return FOTO.get(n);if(!RT){RT=new T
 // ---- urutan waktu dalam detik
 const A=new T.Vector3;export const pasanganTangan=(o,s,v)=>{o.b['lenganB'+s].getWorldPosition(A);o.b['tangan'+s].getWorldPosition(v);return v.add(A.subVectors(v,A).normalize().multiplyScalar(.085))};
 // papan menu bergambar: x, y, z, arah, lebar. Etalase: contoh sajian yang dipajang
-const PAPAN={kafe:[...LK('kafe',-1.3,-6.5),2.4,-PI/2,4.3],resto:[...LK('resto',-1.3,-6.5),2.4,-PI/2,4.3],angkringan:[45,-9.8,1.25,.5,1.7],alun:[-13.1,9.9,1.25,.35,1.5],warung:[47.1,5.8,1.25,PI+.3,1.5],bioskop:[25.7,-22.9,1.2,.3,1.4]};
+const PAPAN={kafe:[...LK('kafe',-1.3,-6.5),2.4,-PI/2,4.3],resto:[...LK('resto',-1.3,-6.5),2.4,-PI/2,4.3],angkringan:[45,-9.8,1.25,.5,1.7],alun:[-13.1,9.9,1.25,.35,1.5],warung:[47.1,5.8,1.25,PI+.3,1.5]};
 const rak=(id,L,y=.94,z=-4.7)=>L.map((n,i)=>[n,...LK(id,1.95+i%3*.6,z+(i>2?-.2:.14)),y,-PI/2]);
 const PAJANG={kafe:rak('kafe',['Kue cokelat','Es krim','Roti bakar']),resto:rak('resto',['Puding karamel','Nasi goreng','Ayam goreng']),angkringan:['Nasi kucing','Sate usus','Sate telur puyuh','Gorengan','Klepon'].map((n,i)=>[n,48+[.78,1.12,1.46,1.8,-.95][i],-10.6+(i%2?-.12:.14),1.07,.3]),alun:[['Mendoan',-10.05,9.75,1.07,0],['Klepon',-9.75,9.5,1.07,0]]};
 const papanMenu=(R,j)=>{const M=MENU[j],lebar=j==='kafe'||j==='resto',kol=lebar?5:2,br=Math.ceil(M.length/kol),W=lebar?1280:640,sel=lebar?W/kol-12:W/kol-16,ti=lebar?212:M.length>6?164:200,H=100+br*(ti+10)+14,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#2b1c14';x.fillRect(0,0,W,H);x.strokeStyle='#c98a4f';x.lineWidth=14;x.strokeRect(7,7,W-14,H-14);x.fillStyle='#ffe08a';x.textAlign='center';x.textBaseline='middle';x.font='64px Anton, Impact, sans-serif';x.fillText('MENU',W/2,60);

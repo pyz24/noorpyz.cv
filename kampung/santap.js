@@ -1,10 +1,10 @@
 // Adegan makan: dimasak, dihidangkan di meja, dimakan sambil duduk, atau dibungkus.
-import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=b386e6c5';
-import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=b386e6c5';
-import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=b386e6c5';
+import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=6a8db654';
+import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=6a8db654';
+import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=6a8db654';
 const PI=Math.PI,MASAK=3.6,SERAH=2.2,MULAI=.7,SUAP=1.15,N=4,HABIS=MULAI+SUAP*N,B=new T.Vector3,C=new T.Vector3;
 // tinggi kompor atau meja tempat memasak di tiap penjual
-const TM={kafe:1.07,resto:1.12,warung:1.6,angkringan:1.09,alun:1.09,bioskop:1.12};
+const TM={kafe:1.07,resto:1.12,warung:1.6,angkringan:1.09,alun:1.09};
 const buat=(f,b=KILAP)=>{const t=new Tumpuk;f(t);return t.jadi(b)};
 const UAP=new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.16,depthWrite:false}),API=new T.MeshBasicMaterial({color:'#ff8a2a',transparent:true,opacity:.75,depthWrite:false,blending:T.AdditiveBlending});
 const wajan=()=>buat(t=>{t.isi(putar([[.0,.0],[.07,.004],[.13,.035],[.165,.085],[.172,.085],[.135,.028],[.07,-.006],[.0,-.01]],28),'#22252b',{p:[0,.02,0]});t.isi(tabung(.012,.014,.24,8),'#3a2a1e',{p:[0,.1,-.28],r:[PI/2-.15,0,0]})}),teko=()=>buat(t=>{t.isi(tabung(.05,.062,.13,20),'#c9ced6');t.isi(tabung(.052,.05,.012,20),'#8f98a8',{p:[0,.07,0]});t.isi(tabung(.007,.013,.09,8),'#c9ced6',{p:[0,.03,.085],r:[1,0,0]});t.isi(donat(.042,.007,PI),'#22252b',{p:[0,.0,-.055],r:[0,PI/2,PI/2]})}),
