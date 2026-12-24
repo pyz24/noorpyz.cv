@@ -1,19 +1,20 @@
-// Lahan tani: seluruh petak padi, jagung, bunga, kol, dan sawit ditanam, dirawat, lalu dipanen. Mandor memberi kerja, buruh tani ikut menggarap.
-import {T,RINGAN} from './alat.js?v=6dcaa85e';
-import {Tokoh} from './tokoh.js?v=6dcaa85e';
-import {suaraNama} from './bicara.js?v=6dcaa85e';
-import {Kerja} from './kerja.js?v=6dcaa85e';
-import {rumputG,padiG,jagungG,bungaG,TUMBUHAN} from './nyata.js?v=6dcaa85e';
-import {LADANG,KEBUNBUNGA,PUTAR} from './denah.js?v=6dcaa85e';
-import {bukitT,tabrak} from './desa.js?v=6dcaa85e';
+// Lahan tani bersama: keadaan tiap petak sama di semua pemain. Tiap petak berputar: ditanam, dirawat, dipanen, lalu hasilnya diangkut ke mandor.
+// Pekerjaannya dibagi per bagian. Mandor memberi lowongan, dan buruh tani mengisi bagian yang belum ada orangnya.
+import {T,RINGAN,Tumpuk,TANAHLIAT,bola,tabung,donat,kotakB,putar as pusing} from './alat.js?v=884a28e4';
+import {Tokoh} from './tokoh.js?v=884a28e4';
+import {suaraNama} from './bicara.js?v=884a28e4';
+import {Kerja} from './kerja.js?v=884a28e4';
+import {rumputG,padiG,jagungG,bungaG,TUMBUHAN} from './nyata.js?v=884a28e4';
+import {LADANG,KEBUNBUNGA,PUTAR} from './denah.js?v=884a28e4';
+import {bukitT,tabrak} from './desa.js?v=884a28e4';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(4411),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},pilih=L=>L[Math.floor(Math.random()*L.length)];
 // tiap tahap: [nama kerja, gerakan, yang dilakukan, suara mandor]
 export const TANI={
- sawah:{n:'Sawah',b:'padi',T:[['Tanam padi','tanam','Tancapkan bibit padi di semua petak.','hari ini kita tandur, semua petak ya'],['Pupuk padi','pupuk','Tebar pupuk di semua petak. Setelah itu padinya menguning.','padinya perlu dipupuk, semua petak ya'],['Panen padi','padi','Sabit padi di semua petak.','padinya sudah kuning, ayo dipanen semua']]},
- jagung:{n:'Kebun jagung',b:'jagung',T:[['Tanam jagung','tanam','Tanam bibit jagung di semua bedengan.','lahannya kosong, ayo tanam jagung sampai belakang'],['Siram jagung','siram','Siram semua bedengan. Setelah itu jagungnya tinggi.','jagungnya haus, tolong siram semua'],['Panen jagung','padi','Petik jagung di semua bedengan.','jagungnya sudah tua, ayo dipetik semua']]},
- bunga:{n:'Kebun bunga',b:'bunga',T:[['Tanam bunga','tanam','Tanam bibit bunga di semua bedengan.','kita tanam bunga di semua bedengan ya'],['Siram bunga','siram','Siram semua bedengan. Setelah itu bunganya mekar.','bunganya perlu disiram semua'],['Petik bunga','padi','Petik bunga di semua bedengan.','bunganya sudah mekar, ayo dipetik']]},
- sayur:{n:'Kebun kol',b:'kol',T:[['Tanam kol','tanam','Naik ke bukit dan tanam bibit kol di semua undakan kol.','undakannya kosong, ayo tanam kol'],['Siram kol','siram','Siram semua kol. Setelah itu kolnya besar.','kolnya perlu disiram semua'],['Panen kol','kol','Potong kol di semua undakan kol.','kolnya sudah besar, ayo dipanen semua']]},
- sawit:{n:'Kebun sawit',b:'sawit',T:[['Tanam sawit','tanam','Tanam bibit sawit di semua blok.','lahannya kosong, kita tanam bibit di semua blok'],['Siram sawit','siram','Siram bibit di semua blok. Setelah itu sawitnya besar.','bibitnya perlu disiram, semua blok ya'],['Panen sawit','panen','Potong tandan pakai egrek di semua blok. Hasilnya masuk Dana Desa.','sawitnya sudah merah, ayo panen semua blok']]}};
+ sawah:{n:'Sawah',b:'padi',T:[['Tanam padi','tanam','Tancapkan bibit di petak yang kosong.','hari ini kita tandur, semua petak ya'],['Pupuk padi','pupuk','Tebar pupuk di petak yang baru ditanam. Setelah itu padinya menguning.','padinya perlu dipupuk, semua petak ya'],['Panen padi','padi','Sabit padi yang sudah kuning.','padinya sudah kuning, ayo dipanen semua'],['Angkut padi','muat','Muat hasil panen ke gerobak, dorong ke mandor, lalu serahkan.','hasil panennya tolong didorong ke sini']]},
+ jagung:{n:'Kebun jagung',b:'jagung',T:[['Tanam jagung','tanam','Tanam bibit di bedengan yang kosong.','lahannya kosong, ayo tanam jagung sampai belakang'],['Siram jagung','siram','Siram bibitnya. Setelah itu jagungnya tinggi.','jagungnya haus, tolong siram semua'],['Panen jagung','padi','Petik jagung yang sudah tua.','jagungnya sudah tua, ayo dipetik semua'],['Angkut jagung','muat','Muat hasil panen ke gerobak, dorong ke mandor, lalu serahkan.','hasil panennya tolong didorong ke sini']]},
+ bunga:{n:'Kebun bunga',b:'bunga',T:[['Tanam bunga','tanam','Tanam bibit di bedengan yang kosong.','kita tanam bunga di semua bedengan ya'],['Siram bunga','siram','Siram bibitnya. Setelah itu bunganya mekar.','bunganya perlu disiram semua'],['Petik bunga','padi','Petik bunga yang sudah mekar.','bunganya sudah mekar, ayo dipetik'],['Angkut bunga','muat','Muat hasil panen ke gerobak, dorong ke mandor, lalu serahkan.','hasil panennya tolong didorong ke sini']]},
+ sayur:{n:'Kebun kol',b:'kol',T:[['Tanam kol','tanam','Naik ke bukit dan tanam bibit di undakan yang kosong.','undakannya kosong, ayo tanam kol'],['Siram kol','siram','Siram bibitnya. Setelah itu kolnya besar.','kolnya perlu disiram semua'],['Panen kol','kol','Potong kol yang sudah besar.','kolnya sudah besar, ayo dipanen semua'],['Angkut kol','muat','Muat hasil panen ke gerobak, dorong ke mandor, lalu serahkan.','hasil panennya tolong didorong ke sini']]},
+ sawit:{n:'Kebun sawit',b:'sawit',T:[['Tanam sawit','tanam','Tanam bibit di blok yang kosong.','lahannya kosong, kita tanam bibit di semua blok'],['Siram sawit','siram','Siram bibitnya. Setelah itu sawitnya besar.','bibitnya perlu disiram, semua blok ya'],['Panen sawit','panen','Potong tandan matang pakai egrek.','sawitnya sudah merah, ayo panen semua blok'],['Angkut sawit','muat','Muat hasil panen ke gerobak, dorong ke mandor, lalu serahkan.','hasil panennya tolong didorong ke sini']]}};
 const cp={celana:'bawah',sepatu:'sandal',wSepatu:'#8a5429'},ck={celana:'pendek',wCelana:'#6b7a4a',sepatu:'sandal',wSepatu:'#22252e'},
  co=(k,b,w,o)=>['cowo',{kulit:k,rambut:'cepak',baju:b,wBaju:w,...o}],ce=(b,w,h,wc)=>['cewe',{rambut:'hijab_segiempat',wHijab:h,baju:b,wBaju:w,...(b==='gamis'?{}:{celana:'bawah',wCelana:wc}),sepatu:'sandal',wSepatu:'#22252e'}];
 const ORANG={
@@ -24,10 +25,11 @@ const ORANG={
  sawit:[['Pak Bejo',[-146.3,-115.6],co('#9a6440','kemeja','#39b7a5',{celana:'chino',wCelana:'#22252e',sepatu:'bot',wSepatu:'#22252e'})],['Bang Ucok',co('#6d4329','kaos','#d7261e',{celana:'panjang',wCelana:'#2b3552',sepatu:'bot',wSepatu:'#22252e'})],['Mas Paijo',co('#9a6440','kemeja','#ffd028',{celana:'panjang',wCelana:'#22252e',sepatu:'bot',wSepatu:'#22252e'})]]};
 export const BOS=Object.fromEntries(Object.entries(ORANG).map(([j,L])=>[j,{n:L[0][0],p:L[0][1]}]));
 let CP;const caping=o=>{CP??=[new T.ConeGeometry(.27,.17,18,1,true),new T.MeshStandardMaterial({color:'#d9b778',roughness:.9,side:T.DoubleSide})];const m=new T.Mesh(...CP);m.position.set(0,.235,-.005);m.rotation.x=.05;m.castShadow=true;o.b.kepala.add(m)};
-export const JATAH=3;// paling banyak petak yang dibantu tiap buruh
+export const MAKS=10,JATAH=4,MUATAN=2,URUT=Object.keys(TANI);// paling banyak orang per bagian, petak untuk upah penuh, isi gerobak
+const AWAL=[2,2,1,0,2,3],KS='kampunglahan';
 export class Lahan{
  // k: {S, simpan, label, kebun, kol, misi()}
- constructor(D,k){Object.assign(this,{D,k,F:{},NG:[],PN:null});const S=k.S().lahan??={};
+ constructor(D,k){Object.assign(this,{D,k,F:{},NG:[],PN:null});delete k.S().lahan;let S0={};try{S0=JSON.parse(localStorage.getItem(KS)||'{}')||{}}catch{}this.V={};this.kru=new Map;
   const petak=(L,s,r)=>L.map(([x,z,w,h])=>{const P=[];for(let u=-w/2+.55;u<w/2-.3;u+=s)for(let v=-h/2+.5;v<h/2-.3;v+=r)P.push([x+u+(acak()-.5)*.14,z+v+(acak()-.5)*.14,.86+acak()*.28,acak()*6]);return{P,c:[x,z]}});
   const bagi=(x0,z0,x1,z1,a,b,tp=0)=>{const w=(x1-x0)/a,h=(z1-z0)/b,L=[];for(let j=0;j<b;j++)for(let i=0;i<a;i++)L.push([x0+w*(i+.5),z0+h*(j+.5),w-tp,h-tp]);return L},rg=RINGAN?1.28:1;
   this.buat('sawah',petak(LADANG.slice(0,2).flatMap(q=>bagi(...q,3,2,.6)),.52*rg,.6*rg),[rumputG,1.55],[padiG,rg>1?1.14:1]);
@@ -35,41 +37,63 @@ export class Lahan{
   this.buat('bunga',petak(bagi(...KEBUNBUNGA,4,3,.9),.56*rg,.62*rg),null,[bungaG,1.12],(k,c)=>c.setRGB(...[[1.05,1,1],[1.2,.86,.9],[.95,.92,1.25],[1.2,1.12,.8]][(k+Math.floor(k/4))%4]));
   {const{m,L}=k.kol,[cx,cz]=PUTAR.bukit,W=L.map(([x,y,z,s,r],i)=>({i,x:cx-x,z:cz-z,s,r,y,a:Math.atan2(cx-x+46.5,cz-z-80)})).sort((a,b)=>a.a-b.a),n=10,C=Array.from({length:n},(_,k)=>{const q=W.slice(Math.floor(k/n*W.length),Math.floor((k+1)/n*W.length));return{P:q.map(v=>[v.x,v.z,v.s,v.r,v.i,v.y,L[v.i][0],L[v.i][2]]),c:null}});for(const c of C){const y=Math.min(...c.P.map(p=>p[5])),R=c.P.filter(p=>p[5]<y+.2),q=R[Math.floor(R.length/2)];c.c=[q[0],q[1]]}this.F.sayur={C,kol:m}}
   {const f=k.kebun,A=f.pohon.map(([x,z],i)=>[x,z,1,0,i]).sort((a,b)=>b[1]-a[1]),C=[];for(let j=0;j<3;j++){const b=A.slice(Math.floor(j/3*A.length),Math.floor((j+1)/3*A.length)).sort((p,q)=>p[0]-q[0]);for(let i=0;i<4;i++){const P=b.slice(Math.floor(i/4*b.length),Math.floor((i+1)/4*b.length)),mx=P.reduce((a,p)=>a+p[0],0)/P.length,mz=P.reduce((a,p)=>a+p[1],0)/P.length,q=[...P].sort((a,b)=>Math.hypot(a[0]-mx,a[1]-mz)-Math.hypot(b[0]-mx,b[1]-mz))[0];C.push({P,c:[q[0],q[1]]})}}this.F.sawit={C,kebun:f}}
-  for(const j in this.F){const F=this.F[j];F.j=j;F.n=F.C.length;const s=S[j];if(!s||!(s.s>=0&&s.s<3)||!Number.isInteger(s.ok))S[j]={s:2,ok:0};F.t=F.C.reduce((a,c)=>[a[0]+c.c[0]/F.n,a[1]+c.c[1]/F.n],[0,0]);F.R=Math.max(...F.C.map(c=>Math.hypot(c.c[0]-F.t[0],c.c[1]-F.t[1])));F.C.forEach((c,k)=>{c.k=k;c.v=this.arah(F,k);this.tulis(F,c)});this.segar(F)}}
+  for(const j in this.F){const F=this.F[j];F.j=j;F.n=F.C.length;this.V[j]=F.C.map((_,k)=>{const v=S0[j]?.[k];return Number.isInteger(v)&&v>=0?v:AWAL[k%6]});F.hasil=this.buatHasil(j,F);F.t=F.C.reduce((a,c)=>[a[0]+c.c[0]/F.n,a[1]+c.c[1]/F.n],[0,0]);F.R=Math.max(...F.C.map(c=>Math.hypot(c.c[0]-F.t[0],c.c[1]-F.t[1])));F.C.forEach((c,k)=>{c.k=k;c.v=this.arah(F,k);this.tulis(F,c)});this.segar(F)}}
  buat(j,C,muda,tua,warna){const n=C.reduce((a,c)=>a+c.P.length,0),B=([g,e])=>{const m=new T.InstancedMesh(g(),TUMBUHAN,n);m.receiveShadow=true;m.userData.e=e;this.D.add(m);return m},F=this.F[j]={C,tua:B(tua),muda:muda&&B(muda)};let i=0;const w=new T.Color;C.forEach((c,k)=>c.P.forEach(p=>{p[4]=i;if(warna){warna(k,w);F.tua.setColorAt(i,w)}i++}));
   const b=new T.Box3;for(const c of C)for(const p of c.P)b.expandByPoint(V.set(p[0],1,p[1]));for(const m of[F.tua,F.muda])if(m){m.boundingSphere=b.getBoundingSphere(new T.Sphere);m.boundingSphere.radius+=1.5}}
- st(j){return this.k.S().lahan[j]}
- sudah(j,k){return!!(this.st(j).ok>>k&1)}
+ // tahap petak: 0 kosong, 1 bibit, 2 siap panen, 3 hasilnya menunggu diangkut
+ tahap(j,k){return this.V[j][k]%4}
+ sisa(j,r){return this.V[j].filter(v=>v%4===r).length}
+ orang(j,r){let n=0;for(const[id,q]of this.kru)if(Date.now()-q.t>50000)this.kru.delete(id);else if(q.j===j&&q.r===r)n++;const m=this.k.misi();return n+(m?.j===j&&m.r===r?1:0)}
+ nama(j,r){const L=[...this.kru.values()].filter(q=>q.j===j&&q.r===r).map(q=>q.n);return L}
+ simpan(){clearTimeout(this.ts);this.ts=setTimeout(()=>{try{localStorage.setItem(KS,JSON.stringify(this.V))}catch{}},400)}
  // tinggi tanaman yang dituju: 0 kosong, .35 bibit, .7 muda, 1 siap panen
- arah(F,k){const s=this.st(F.j),o=s.ok>>k&1;return s.s===0?o?.35:0:s.s===1?o?.7:.35:o?(F.kebun?.94:0):1}
+ arah(F,k){const s=this.tahap(F.j,k);return s===0?0:s===1?.35:s===2?1:F.kebun?.94:0}
  tulis(F,c){const v=c.v;if(F.kebun){const f=F.kebun;for(const p of c.P){f.tua[p[4]]=v>.7?hal(.62,1,v):0;f.muda[p[4]]=v>.7?0:v/.7}f.segar();return}
   if(F.kol){for(const p of c.P){const s=Math.max(.0001,p[2]*v);F.kol.setMatrixAt(p[4],M.compose(V.set(p[6],p[5],p[7]),Q.setFromAxisAngle(U,p[3]),K.set(s,s,s)))}return}
   const t=F.muda?hal(.66,1,v):v,m=F.muda?(v<.7?v/.7:1-hal(.85,1,v)):0;for(const[q,e]of[[F.tua,t],[F.muda,m]])if(q)for(const p of c.P){const s=Math.max(.0001,p[2]*e*q.userData.e);q.setMatrixAt(p[4],M.compose(V.set(p[0],F.dasar||0,p[1]),Q.setFromAxisAngle(U,p[3]),K.set(s,s,s)))}}
  segar(F){for(const q of[F.tua,F.muda,F.kol])if(q)q.instanceMatrix.needsUpdate=true}
- // petak k selesai digarap. Kembali true kalau semua petak sudah
- jadi(j,k){const s=this.st(j);s.ok|=1<<k;return s.ok===(1<<this.F[j].n)-1}
- maju(j){const s=this.st(j);s.s=(s.s+1)%3;s.ok=0;this.k.simpan()}
+ // satu petak selesai digarap di bagian r. Kembali false kalau sudah didahului orang lain
+ garap(j,k,r){const v=this.V[j][k];if(v%4!==r)return false;this.V[j][k]=v+1;this.simpan();this.k.siar({t:'ld',j,k,v:v+1});return true}
+ // kabar dari pemain lain: angka petak hanya bisa naik, jadi yang paling baru selalu menang
+ naik(j,k,v){const L=this.V[j];if(!L||!Number.isInteger(k)||k<0||k>=L.length||!Number.isInteger(v)||v<=L[k]||v-L[k]>1e5)return false;L[k]=v;return true}
+ terima(id,n,d){if(d.t==='ld'){if(this.naik(d.j,d.k,d.v))this.simpan();return}
+  if(d.t==='lk'){if(!TANI[d.j])this.kru.delete(id);else if(Number.isInteger(d.r)&&d.r>=0&&d.r<4){if(this.kru.size<400||this.kru.has(id))this.kru.set(id,{j:d.j,r:d.r,a:!!d.a,n,t:Date.now()})}return}
+  if(d.t==='la'&&d.v&&typeof d.v==='object'){let kurang=false,ubah=false;for(const j of URUT){const L=d.v[j];if(!Array.isArray(L))continue;this.V[j].forEach((v,k)=>{if(this.naik(j,k,L[k]))ubah=true;else if(!(L[k]>=v))kurang=true})}if(ubah)this.simpan();clearTimeout(this.tb);if(kurang)this.tb=setTimeout(()=>this.k.siar({t:'la',v:this.V}),300+Math.random()*2200);if(d.q)setTimeout(()=>this.lapor(),300+Math.random()*1500)}}
+ minta(){this.k.siar({t:'la',v:this.V,q:1})}
+ // daftar kerja: disiarkan supaya mandor di semua HP tahu bagian mana yang sudah terisi
+ lapor(){const m=this.k.misi(),j=m&&TANI[m.j]?m.j:'';if(!j&&!this.lp)return;this.lp=j;this.tl=0;this.k.siar(j?{t:'lk',j,r:m.r,a:this.ada?1:0}:{t:'lk',j:''})}
+ // satu pemain saja yang menggerakkan hasil kerja buruh tani, yaitu nomor terkecil di lahan itu
+ tuan(j){const m=this.k.misi();if(m?.j!==j||!this.ada)return false;const a=this.k.id();for(const[id,q]of this.kru)if(q.j===j&&q.a&&Date.now()-q.t<50000&&id<a)return false;return true}
+ // tumpukan hasil panen di petak
+ buatHasil(j,F){const m=new T.InstancedMesh(hasilG(j),TANAHLIAT,F.n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;this.D.add(m);return m}
+ susunHasil(F){F.C.forEach((c,k)=>{const s=this.tahap(F.j,k)===3?1:.0001,[x,z]=c.c,d=F.kebun?1.5:0;F.hasil.setMatrixAt(k,M.compose(V.set(x+d,bukitT(x+d,z)+.02,z),Q.setFromAxisAngle(U,k*1.3),K.set(s,s,s)))});F.hasil.instanceMatrix.needsUpdate=true}
+ titikHasil(j,k){const F=this.F[j],[x,z]=F.C[k].c;return[x+(F.kebun?1.5:0),z]}
  // tanaman terdekat di petak k
  tanaman(j,k,p){let b=null;for(const q of this.F[j].C[k].P){const d=Math.hypot(q[0]-p.x,q[1]-p.z);if(!b||d<b[0])b=[d,q]}return b}
  // petak yang belum digarap di dekat pemain: [jarak, nomor, [x, z]]
- dekat(j,p){const F=this.F[j],r=F.kebun?2.9:1.5;let b=null;F.C.forEach((c,k)=>{if(this.sudah(j,k)||Math.hypot(c.c[0]-p.x,c.c[1]-p.z)>14)return;const[d,q]=this.tanaman(j,k,p);if(d<r&&(!b||d<b[0]))b=[d,k,[q[0],q[1]]]});return b}
- daftar(j){return this.F[j].C.map((c,k)=>({0:'petak',1:c.c,k,get ok(){return 0}}))}
+ dekat(j,r,p){const F=this.F[j],l=F.kebun?2.9:1.5;let b=null;F.C.forEach((c,k)=>{if(this.tahap(j,k)!==r||Math.hypot(c.c[0]-p.x,c.c[1]-p.z)>14)return;if(r===3){const q=this.titikHasil(j,k),d=Math.hypot(q[0]-p.x,q[1]-p.z);if(d<2.5&&(!b||d<b[0]))b=[d,k,q];return}const[d,q]=this.tanaman(j,k,p);if(d<l&&(!b||d<b[0]))b=[d,k,[q[0],q[1]]]});return b}
+ tuju(j,r){return this.F[j].C.filter(c=>this.tahap(j,c.k)===r).map(c=>r===3?this.titikHasil(j,c.k):c.c)}
+ // gerobak dorong. isi 0 sampai 2 petak
+ gerobak(j){const g=new T.Group,b=GR0??=(t=>{t.isi(kotakB(.62,.05,.82,.02),'#2f7f5a',{p:[0,.42,.02]});for(const s of[-1,1]){t.isi(kotakB(.04,.30,.90,.015),'#2f7f5a',{p:[s*.35,.57,.02],r:[0,0,-s*.22]});t.isi(kotakB(.045,.045,1.55,.012),'#8a5a34',{p:[s*.25,.385,-.28],r:[-.16,0,0]});t.isi(tabung(.024,.024,.17,10),'#22252b',{p:[s*.25,.515,-1.02],r:[PI/2-.16,0,0]});t.isi(kotakB(.04,.38,.04,.01),'#3a3f47',{p:[s*.25,.20,-.42],r:[.14,0,0]})}for(const s of[-1,1])t.isi(kotakB(.66,.28,.04,.015),'#2f7f5a',{p:[0,.56,.02+s*.44],r:[s*.26,0,0]});return t.jadi(TANAHLIAT).geometry})(new Tumpuk),R=GR1??=(t=>{t.isi(donat(.17,.045),'#191b1f',{r:[0,PI/2,0]});t.isi(tabung(.05,.05,.10,14),'#c4c9d0',{r:[0,0,PI/2]});for(let i=0;i<5;i++)t.isi(kotakB(.02,.30,.02,.004),'#c4c9d0',{r:[i*PI/5,0,0]});return t.jadi(TANAHLIAT).geometry})(new Tumpuk);const a=new T.Mesh(b,TANAHLIAT),r=new T.Mesh(R,TANAHLIAT);a.castShadow=r.castShadow=true;r.position.set(0,.215,.56);g.add(a,r);const isi=[0,1].map(i=>{const m=new T.Mesh(this.F[j].hasil.geometry,TANAHLIAT);m.scale.setScalar(.62);m.position.set((i?1:-1)*.12,.46+i*.10,i?-.16:.20);m.rotation.y=i*2;m.castShadow=true;g.add(m);return m});g.userData={r,isi,j};this.D.add(g);return g}
+ // o: tokoh yang mendorong, w: tempat menyimpan gerobaknya
+ dorong(w,o,j,isi,on,dt,diam){if(!on){if(w.gr)w.gr.visible=false;if(o.pose===poseDorong)o.pose=null;return}if(!w.gr||w.gr.userData.j!==j){if(w.gr)this.D.remove(w.gr);w.gr=this.gerobak(j)}const g=w.gr,q=o.root.position,r=o.root.rotation.y;g.visible=true;g.userData.isi.forEach((m,i)=>m.visible=i<isi);if(diam){if(o.pose===poseDorong)o.pose=null;return}const x=q.x+Math.sin(r)*1.28,z=q.z+Math.cos(r)*1.28,j1=Math.hypot(x-g.position.x,z-g.position.z);if(j1<3)g.userData.r.rotation.x+=j1/.2*(o.laju>.05?1:0);g.position.set(x,Math.max(q.y,bukitT(x,z)),z);g.rotation.y=r;if(!o.pose)o.pose=poseDorong}
  // ---- orang
  siapkan(j){const F=this.F[j];if(F.orang)return F.orang;const L=ORANG[j];F.orang=[];const satu=i=>{const q=L[i],[n]=q,[jk,g]=q[i?1:2],o=new Tokoh(jk,g),[x,z]=i?F.C[i*3%F.n].c:q[1];o.suara=suaraNama(n,jk);caping(o);o.root.position.set(x,i?bukitT(x,z):bukitT(x,z),z);this.D.add(o.root);const w={n,o,i,l:this.k.label('tani'+j+i,n,i?'':'Mandor'),t:i*1.5,jml:0};if(i)w.k=new Kerja(this.D,true);F.orang.push(w)};satu(0);setTimeout(()=>satu(1),200);setTimeout(()=>satu(2),420);return F.orang}
  bos(j){const w=this.siapkan(j)[0];return{o:w.o,n:w.n,kata:t=>{const e=w.l.firstChild;e.textContent=t;e.hidden=!t}}}
- mulai(j){for(const w of this.F[j].orang||[])w.jml=0}
- gerak(dt,wkt,p,kam){const mk=this.k.misi();
+ gerak(dt,wkt,p,kam){const mk=this.k.misi();{const F=mk&&this.F[mk.j];this.ada=!!F&&Math.hypot(p.x-F.t[0],p.z-F.t[1])-F.R<40;const ku=mk&&F?mk.j+mk.r+this.ada:'';this.tl=(this.tl||0)+dt;if(ku!==this.ku||ku&&this.tl>18){this.ku=ku;this.lapor()}}
   for(const j in this.F){const F=this.F[j],d=Math.hypot(p.x-F.t[0],p.z-F.t[1])-F.R;
-   if(d<70){let u=false;for(const c of F.C){const a=this.arah(F,c.k);if(Math.abs(a-c.v)>.004){c.w=(c.w||0)+dt;c.v+=Math.sign(a-c.v)*Math.min(Math.abs(a-c.v),dt*(a>.9?.16:.8));if(c.w>.06||a===c.v){c.w=0;this.tulis(F,c);u=true}}}if(u)this.segar(F)}
+   if(d<70){let u=false;for(const c of F.C){const a=this.arah(F,c.k);if(Math.abs(a-c.v)>.004){c.w=(c.w||0)+dt;c.v+=Math.sign(a-c.v)*Math.min(Math.abs(a-c.v),dt*(a>.9?.16:.8));if(c.w>.06||a===c.v){c.w=0;this.tulis(F,c);u=true}}}if(u)this.segar(F);const h=this.V[j].map(v=>v%4===3?1:0).join('');if(h!==F.h){F.h=h;this.susunHasil(F)}}F.hasil.visible=d<70;
    if(d>26&&!F.orang)continue;const on=d<40;if(!F.orang)this.siapkan(j);
    for(const w of F.orang){const o=w.o,r=o.root,q=r.position;r.visible=on;if(!on){if(w.k){w.k.hentikan();w.ke=null}continue}o.jarak(Math.hypot(kam.x-q.x,kam.z-q.z));
     if(!w.i){const D=Math.hypot(p.x-q.x,p.z-q.z),h=D<7?Math.atan2(p.x-q.x,p.z-q.z):PI;putar(r,h,dt*5);o.gerak(dt,0,wkt+3);continue}
-    let laju=0;const s=this.st(j),id=TANI[j].T[s.s][1];
-    if(w.k.a){}else if((w.t-=dt)>0){}else if(w.ke==null){const kerja=mk&&mk.j===j&&w.jml<JATAH,C=F.C.filter(c=>!F.orang.some(v=>v.ke===c.k)&&(!kerja||!this.sudah(j,c.k)&&Math.hypot(c.c[0]-p.x,c.c[1]-p.z)>2.6));if(!C.length){w.t=1.5;continue_(o,dt,wkt,w);continue}
-      const c=kerja?C.sort((a,b)=>Math.hypot(a.c[0]-q.x,a.c[1]-q.z)-Math.hypot(b.c[0]-q.x,b.c[1]-q.z))[0]:F.kol?C.sort((a,b)=>Math.hypot(a.c[0]-q.x,a.c[1]-q.z)-Math.hypot(b.c[0]-q.x,b.c[1]-q.z))[Math.random()*2|0]||C[0]:pilih(C);w.ke=c.k;w.kerja=kerja}
-    else{const[x,z]=F.C[w.ke].c,ex=x-q.x,ez=z-q.z,l=Math.hypot(ex,ez);
-     if(l>1.35){const v=(F.kebun?1.9:1.5)*dt;q.x+=ex/l*v;q.z+=ez/l*v;if(F.kebun)tabrak(q,.3);laju=.36;putar(r,Math.atan2(ex,ez),dt*6);w.macet=(w.macet||0)+dt;if(w.macet>40){w.ke=null;w.macet=0}}
-     else{w.macet=0;const k=w.ke,sah=w.kerja&&mk&&mk.j===j;w.k.mulai(w.kerja?id:F.kebun||s.s===1?'siram':'padi',o,[x,z],-1,()=>{if(sah&&this.k.misi()===mk&&!this.sudah(j,k)){w.jml++;this.k.bantu(j,k)}},()=>{w.ke=null;w.t=w.kerja?1.6:2.5+Math.random()*4})}}
+    let laju=0;const kerja=this.tuan(j);
+    if(w.k.a){}else if((w.t-=dt)>0){}else if(w.ke==null){
+     // buruh mengisi bagian yang belum ada orangnya, mulai dari yang memasok bagian pemain
+     let r=-1,C=[];if(kerja){const B=[1,2,3].map(i=>(mk.r+4-i)%4).filter(r=>!this.orang(j,r));if(this.sisa(j,mk.r)<5)for(const b of B){C=F.C.filter(c=>this.tahap(j,c.k)===b&&!F.orang.some(v=>v.ke===c.k));if(C.length){r=b;break}}if(r<0){w.t=1.2;continue_(o,dt,wkt,w);continue}}else C=F.C.filter(c=>!F.orang.some(v=>v.ke===c.k));if(!C.length){w.t=1.5;continue_(o,dt,wkt,w);continue}
+      const S1=C.sort((a,b)=>Math.hypot(a.c[0]-q.x,a.c[1]-q.z)-Math.hypot(b.c[0]-q.x,b.c[1]-q.z)),c=kerja?S1[0]:F.kol?S1[Math.random()*2|0]||S1[0]:pilih(C);w.ke=c.k;w.r=r}
+    else{const[x,z]=w.r===3?this.titikHasil(j,w.ke):F.C[w.ke].c,ex=x-q.x,ez=z-q.z,l=Math.hypot(ex,ez);
+     if(l>1.35){const v=(w.r>=0?2.3:F.kebun?1.9:1.5)*dt;q.x+=ex/l*v;q.z+=ez/l*v;if(F.kebun)tabrak(q,.3);laju=.36;putar(r,Math.atan2(ex,ez),dt*6);w.macet=(w.macet||0)+dt;if(w.macet>40){w.ke=null;w.macet=0}}
+     else{w.macet=0;const k=w.ke,b=w.r,id=b>=0?TANI[j].T[b][1]:['siram','siram','padi','padi'][this.tahap(j,k)];w.k.mulai(id,o,[x,z],-1,()=>{if(b>=0&&this.tuan(j))this.garap(j,k,b)},()=>{w.ke=null;w.t=b>=0?1:2.5+Math.random()*4})}}
     const y=bukitT(q.x,q.z);q.y+=(y-q.y)*Math.min(1,dt*9);o.gerak(dt,laju,wkt+w.i*2);w.k.gerak(dt,wkt,o,w.k.a?w.k.a.id==='kol'?'padi':w.k.a.id:'',true)}}
   this.tamu(dt,wkt,p,kam,mk)}
  label(taruh,p){for(const j in this.F)for(const w of this.F[j].orang||[]){const q=w.o.root;if(q.visible&&Math.hypot(p.x-q.position.x,p.z-q.position.z)<(w.i?11:18))taruh(w.l,q.position,q.position.y+2.12);else w.l.style.display='none'}
@@ -81,4 +105,10 @@ export class Lahan{
   const o=this.PN.o,q=o.root.position;this.PN.sisa=3;const d=Math.hypot(p.x-q.x,p.z-q.z);o.root.visible=d<45;if(!o.root.visible)return;o.jarak(Math.hypot(kam.x-q.x,kam.z-q.z));if(d<9)putar(o.root,Math.atan2(p.x-q.x,p.z-q.z),dt*5);o.gerak(dt,0,wkt+1)}
  kataTamu(t){const q=this.PN;if(!q)return;const e=q.l.firstChild;e.textContent=t;e.hidden=false;q.o.lambai=1.3;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,2800);return q.o.suara}
 }
+let GR0,GR1;const poseDorong=k=>{for(const[S,x]of[['L',1],['R',-1]]){k('lenganA'+S,-.40,0,x*.10);k('lenganB'+S,-.62,0,x*.04);k('jari'+S,0,0,-x*1.1)}k('perut',.10);k('dada',.06);k('kepala',-.06)};
+// hasil panen: sawit dan padi ditumpuk di tanah, sisanya di keranjang
+const hasilG=j=>{const t=new Tumpuk;if(j==='sawit')for(const[x,z,y]of[[-.24,.1,.2],[.24,.14,.2],[0,-.24,.2],[0,.02,.48]]){t.isi(bola(12,9),'#8f2415',{p:[x,y,z],s:[.19,.2,.19]});for(let i=0;i<14;i++){const a=i*2.4,h=1-i/6.5,r=.18*Math.sqrt(Math.max(.1,1-h*h*.8));t.isi(bola(7,5),i%2?'#e8541e':'#c9331a',{p:[x+Math.cos(a)*r,y+h*.17,z+Math.sin(a)*r],s:.068})}}
+ else if(j==='sawah')for(let b=0;b<4;b++){const y=b<3?.10:.27,X=b<3?(b-1)*.27:0;for(let i=0;i<12;i++){const a=i*2.4,r=.028*Math.sqrt(i);t.isi(tabung(.010,.015,.72,5),i%2?'#d9b13f':'#c99a32',{p:[X+Math.cos(a)*r,y+Math.sin(a)*r,0],r:[PI/2,0,0]});t.isi(bola(7,5),'#f0cf5c',{p:[X+Math.cos(a)*(r+.02),y+Math.sin(a)*(r+.02),.38],s:[.028,.028,.085]})}t.isi(tabung(.105,.105,.05,12),'#c0392b',{p:[X,y,-.06],r:[PI/2,0,0]})}
+ else{t.isi(pusing([[0,0],[.26,0],[.36,.30],[.33,.30],[.24,.03],[0,.03]],22),'#a8763f');for(const y of[.09,.18,.27])t.isi(donat(.26+y*.33,.014),'#7d5428',{p:[0,y,0],r:[PI/2,0,0]});const n=j==='sayur'?7:j==='jagung'?13:22;for(let i=0;i<n;i++){const a=i*2.4,r=.25*Math.sqrt((i+.5)/n),x=Math.cos(a)*r,z=Math.sin(a)*r,y=.33-(r*r)*.9;if(j==='sayur'){t.isi(bola(12,9),i%2?'#8fbf5a':'#a9d06f',{p:[x,y,z],s:[.115,.10,.115]});for(let q=0;q<5;q++)t.isi(bola(8,6),'#5f9a3c',{p:[x+Math.cos(q*1.26)*.085,y-.03,z+Math.sin(q*1.26)*.085],s:[.065,.05,.065]})}else if(j==='jagung'){t.isi(tabung(.018,.040,.24,9),'#ffcf33',{p:[x,y+.02,z],r:[PI/2-.2,a,.2]});t.isi(tabung(.043,.020,.12,8),'#7fae45',{p:[x-Math.sin(a)*.09,y+.0,z-Math.cos(a)*.09],r:[PI/2-.2,a,.2]})}else{const w=['#e0305a','#ffd028','#ff8fb0','#ffffff'][i%4];t.isi(tabung(.006,.008,.16,5),'#4f8a3a',{p:[x,y,z]});for(let q=0;q<5;q++)t.isi(bola(7,5),w,{p:[x+Math.cos(q*1.26)*.028,y+.10,z+Math.sin(q*1.26)*.028],s:[.026,.014,.026]});t.isi(bola(7,5),'#f0a024',{p:[x,y+.108,z],s:.014})}}}
+ return t.jadi(TANAHLIAT).geometry};
 const V=new T.Vector3,K=new T.Vector3,U=new T.Vector3(0,1,0),Q=new T.Quaternion,M=new T.Matrix4,putar=(r,h,k)=>{r.rotation.y+=Math.atan2(Math.sin(h-r.rotation.y),Math.cos(h-r.rotation.y))*Math.min(1,k)},continue_=(o,dt,wkt,w)=>{o.gerak(dt,0,wkt+w.i);w.k.gerak(dt,wkt,o,'',true)};

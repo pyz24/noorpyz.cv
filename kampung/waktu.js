@@ -1,4 +1,4 @@
-import {lamaBaca,surahUntuk} from './bacaan.js?v=6dcaa85e';
+import {lamaGerak,surahUntuk} from './bacaan.js?v=884a28e4';
 // Jadwal sholat dihitung dari letak matahari (subuh 20 derajat, isya 18 derajat, ashar satu bayangan, ditambah dua menit), dan urutan gerakan tiap sholat.
 const DR=Math.PI/180,KOTA={420:[-6.87,109.13,7,'Tegal'],480:[-5.15,119.43,8,'Makassar'],540:[-2.53,140.72,9,'Jayapura']};
 export const SHOLAT=[['Subuh',2],['Dzuhur',4],['Ashar',4],['Maghrib',3],['Isya',4],['Dhuha',2],['Jumat',2]];
@@ -10,7 +10,7 @@ export const teksJam=h=>{const m=Math.floor(h*60+1e-6);return String((m/60|0)%24
 export const waktuKini=(J,h)=>{const w=J.jam;let n=-1,m=0;if(h>=w[4]){n=4;m=w[4]}else if(h<w[0]){n=4;m=w[4]-24}else if(h<J.terbit){n=0;m=w[0]}else if(h>=w[3]){n=3;m=w[3]}else if(h>=w[2]){n=2;m=w[2]}else if(h>=w[1]){n=1;m=w[1]}const i=w.findIndex(q=>q>h);return{n,lewat:(h-m)*3600,dhuha:n<0&&h>J.terbit+.3&&h<w[1]-.2,lanjut:i<0?0:i,jamLanjut:w[i<0?0:i]}};
 const NM={takbir:'Takbir',ihram:'Takbiratul ihram',berdiri:'Berdiri',sedekap:'Berdiri',ruku:'Rukuk',itidal:'Iktidal',sujud:'Sujud',duduk:'Duduk di antara dua sujud',tahiyat:'Tahiyat awal',akhir:'Tahiyat akhir',kanan:'Salam ke kanan',kiri:'Salam ke kiri'};
 // urutan gerakan: [gerak, lama, rakaat, nama, surah]. mulai = rakaat yang sudah selesai (untuk makmum yang terlambat), b = pilihan surah. Berdirinya selama bacaannya
-const SS=new Map;export const susun=(total,mulai=0,b=0)=>{const ku=total+'_'+mulai+'_'+b;if(SS.has(ku))return SS.get(ku);const L=[],a=(g,d,r,n=NM[g],s)=>L.push([g,d,r,n,s]);if(!mulai)a('ihram',2.2,1);for(let r=mulai+1;r<=total;r++){const s=surahUntuk(b,r);a('sedekap',lamaBaca(s),r,NM.sedekap,s);a('takbir',1.3,r);a('ruku',5.2,r);a('bangkit',1.6,r,NM.itidal);a('itidal',3,r);a('sujud',5.4,r);a('duduk',3.8,r);a('sujud',5.4,r,'Sujud kedua');if(r===2&&total>2){a('tahiyat',8,r);a('takbir',1.3,r)}if(r===total){a('akhir',12,r);a('kanan',2.8,r);a('kiri',2.8,r)}}if(SS.size>200)SS.clear();SS.set(ku,L);return L};
+const SS=new Map;export const susun=(total,mulai=0,b=0)=>{const ku=total+'_'+mulai+'_'+b;if(SS.has(ku))return SS.get(ku);const L=[],a=(g,d,r,n=NM[g],s)=>L.push([g,d,r,n,s]),b1=(g,r,n,s)=>a(g,lamaGerak(g,r,s),r,n,s);if(!mulai)b1('ihram',1);for(let r=mulai+1;r<=total;r++){b1('sedekap',r,NM.sedekap,surahUntuk(b,r));b1('takbir',r);b1('ruku',r);b1('bangkit',r,NM.itidal);b1('itidal',r);b1('sujud',r);b1('duduk',r);b1('sujud',r,'Sujud kedua');if(r===2&&total>2){b1('tahiyat',r);b1('takbir',r)}if(r===total){b1('akhir',r);b1('kanan',r);b1('kiri',r)}}if(SS.size>200)SS.clear();SS.set(ku,L);return L};
 export const lama=L=>L.reduce((a,q)=>a+q[1],0);
 export const cariGerak=(L,e)=>{if(e<0)return null;for(const q of L){if(e<q[1])return[...q,e];e-=q[1]}return null};// ditambah detik ke berapa di gerakan itu
 // rakaat yang terlewat kalau baru bergabung pada detik e: dihitung ikut selama imam belum selesai rukuk

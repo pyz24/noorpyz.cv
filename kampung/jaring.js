@@ -1,9 +1,9 @@
 // Main bareng lewat Supabase Realtime (broadcast). Tidak ada data yang disimpan di server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=6dcaa85e';
-import {saring} from './obrolan.js?v=6dcaa85e';
-import {AKSI} from './aksi.js?v=6dcaa85e';
-import {sahBk,sahVp} from './kunci.js?v=6dcaa85e';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=884a28e4';
+import {saring} from './obrolan.js?v=884a28e4';
+import {AKSI} from './aksi.js?v=884a28e4';
+import {sahBk,sahVp} from './kunci.js?v=884a28e4';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
@@ -38,7 +38,9 @@ export class Jaring{
  // chat semua warga memakai saluran sendiri supaya sampai ke semua ruang
  gabungObrol(){this.or=String(this.ref);this.osiap=false;if(this.ws?.readyState===1)this.ws.send(JSON.stringify({topic:OBROL,event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}},ref:String(this.ref++),join_ref:this.or}))}
  obrol(jenis,m){const p={t:'c',i:this.id,n:this.k.profil().nama,m};if(jenis==='teman'){if(!this.siap||!this.kode)return false;this.kirim(p);return true}if(!this.osiap||this.ws?.readyState!==1)return false;this.ws.send(JSON.stringify({topic:OBROL,event:'broadcast',payload:{type:'broadcast',event:'k',payload:p},ref:String(this.ref++),join_ref:this.or}));return true}
- terimaObrol(jenis,d){if(!d||d.t!=='c'||typeof d.i!=='string'||!/^[a-z0-9]{9}$/.test(d.i)||d.i===this.id||this.sembunyi.has(d.i)||typeof d.m!=='string')return;const n=Date.now(),L=this.lc??=new Map,q=L.get(d.i)||{t:0,n:0};if(n-q.t<900)return;if(L.size>300)L.clear();L.set(d.i,{t:n});const m=saring(d.m);if(m)this.k.obrol(jenis,{id:d.i,nama:bersih(d.n),asli:rapi(d.n),teks:m,w:this.warga.get(d.i)})}
+ // keadaan lahan dan daftar pekerja memakai saluran yang sama untuk semua ruang
+ ladang(o){if(this.osiap&&this.ws?.readyState===1)this.ws.send(JSON.stringify({topic:OBROL,event:'broadcast',payload:{type:'broadcast',event:'k',payload:{i:this.id,...(o.t==='lk'?{n:this.k.profil().nama}:{}),...o}},ref:String(this.ref++),join_ref:this.or}))}
+ terimaObrol(jenis,d){if(d&&jenis==='semua'&&(d.t==='ld'||d.t==='la'||d.t==='lk')){if(typeof d.i!=='string'||!/^[a-z0-9]{9}$/.test(d.i)||d.i===this.id||this.sembunyi.has(d.i))return;const n=Date.now(),L=this.ll??=new Map,u=d.i+d.t;if(n-(L.get(u)||0)<(d.t==='ld'?120:700))return;if(L.size>600)L.clear();L.set(u,n);this.k.ladang?.(d.i,d.t==='lk'?bersih(d.n):'',d);return}if(!d||d.t!=='c'||typeof d.i!=='string'||!/^[a-z0-9]{9}$/.test(d.i)||d.i===this.id||this.sembunyi.has(d.i)||typeof d.m!=='string')return;const n=Date.now(),L=this.lc??=new Map,q=L.get(d.i)||{t:0,n:0};if(n-q.t<900)return;if(L.size>300)L.clear();L.set(d.i,{t:n});const m=saring(d.m);if(m)this.k.obrol(jenis,{id:d.i,nama:bersih(d.n),asli:rapi(d.n),teks:m,w:this.warga.get(d.i)})}
  gabung(){this.siap=false;this.lama=this.topik;this.jr=String(this.ref);this.mentah(this.topik,'phx_join',{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}})}
  kirim(o){if(this.siap)this.mentah(this.topik,'broadcast',{type:'broadcast',event:'k',payload:{i:this.id,...o}})}
  hai(b){const p=this.k.profil(),q=this.k.posisi();this.kirim({t:'hai',b:b?1:0,j:p.jk,n:p.nama,g:p.gaya,p:q,k:p.k,us:p.usaha,rm:p.rumah,bk:p.buka,vp:p.pinVila,nk:p.nikah,tp:this.k.tumpang?.()||undefined})}
@@ -59,9 +61,9 @@ export class Jaring{
   if(d.t==='g'&&pos){w.p=pos;w.n=IDW(d.n)}if(d.t==='bye')this.hapus(d.i);if(d.t==='s'&&SAPAAN[d.s]&&Date.now()-(w.ts||0)>700){w.ts=Date.now();this.k.sapa(w,SAPAAN[d.s])}
   if(d.t==='c'&&this.kode)this.terimaObrol('teman',d);
   if(d.t==='a'&&Number.isInteger(d.a)&&d.a>=0&&d.a<NA&&Date.now()-(w.ta||0)>300){w.ta=Date.now();this.k.aksi(w,d.a,d.ke===this.id||this.warga.has(d.ke)?d.ke:'')}
-  if((d.t==='sh'||d.t==='shx'||d.t==='sha'||d.t==='shn'||d.t==='shm')&&Date.now()-(w['t'+d.t]||0)>800){w['t'+d.t]=Date.now();const im=typeof d.im==='string'&&/^([a-z0-9]{9}|U|N[0-2])$/.test(d.im)?d.im:'',bl=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;if(d.t==='shx'||d.t==='shn'||bl(d.n,6)&&(d.t!=='sh'||bl(d.m,4)&&Number.isFinite(d.e)&&d.e>-400&&d.e<700)&&(d.t!=='shm'||im&&d.d>0&&d.d<=20))this.k.sholat?.(w,{t:d.t,n:d.n,m:d.m,e:d.e,d:d.d,im,b:bl(d.b,999)?d.b:0,ke:typeof d.ke==='string'?d.ke.slice(0,12):''})}
+  if((d.t==='sh'||d.t==='shx'||d.t==='sha'||d.t==='shn'||d.t==='shm')&&Date.now()-(w['t'+d.t]||0)>800){w['t'+d.t]=Date.now();const im=typeof d.im==='string'&&/^([a-z0-9]{9}|U|N[0-2])$/.test(d.im)?d.im:'',bl=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;if(d.t==='shx'||d.t==='shn'||bl(d.n,6)&&(d.t!=='sh'||bl(d.m,4)&&Number.isFinite(d.e)&&d.e>-400&&d.e<1500)&&(d.t!=='shm'||im&&d.d>0&&d.d<=20))this.k.sholat?.(w,{t:d.t,n:d.n,m:d.m,e:d.e,d:d.d,im,b:bl(d.b,999)?d.b:0,ke:typeof d.ke==='string'?d.ke.slice(0,12):''})}
   // ajakan pasangan, lamaran, dan masakan
-  if((d.t==='aj'||d.t==='ajy'||d.t==='nkd'||d.t==='sj'||d.t==='sjm')&&(d.t==='sj'||d.ke===this.id)&&Date.now()-(w['t'+d.t]||0)>700){w['t'+d.t]=Date.now();const bl=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;if(d.t==='sj'?bl(d.n,30)&&bl(d.m,99)&&bl(d.p,4)&&bl(d.q,9999):d.t==='sjm'?bl(d.q,9999):d.t==='aj'?bl(d.j,1)&&Array.isArray(d.p)&&d.p.length===3&&d.p.every(v=>Number.isFinite(v)&&Math.abs(v)<260):true)this.k.lain?.(w,{t:d.t,n:d.n,m:d.m,p:d.p,q:d.q,j:d.j,y:!!d.y})}
+  if((d.t==='aj'||d.t==='ajy'||d.t==='nkd'||d.t==='sj'||d.t==='sjm'||d.t==='kg')&&(d.t==='sj'||d.t==='kg'||d.ke===this.id)&&Date.now()-(w['t'+d.t]||0)>700){w['t'+d.t]=Date.now();const bl=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;if(d.t==='sj'?bl(d.n,30)&&bl(d.m,99)&&bl(d.p,4)&&bl(d.q,9999):d.t==='sjm'?bl(d.q,9999):d.t==='kg'?['tanam','pupuk','siram','panen','kol','padi','muat'].includes(d.g)&&Array.isArray(d.p)&&d.p.length===2&&d.p.every(v=>Number.isFinite(v)&&Math.abs(v)<260):d.t==='aj'?bl(d.j,1)&&Array.isArray(d.p)&&d.p.length===3&&d.p.every(v=>Number.isFinite(v)&&Math.abs(v)<260):true)this.k.lain?.(w,{t:d.t,g:d.g,n:d.n,m:d.m,p:d.p,q:d.q,j:d.j,y:!!d.y})}
   if(d.t==='v'&&this.kode&&(!d.ke||d.ke===this.id)&&JSON.stringify(d).length<12000)this.k.suara(w,d);
   if((d.t==='z'||d.t==='y'||d.t==='b')&&d.ke===this.id&&USAHA.includes(d.u)&&Date.now()-(w['t'+d.t]||0)>1500){w['t'+d.t]=Date.now();if(d.t==='z'&&/^[a-z0-9]{9}$/.test(d.w))this.k.minta(w,d.u,d.w);if(d.t==='y'&&typeof d.s==='string'&&d.s.length<120)this.k.balas(w,d.u,d.s);if(d.t==='b')this.k.setor(w,d.u)}
   if(d.t==='u'&&d.ke===this.id&&PEC.includes(d.n)&&Date.now()-(w.tu||0)>4000){w.tu=Date.now();this.k.uang(w,d.n)}

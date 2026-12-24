@@ -1,9 +1,9 @@
 // Alat kerja yang dipegang dan gerakan kerjanya: tanam, siram, panen sawit, sabit padi, senter ronda, serah pesanan.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,kapsul} from './alat.js?v=6dcaa85e';
-import {bibitSawit,buatKol} from './desa.js?v=6dcaa85e';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,kapsul} from './alat.js?v=884a28e4';
+import {bibitSawit,buatKol} from './desa.js?v=884a28e4';
 const PI=Math.PI,halus=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},naikTurun=(t,a,b,c,d)=>halus((t-a)/(b-a))*(1-halus((t-c)/(d-c))),buat=(f,b=TANAHLIAT)=>{const t=new Tumpuk;f(t);return t.jadi(b)},G=(...m)=>{const g=new T.Group;g.add(...m);g.visible=false;g.rotation.order='YXZ';return g};
 // d: lama gerakan, j: jarak berdiri dari sasaran, x: saat hasilnya terjadi
-export const GERAK={tanam:{d:2.3,j:.72,x:1.3,n:'Tanam bibit'},pupuk:{d:2.6,j:1.0,x:1.9,n:'Tebar pupuk'},siram:{d:3,j:1.12,x:2.5,n:'Siram bibit'},panen:{d:3.1,j:1.42,x:1.5,n:'Panen tandan'},kol:{d:1.9,j:.72,x:1.15,n:'Potong kol'},padi:{d:1.9,j:.72,x:1.15,n:'Sabit padi'},ronda:{d:2,x:1.8,n:'Periksa sekitar'},antar:{d:1.8,j:.98,x:.9,n:'Serahkan pesanan'}};
+export const GERAK={tanam:{d:2.3,j:.72,x:1.3,n:'Tanam bibit'},pupuk:{d:2.6,j:1.0,x:1.9,n:'Tebar pupuk'},siram:{d:3,j:1.12,x:2.5,n:'Siram bibit'},panen:{d:3.1,j:1.42,x:1.5,n:'Panen tandan'},kol:{d:1.9,j:.72,x:1.15,n:'Potong kol'},padi:{d:1.9,j:.72,x:1.15,n:'Sabit padi'},muat:{d:1.9,j:.85,x:1.05,n:'Muat ke gerobak'},ronda:{d:2,x:1.8,n:'Periksa sekitar'},antar:{d:1.8,j:.98,x:.9,n:'Serahkan pesanan'}};
 const TANDAN=buat(t=>{t.isi(bola(12,9),'#8f2415',{s:[.2,.24,.2]});for(let j=0;j<16;j++){const b=j*2.4,h=1-j/7.5,r=.19*Math.sqrt(Math.max(.1,1-h*h*.8));t.isi(bola(7,5),j%2?'#e8541e':'#c9331a',{p:[Math.cos(b)*r,h*.2,Math.sin(b)*r],s:.075})}t.isi(tabung(.03,.045,.16,8),'#c9b46a',{p:[0,.28,0]})});
 const A=new T.Vector3,B=new T.Vector3,M=new T.Matrix4,Q=new T.Quaternion,V=new T.Vector3,NOL=new T.Vector3(0,0,0),N=46;
 export class Kerja{
@@ -40,6 +40,7 @@ export class Kerja{
   else if(w==='pupuk'){const u=a?naikTurun(t,.15,.5,2.1,2.5):0,g=Math.sin(t*5.2);L('L',-.35-.2*u,.1,.02,-1.0,.25,.9);if(a){L('R',-.55*u-.35*u*Math.max(0,g),.35*g*u,-.25*u,-.55*u,.05,.5);k('dada',.08*u,-.22*g*u);k('kepala',.22*u)}}
   else if(w==='panen'){const u=a?naikTurun(t,.1,.65,1.95,2.5):0,g=a&&t>.7&&t<1.6?Math.sin(t*19)*.1:0;L('R',-.42-.62*u+g,.15,-.12,-1.12+.35*u,.12,1.1);if(a){L('L',-1.28*u+g,.42*u,.05,-.62*u,.3*u,1.1);k('kepala',-.3*u);k('dada',-.08*u)}}
   else if(w==='padi'){const u=a?naikTurun(t,.15,.5,1.25,1.7):0,g=a&&t>.5&&t<1.2?Math.sin((t-.5)*9):0;L('R',-.3-.55*u,.1+.35*g*u,-.08,-.75+.35*u,.1+.3*g*u,1.1);if(a){L('L',-.85*u,.3*u,.02,-.5*u,.2*u,1);jongkok(u*.62);k('perut',.5*u);k('dada',.25*u,.18*g*u);this.turun=.12*u}}
+  else if(w==='muat'){if(a){const u=naikTurun(t,.1,.5,.85,1.35),v=naikTurun(t,.8,1.15,1.45,1.8);for(const s of'LR')L(s,-.55*u-.75*v,.05,.02,-.35*u-.75*v,.15,.7);jongkok(u*.7);k('perut',.62*u);k('dada',.28*u);this.turun=.12*u}}
   else if(w==='ronda'){const g=a?Math.sin(t*3.4)*.55*naikTurun(t,.1,.4,1.6,1.9):0;L('R',-.62,.05-g*.5,-.05,-.78,.05,1.1);if(a){k('dada',0,g*.5);k('kepala',0,g*.8)}}
   else if(w==='antar'&&a){const u=naikTurun(t,.15,.6,1,1.4);for(const s of'LR')L(s,-.42-.62*u,0,.04,-1.12+.85*u,.2,.4);k('perut',.12*u);k('kepala',.1*u)}}
  // w: alat yang sedang dibawa ('' kalau tidak ada). Dipanggil sesudah tokoh bergerak
@@ -59,5 +60,6 @@ export class Kerja{
   // tandan jatuh dan memantul
   for(let i=this.jatuh.length-1;i>=0;i--){const j=this.jatuh[i];j.t+=dt;if(j.t<0)continue;j.v-=13*dt;const q=j.m.position;q.y+=j.v*dt;if(!j.diam){q.x+=Math.sin(j.b)*dt*.75;q.z+=Math.cos(j.b)*dt*.75;j.m.rotation.x+=dt*2.2}if(q.y<.2){q.y=.2;if(j.v>-1.6){this.jatuh.splice(i,1)}else{j.v*=-.32;if(j.lagi)j.diam=1;j.lagi=1}}}
   if(a){if(!a.jadi&&a.t>=a.g.x){a.jadi=true;a.hasil()}if(a.t>=a.g.d){this.a=null;this.air.visible=false;a.selesai()}}}
+ buang(){this.hentikan();for(const m of[...Object.values(this.alat),...this.basah,...this.tandan,this.air])this.D.remove(m)}
  kamera(tp,tl,pt){const a=this.a,j=(pt?3.6:2.8)*(a.id==='panen'?1.25:1),x=Math.cos(a.ry)*a.sisi,z=-Math.sin(a.ry)*a.sisi,[X,Z]=a.sasaran,q=a.s.root.position,dekat=a.g.j?.5:0,mx=q.x+(X-q.x)*dekat,mz=q.z+(Z-q.z)*dekat,m=a.id==='panen'?1.4:.95;if(this.atas){tp.set(mx+x*1.5,q.y+3.3,mz+z*1.5);tl.set(mx,q.y+.8,mz);return}tp.set(mx+x*j-Math.sin(a.ry)*.9,a.id==='panen'?.95:m+.35,mz+z*j-Math.cos(a.ry)*.9);if(Z>40&&a.id==='padi'){tp.x=mx+x*j*.62;tp.z=Math.max(tp.z,Z+j*.85)}tl.set(mx,m+(pt?.02:-.02),mz);const y=q.y>.6?q.y:0;tp.y+=y;tl.y+=y}
 }

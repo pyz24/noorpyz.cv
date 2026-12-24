@@ -1,8 +1,8 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=6dcaa85e';
-import {Tokoh,AWAL} from './tokoh.js?v=6dcaa85e';
-import {halangan,tinggi,keDunia} from './desa.js?v=6dcaa85e';
-import {diKios,KIOS,KIOSKU} from './denah.js?v=6dcaa85e';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=884a28e4';
+import {Tokoh,AWAL} from './tokoh.js?v=884a28e4';
+import {halangan,tinggi,keDunia} from './desa.js?v=884a28e4';
+import {diKios,KIOS,KIOSKU} from './denah.js?v=884a28e4';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z),KK=(id,x,z)=>diKios(KIOSKU[id],x,z),RK=id=>KIOS[KIOSKU[id]][2];
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
