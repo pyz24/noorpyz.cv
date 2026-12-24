@@ -49,7 +49,12 @@ export const putar=(t,n=24)=>G('l'+JSON.stringify(t)+n,()=>new T.LatheGeometry((
 function halus(g){g.computeVertexNormals();return g}
 const M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,P=new T.Vector3,S=new T.Vector3,N=new T.Matrix3,V=new T.Vector3,C=new T.Color;
 // mesh yang hanya tampil dari dekat: [mesh, x, z, jarak]
-export const DEKAT=[];export const aturDekat=p=>{for(const d of DEKAT)d[0].visible=(d[1]-p.x)**2+(d[2]-p.z)**2<d[3]*d[3]};
+// jarak pandang: f pengali jarak benda kecil, k ukuran terkecil di layar yang masih digambar, b batas jauh dalam meter
+export const JP={dekat:{f:.7,k:.030,b:95},sedang:{f:1,k:.014,b:1e4},jauh:{f:1.35,k:0,b:1e4}};export const PANDANG={n:'sedang',...JP.sedang};
+export const aturPandang=n=>{n=JP[n]?n:'sedang';Object.assign(PANDANG,JP[n]);PANDANG.n=n};
+export const DEKAT=[];export const aturDekat=p=>{const f=PANDANG.f;for(const d of DEKAT)d[0].visible=(d[1]-p.x)**2+(d[2]-p.z)**2<(d[3]*f)**2};
+// benda yang terlalu jauh atau terlalu kecil di layar tidak dikirim ke kartu grafis
+export const pasangPandang=K=>{const P=T.Frustum.prototype,asli=P.intersectsObject,C=K.matrixWorld.elements;P.intersectsObject=function(o){const s=o.boundingSphere||o.geometry?.boundingSphere;if(s&&PANDANG.on&&PANDANG.k&&!o.isSkinnedMesh){const e=o.matrixWorld.elements,c=s.center,x=e[0]*c.x+e[4]*c.y+e[8]*c.z+e[12]-C[12],y=e[1]*c.x+e[5]*c.y+e[9]*c.z+e[13]-C[13],z=e[2]*c.x+e[6]*c.y+e[10]*c.z+e[14]-C[14],d=Math.sqrt(x*x+y*y+z*z),r=s.radius*Math.sqrt(Math.max(e[0]*e[0]+e[1]*e[1]+e[2]*e[2],e[4]*e[4]+e[5]*e[5]+e[6]*e[6],e[8]*e[8]+e[9]*e[9]+e[10]*e[10]));if(d>30&&r<60&&(r<d*PANDANG.k||d-r>PANDANG.b))return false}return asli.call(this,o)}};
 // setelah masuk ke kartu grafis, salinan di memori HP dibuang
 function lepas(){this.array=new this.array.constructor(0)}
 export class Tumpuk{

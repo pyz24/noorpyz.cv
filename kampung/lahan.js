@@ -1,12 +1,12 @@
 // Lahan tani bersama: keadaan tiap petak sama di semua pemain. Tiap petak berputar: ditanam, dirawat, dipanen, lalu hasilnya diangkut ke mandor.
 // Pekerjaannya dibagi per bagian. Mandor memberi lowongan, dan buruh tani mengisi bagian yang belum ada orangnya.
-import {T,RINGAN,Tumpuk,TANAHLIAT,bola,tabung,donat,kotakB,putar as pusing} from './alat.js?v=884a28e4';
-import {Tokoh} from './tokoh.js?v=884a28e4';
-import {suaraNama} from './bicara.js?v=884a28e4';
-import {Kerja} from './kerja.js?v=884a28e4';
-import {rumputG,padiG,jagungG,bungaG,TUMBUHAN} from './nyata.js?v=884a28e4';
-import {LADANG,KEBUNBUNGA,PUTAR} from './denah.js?v=884a28e4';
-import {bukitT,tabrak} from './desa.js?v=884a28e4';
+import {T,RINGAN,Tumpuk,TANAHLIAT,bola,tabung,donat,kotakB,putar as pusing} from './alat.js?v=90e90f86';
+import {Tokoh} from './tokoh.js?v=90e90f86';
+import {suaraNama} from './bicara.js?v=90e90f86';
+import {Kerja} from './kerja.js?v=90e90f86';
+import {rumputG,padiG,jagungG,bungaG,TUMBUHAN} from './nyata.js?v=90e90f86';
+import {LADANG,KEBUNBUNGA,PUTAR} from './denah.js?v=90e90f86';
+import {bukitT,tabrak} from './desa.js?v=90e90f86';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(4411),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},pilih=L=>L[Math.floor(Math.random()*L.length)];
 // tiap tahap: [nama kerja, gerakan, yang dilakukan, suara mandor]
 export const TANI={
@@ -65,8 +65,8 @@ export class Lahan{
  // satu pemain saja yang menggerakkan hasil kerja buruh tani, yaitu nomor terkecil di lahan itu
  tuan(j){const m=this.k.misi();if(m?.j!==j||!this.ada)return false;const a=this.k.id();for(const[id,q]of this.kru)if(q.j===j&&q.a&&Date.now()-q.t<50000&&id<a)return false;return true}
  // tumpukan hasil panen di petak
- buatHasil(j,F){const m=new T.InstancedMesh(hasilG(j),TANAHLIAT,F.n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;this.D.add(m);return m}
- susunHasil(F){F.C.forEach((c,k)=>{const s=this.tahap(F.j,k)===3?1:.0001,[x,z]=c.c,d=F.kebun?1.5:0;F.hasil.setMatrixAt(k,M.compose(V.set(x+d,bukitT(x+d,z)+.02,z),Q.setFromAxisAngle(U,k*1.3),K.set(s,s,s)))});F.hasil.instanceMatrix.needsUpdate=true}
+ buatHasil(j,F){const m=new T.InstancedMesh(hasilG(j),TANAHLIAT,F.n);m.castShadow=!RINGAN;m.receiveShadow=true;m.count=0;m.visible=false;m.userData.gerakB=1;this.D.add(m);return m}
+ susunHasil(F){let n=0;F.C.forEach((c,k)=>{if(this.tahap(F.j,k)!==3)return;const[x,z]=c.c,d=F.kebun?1.5:0;F.hasil.setMatrixAt(n++,M.compose(V.set(x+d,bukitT(x+d,z)+.02,z),Q.setFromAxisAngle(U,k*1.3),K.set(1,1,1)))});F.hasil.count=n;F.hasil.instanceMatrix.needsUpdate=true;if(n)F.hasil.computeBoundingSphere()}
  titikHasil(j,k){const F=this.F[j],[x,z]=F.C[k].c;return[x+(F.kebun?1.5:0),z]}
  // tanaman terdekat di petak k
  tanaman(j,k,p){let b=null;for(const q of this.F[j].C[k].P){const d=Math.hypot(q[0]-p.x,q[1]-p.z);if(!b||d<b[0])b=[d,q]}return b}
@@ -82,7 +82,7 @@ export class Lahan{
  bos(j){const w=this.siapkan(j)[0];return{o:w.o,n:w.n,kata:t=>{const e=w.l.firstChild;e.textContent=t;e.hidden=!t}}}
  gerak(dt,wkt,p,kam){const mk=this.k.misi();{const F=mk&&this.F[mk.j];this.ada=!!F&&Math.hypot(p.x-F.t[0],p.z-F.t[1])-F.R<40;const ku=mk&&F?mk.j+mk.r+this.ada:'';this.tl=(this.tl||0)+dt;if(ku!==this.ku||ku&&this.tl>18){this.ku=ku;this.lapor()}}
   for(const j in this.F){const F=this.F[j],d=Math.hypot(p.x-F.t[0],p.z-F.t[1])-F.R;
-   if(d<70){let u=false;for(const c of F.C){const a=this.arah(F,c.k);if(Math.abs(a-c.v)>.004){c.w=(c.w||0)+dt;c.v+=Math.sign(a-c.v)*Math.min(Math.abs(a-c.v),dt*(a>.9?.16:.8));if(c.w>.06||a===c.v){c.w=0;this.tulis(F,c);u=true}}}if(u)this.segar(F);const h=this.V[j].map(v=>v%4===3?1:0).join('');if(h!==F.h){F.h=h;this.susunHasil(F)}}F.hasil.visible=d<70;
+   if(d<70){let u=false;for(const c of F.C){const a=this.arah(F,c.k);if(Math.abs(a-c.v)>.004){c.w=(c.w||0)+dt;c.v+=Math.sign(a-c.v)*Math.min(Math.abs(a-c.v),dt*(a>.9?.16:.8));if(c.w>.06||a===c.v){c.w=0;this.tulis(F,c);u=true}}}if(u)this.segar(F);const h=this.V[j].map(v=>v%4===3?1:0).join('');if(h!==F.h){F.h=h;this.susunHasil(F)}}F.hasil.visible=d<(RINGAN?28:55)&&F.hasil.count>0;
    if(d>26&&!F.orang)continue;const on=d<40;if(!F.orang)this.siapkan(j);
    for(const w of F.orang){const o=w.o,r=o.root,q=r.position;r.visible=on;if(!on){if(w.k){w.k.hentikan();w.ke=null}continue}o.jarak(Math.hypot(kam.x-q.x,kam.z-q.z));
     if(!w.i){const D=Math.hypot(p.x-q.x,p.z-q.z),h=D<7?Math.atan2(p.x-q.x,p.z-q.z):PI;putar(r,h,dt*5);o.gerak(dt,0,wkt+3);continue}
@@ -107,8 +107,8 @@ export class Lahan{
 }
 let GR0,GR1;const poseDorong=k=>{for(const[S,x]of[['L',1],['R',-1]]){k('lenganA'+S,-.40,0,x*.10);k('lenganB'+S,-.62,0,x*.04);k('jari'+S,0,0,-x*1.1)}k('perut',.10);k('dada',.06);k('kepala',-.06)};
 // hasil panen: sawit dan padi ditumpuk di tanah, sisanya di keranjang
-const hasilG=j=>{const t=new Tumpuk;if(j==='sawit')for(const[x,z,y]of[[-.24,.1,.2],[.24,.14,.2],[0,-.24,.2],[0,.02,.48]]){t.isi(bola(12,9),'#8f2415',{p:[x,y,z],s:[.19,.2,.19]});for(let i=0;i<14;i++){const a=i*2.4,h=1-i/6.5,r=.18*Math.sqrt(Math.max(.1,1-h*h*.8));t.isi(bola(7,5),i%2?'#e8541e':'#c9331a',{p:[x+Math.cos(a)*r,y+h*.17,z+Math.sin(a)*r],s:.068})}}
- else if(j==='sawah')for(let b=0;b<4;b++){const y=b<3?.10:.27,X=b<3?(b-1)*.27:0;for(let i=0;i<12;i++){const a=i*2.4,r=.028*Math.sqrt(i);t.isi(tabung(.010,.015,.72,5),i%2?'#d9b13f':'#c99a32',{p:[X+Math.cos(a)*r,y+Math.sin(a)*r,0],r:[PI/2,0,0]});t.isi(bola(7,5),'#f0cf5c',{p:[X+Math.cos(a)*(r+.02),y+Math.sin(a)*(r+.02),.38],s:[.028,.028,.085]})}t.isi(tabung(.105,.105,.05,12),'#c0392b',{p:[X,y,-.06],r:[PI/2,0,0]})}
- else{t.isi(pusing([[0,0],[.26,0],[.36,.30],[.33,.30],[.24,.03],[0,.03]],22),'#a8763f');for(const y of[.09,.18,.27])t.isi(donat(.26+y*.33,.014),'#7d5428',{p:[0,y,0],r:[PI/2,0,0]});const n=j==='sayur'?7:j==='jagung'?13:22;for(let i=0;i<n;i++){const a=i*2.4,r=.25*Math.sqrt((i+.5)/n),x=Math.cos(a)*r,z=Math.sin(a)*r,y=.33-(r*r)*.9;if(j==='sayur'){t.isi(bola(12,9),i%2?'#8fbf5a':'#a9d06f',{p:[x,y,z],s:[.115,.10,.115]});for(let q=0;q<5;q++)t.isi(bola(8,6),'#5f9a3c',{p:[x+Math.cos(q*1.26)*.085,y-.03,z+Math.sin(q*1.26)*.085],s:[.065,.05,.065]})}else if(j==='jagung'){t.isi(tabung(.018,.040,.24,9),'#ffcf33',{p:[x,y+.02,z],r:[PI/2-.2,a,.2]});t.isi(tabung(.043,.020,.12,8),'#7fae45',{p:[x-Math.sin(a)*.09,y+.0,z-Math.cos(a)*.09],r:[PI/2-.2,a,.2]})}else{const w=['#e0305a','#ffd028','#ff8fb0','#ffffff'][i%4];t.isi(tabung(.006,.008,.16,5),'#4f8a3a',{p:[x,y,z]});for(let q=0;q<5;q++)t.isi(bola(7,5),w,{p:[x+Math.cos(q*1.26)*.028,y+.10,z+Math.sin(q*1.26)*.028],s:[.026,.014,.026]});t.isi(bola(7,5),'#f0a024',{p:[x,y+.108,z],s:.014})}}}
+const hasilG=j=>{const t=new Tumpuk;if(j==='sawit')for(const[x,z,y]of[[-.24,.1,.2],[.24,.14,.2],[0,-.24,.2],[0,.02,.48]]){t.isi(bola(9,6),'#8f2415',{p:[x,y,z],s:[.19,.2,.19]});for(let i=0;i<11;i++){const a=i*2.4,h=1-i/5,r=.18*Math.sqrt(Math.max(.1,1-h*h*.8));t.isi(bola(5,4),i%2?'#e8541e':'#c9331a',{p:[x+Math.cos(a)*r,y+h*.17,z+Math.sin(a)*r],s:.068})}}
+ else if(j==='sawah')for(let b=0;b<4;b++){const y=b<3?.10:.27,X=b<3?(b-1)*.27:0;for(let i=0;i<9;i++){const a=i*2.4,r=.032*Math.sqrt(i);t.isi(tabung(.010,.015,.72,5),i%2?'#d9b13f':'#c99a32',{p:[X+Math.cos(a)*r,y+Math.sin(a)*r,0],r:[PI/2,0,0]});t.isi(bola(5,4),'#f0cf5c',{p:[X+Math.cos(a)*(r+.02),y+Math.sin(a)*(r+.02),.38],s:[.028,.028,.085]})}t.isi(tabung(.105,.105,.05,12),'#c0392b',{p:[X,y,-.06],r:[PI/2,0,0]})}
+ else{t.isi(pusing([[0,0],[.26,0],[.36,.30],[.33,.30],[.24,.03],[0,.03]],22),'#a8763f');for(const y of[.09,.18,.27])t.isi(donat(.26+y*.33,.014),'#7d5428',{p:[0,y,0],r:[PI/2,0,0]});const n=j==='sayur'?7:j==='jagung'?11:14;for(let i=0;i<n;i++){const a=i*2.4,r=.25*Math.sqrt((i+.5)/n),x=Math.cos(a)*r,z=Math.sin(a)*r,y=.33-(r*r)*.9;if(j==='sayur'){t.isi(bola(9,6),i%2?'#8fbf5a':'#a9d06f',{p:[x,y,z],s:[.115,.10,.115]});for(let q=0;q<5;q++)t.isi(bola(6,4),'#5f9a3c',{p:[x+Math.cos(q*1.26)*.085,y-.03,z+Math.sin(q*1.26)*.085],s:[.065,.05,.065]})}else if(j==='jagung'){t.isi(tabung(.018,.040,.24,9),'#ffcf33',{p:[x,y+.02,z],r:[PI/2-.2,a,.2]});t.isi(tabung(.043,.020,.12,8),'#7fae45',{p:[x-Math.sin(a)*.09,y+.0,z-Math.cos(a)*.09],r:[PI/2-.2,a,.2]})}else{const w=['#e0305a','#ffd028','#ff8fb0','#ffffff'][i%4];t.isi(tabung(.006,.008,.16,5),'#4f8a3a',{p:[x,y,z]});for(let q=0;q<5;q++)t.isi(bola(5,3),w,{p:[x+Math.cos(q*1.26)*.028,y+.10,z+Math.sin(q*1.26)*.028],s:[.026,.014,.026]});t.isi(bola(5,3),'#f0a024',{p:[x,y+.108,z],s:.014})}}}
  return t.jadi(TANAHLIAT).geometry};
 const V=new T.Vector3,K=new T.Vector3,U=new T.Vector3(0,1,0),Q=new T.Quaternion,M=new T.Matrix4,putar=(r,h,k)=>{r.rotation.y+=Math.atan2(Math.sin(h-r.rotation.y),Math.cos(h-r.rotation.y))*Math.min(1,k)},continue_=(o,dt,wkt,w)=>{o.gerak(dt,0,wkt+w.i);w.k.gerak(dt,wkt,o,'',true)};

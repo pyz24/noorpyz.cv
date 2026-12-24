@@ -1,9 +1,9 @@
 // Main bareng lewat Supabase Realtime (broadcast). Tidak ada data yang disimpan di server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=884a28e4';
-import {saring} from './obrolan.js?v=884a28e4';
-import {AKSI} from './aksi.js?v=884a28e4';
-import {sahBk,sahVp} from './kunci.js?v=884a28e4';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=90e90f86';
+import {saring} from './obrolan.js?v=90e90f86';
+import {AKSI} from './aksi.js?v=90e90f86';
+import {sahBk,sahVp} from './kunci.js?v=90e90f86';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
@@ -63,7 +63,7 @@ export class Jaring{
   if(d.t==='a'&&Number.isInteger(d.a)&&d.a>=0&&d.a<NA&&Date.now()-(w.ta||0)>300){w.ta=Date.now();this.k.aksi(w,d.a,d.ke===this.id||this.warga.has(d.ke)?d.ke:'')}
   if((d.t==='sh'||d.t==='shx'||d.t==='sha'||d.t==='shn'||d.t==='shm')&&Date.now()-(w['t'+d.t]||0)>800){w['t'+d.t]=Date.now();const im=typeof d.im==='string'&&/^([a-z0-9]{9}|U|N[0-2])$/.test(d.im)?d.im:'',bl=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;if(d.t==='shx'||d.t==='shn'||bl(d.n,6)&&(d.t!=='sh'||bl(d.m,4)&&Number.isFinite(d.e)&&d.e>-400&&d.e<1500)&&(d.t!=='shm'||im&&d.d>0&&d.d<=20))this.k.sholat?.(w,{t:d.t,n:d.n,m:d.m,e:d.e,d:d.d,im,b:bl(d.b,999)?d.b:0,ke:typeof d.ke==='string'?d.ke.slice(0,12):''})}
   // ajakan pasangan, lamaran, dan masakan
-  if((d.t==='aj'||d.t==='ajy'||d.t==='nkd'||d.t==='sj'||d.t==='sjm'||d.t==='kg')&&(d.t==='sj'||d.t==='kg'||d.ke===this.id)&&Date.now()-(w['t'+d.t]||0)>700){w['t'+d.t]=Date.now();const bl=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;if(d.t==='sj'?bl(d.n,30)&&bl(d.m,99)&&bl(d.p,4)&&bl(d.q,9999):d.t==='sjm'?bl(d.q,9999):d.t==='kg'?['tanam','pupuk','siram','panen','kol','padi','muat'].includes(d.g)&&Array.isArray(d.p)&&d.p.length===2&&d.p.every(v=>Number.isFinite(v)&&Math.abs(v)<260):d.t==='aj'?bl(d.j,1)&&Array.isArray(d.p)&&d.p.length===3&&d.p.every(v=>Number.isFinite(v)&&Math.abs(v)<260):true)this.k.lain?.(w,{t:d.t,g:d.g,n:d.n,m:d.m,p:d.p,q:d.q,j:d.j,y:!!d.y})}
+  if((d.t==='aj'||d.t==='ajy'||d.t==='nkd'||d.t==='sj'||d.t==='sjm'||d.t==='kg'||d.t==='sl'||d.t==='sly')&&(d.t==='sj'||d.t==='kg'||d.ke===this.id)&&Date.now()-(w['t'+d.t]||0)>700){w['t'+d.t]=Date.now();const bl=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b;if(d.t==='sj'?bl(d.n,30)&&bl(d.m,99)&&bl(d.p,4)&&bl(d.q,9999):d.t==='sjm'?bl(d.q,9999):d.t==='kg'?['tanam','pupuk','siram','panen','kol','padi','muat'].includes(d.g)&&Array.isArray(d.p)&&d.p.length===2&&d.p.every(v=>Number.isFinite(v)&&Math.abs(v)<260):d.t==='sl'||d.t==='sly'?bl(d.j,1):d.t==='aj'?bl(d.j,1)&&Array.isArray(d.p)&&d.p.length===3&&d.p.every(v=>Number.isFinite(v)&&Math.abs(v)<260):true)this.k.lain?.(w,{t:d.t,g:d.g,n:d.n,m:d.m,p:d.p,q:d.q,j:d.j,y:!!d.y})}
   if(d.t==='v'&&this.kode&&(!d.ke||d.ke===this.id)&&JSON.stringify(d).length<12000)this.k.suara(w,d);
   if((d.t==='z'||d.t==='y'||d.t==='b')&&d.ke===this.id&&USAHA.includes(d.u)&&Date.now()-(w['t'+d.t]||0)>1500){w['t'+d.t]=Date.now();if(d.t==='z'&&/^[a-z0-9]{9}$/.test(d.w))this.k.minta(w,d.u,d.w);if(d.t==='y'&&typeof d.s==='string'&&d.s.length<120)this.k.balas(w,d.u,d.s);if(d.t==='b')this.k.setor(w,d.u)}
   if(d.t==='u'&&d.ke===this.id&&PEC.includes(d.n)&&Date.now()-(w.tu||0)>4000){w.tu=Date.now();this.k.uang(w,d.n)}
