@@ -1,32 +1,32 @@
-import {PANDANG,aturPandang,pasangPandang,RINGAN,HP,T,Tumpuk,TANAHLIAT,bola,tabung,buang,pisahBahan,samakanBahan,varian,kotakB} from './alat.js?v=9a610d20';
-import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=9a610d20';
-import {studio} from './studio.js?v=9a610d20';
-import {Rumput,U} from './nyata.js?v=9a610d20';
-import {Santap} from './santap.js?v=9a610d20';
-import {Kunci,AMAN} from './kunci.js?v=9a610d20';
-import {Bicara,lama,sebut} from './bicara.js?v=9a610d20';
-import {Lahan,TANI,BOS,MAKS,JATAH,MUATAN,URUT} from './lahan.js?v=9a610d20';
-import {Sholat} from './sholat.js?v=9a610d20';
-import {Ronda} from './ronda.js?v=9a610d20';
-import {pasangBayang} from './bayang.js?v=9a610d20';
-import {FOTODAKI,dakiT} from './daki.js?v=9a610d20';
-import {Nikah,HATI} from './nikah.js?v=9a610d20';import {Masak} from './masakan.js?v=9a610d20';import {Sinema} from './sinema.js?v=9a610d20';
-import {DAPUR} from './rumah.js?v=9a610d20';import {ARAHSR,diShowroom,JALUR,CADANGAN,PUTAR,alihkan,garisPantai,SUNGAI,HIJAU,diKios,KIOSKU,dSungai,pantai,KUNCIAN,buatRumahVila,lantaiMobil,jarakSungai,PINTU,dekatkan,pisahGanti,sinar,berumput,bukitT,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LADANG,MEJA,MOBIL,JUAL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAHAN,HALANG_CABANG,buatCabang,buatMobil,KULIT,diRuang,dalamRuang,KASIR,keDunia} from './desa.js?v=9a610d20';
-import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=9a610d20';
-import {Bunyi} from './bunyi.js?v=9a610d20';
-import {Suara} from './suara.js?v=9a610d20';
+import {PANDANG,aturPandang,pasangPandang,RINGAN,HP,T,Tumpuk,TANAHLIAT,bola,tabung,buang,pisahBahan,samakanBahan,varian,kotakB} from './alat.js?v=2cbecf0a';
+import {Tokoh,PILIHAN,AWAL,PECAHAN,siapkanOrang} from './tokoh.js?v=2cbecf0a';
+import {studio} from './studio.js?v=2cbecf0a';
+import {Rumput,U} from './nyata.js?v=2cbecf0a';
+import {Santap} from './santap.js?v=2cbecf0a';
+import {Kunci,AMAN} from './kunci.js?v=2cbecf0a';
+import {Bicara,lama,sebut} from './bicara.js?v=2cbecf0a';
+import {Lahan,TANI,BOS,MAKS,JATAH,MUATAN,URUT} from './lahan.js?v=2cbecf0a';
+import {Sholat} from './sholat.js?v=2cbecf0a';
+import {Ronda} from './ronda.js?v=2cbecf0a';
+import {pasangBayang} from './bayang.js?v=2cbecf0a';
+import {FOTODAKI,dakiT} from './daki.js?v=2cbecf0a';
+import {Nikah,HATI} from './nikah.js?v=2cbecf0a';import {Masak} from './masakan.js?v=2cbecf0a';import {Sinema} from './sinema.js?v=2cbecf0a';
+import {DAPUR} from './rumah.js?v=2cbecf0a';import {ARAHSR,diShowroom,JALUR,CADANGAN,PUTAR,alihkan,garisPantai,SUNGAI,HIJAU,diKios,KIOSKU,dSungai,pantai,KUNCIAN,buatRumahVila,lantaiMobil,jarakSungai,PINTU,dekatkan,pisahGanti,sinar,berumput,bukitT,diRumah,diKolam,malamRumah,buatDesa,buatRumah,halangan,tabrak,tinggi,MENARA,TEMPAT,RUMAH,LAMPU,KURSI,RIMBUN,LADANG,MEJA,MOBIL,JUAL,WMOBIL,LAMPUM,MOTOR,buatMotor,LAHAN,HALANG_CABANG,buatCabang,buatMobil,KULIT,diRuang,dalamRuang,KASIR,keDunia} from './desa.js?v=2cbecf0a';
+import {Jaring,SAPAAN,bersih,rapi,tandaKades,sahKades,USAHA} from './jaring.js?v=2cbecf0a';
+import {Bunyi} from './bunyi.js?v=2cbecf0a';
+import {Suara} from './suara.js?v=2cbecf0a';
 
-import {Tv} from './tv.js?v=9a610d20';
-import {buatPlang} from './plang.js?v=9a610d20';
-import {Awan} from './awan.js?v=9a610d20';
-import {Akun} from './akun.js?v=9a610d20';import{muka,formProfil,profilSaya}from'./profil.js?v=9a610d20';
-import {Alam} from './hewan.js?v=9a610d20';
-import {Obrolan} from './obrolan.js?v=9a610d20';
-import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=9a610d20';
-import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian} from './jajan.js?v=9a610d20';
-import {Kerja,GERAK} from './kerja.js?v=9a610d20';
-import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=9a610d20';
-import {Dana,PROYEK,PAPAN} from './dana.js?v=9a610d20';
+import {Tv} from './tv.js?v=2cbecf0a';
+import {buatPlang} from './plang.js?v=2cbecf0a';
+import {Awan} from './awan.js?v=2cbecf0a';
+import {Akun} from './akun.js?v=2cbecf0a';import{muka,formProfil,profilSaya}from'./profil.js?v=2cbecf0a';
+import {Alam} from './hewan.js?v=2cbecf0a';
+import {Obrolan} from './obrolan.js?v=2cbecf0a';
+import {AKSI,nomor,mulaiAksi,Laci} from './aksi.js?v=2cbecf0a';
+import {PENJUAL,Jajan,minuman,MENU,JENIS,jenis,fotoMenu,sajian} from './jajan.js?v=2cbecf0a';
+import {Kerja,GERAK} from './kerja.js?v=2cbecf0a';
+import {Riwayat,tombolBagikan,bagikan,simpanFoto} from './sosmed.js?v=2cbecf0a';
+import {Dana,PROYEK,PAPAN} from './dana.js?v=2cbecf0a';
 let KN;const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),UJI=location.search.includes('uji'),LAIN={cowo:'cewe',cewe:'cowo'};
 // ---- simpanan
 const KUNCI='kampung3d';let S={jk:'cowo',nama:{cowo:'',cewe:''},gaya:structuredClone(AWAL),uang:0,like:10,kenyang:80,hari:1,jam:.12,kerja:0,bekal:[],foto:[],pos:{},online:null,tunai:0,menara:0,rumah:{},mobil:[],parkir:null,sawit:0,salam:0,wid:'',izin:{},usaha:{},setor:0,tahap:0,mulai:false};
@@ -283,7 +283,7 @@ $('ly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  if(b.dataset.sr){const k=rapiKode(b.dataset.sr);if(k){tutupHp();gantiRuang(k)}}
  if(p==='usaha')hal('Usaha',halUsaha());if(p==='buatizin'){const q=$('ki').value.match(/(kafe|angkringan|showroom)-([a-z0-9]{9})/);if(!q)$('kih').textContent='Kode permintaannya tidak ditemukan di pesan itu.';else buatIzin(q[1],q[2]).then(s=>{$('kih').textContent=s;salinTeks(s).then(ok=>{b.textContent=ok?'Kode tersalin, kirim ke warga':'Salin kode di bawah'})})}
  if(p==='mobil')hal('Kendaraan',(S.mobil.map((c,i)=>`<div class="ks"><b>${KEN(c).n}</b><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${c.w};vertical-align:-2px;box-shadow:0 0 0 1px #0003"></span> Milikmu<button class="b" data-pm="${i}">Panggil ke sini</button></div>`).join('')||'<p style="margin-bottom:12px">Kamu belum punya kendaraan.</p>')+`<h3 class="dnh">Mobil</h3>`+JUAL.map(c=>`<div class="ks"><b>${c.n}</b>${rp(c.h)}</div>`).join('')+'<button class="b" data-k="showroom" style="width:100%;margin-bottom:14px">Ke showroom mobil</button>'+`<h3 class="dnh">Motor</h3>`+MOTOR.map(c=>`<div class="ks"><b>${c.n}</b>${rp(c.h)}</div>`).join('')+'<button class="b" data-k="motor" style="width:100%">Ke showroom motor</button>');
- if(p==='suara')hal('Suara dan grafis',[['musik','Musik latar','Lagu kampung yang santai, beda siang dan malam.'],['suara','Suara dunia','Burung, jangkrik, air, langkah, pintu, dan mesin.'],['bicara','Suara orang','Penjual dan warga bicara. Memakai suara bahasa Indonesia bawaan HP.'],['ngaji','Bacaan sholat','Al-Fatihah dan surah pendek juz 30 oleh qari Mishary Rashid Alafasy (alquran.cloud), teks dari Qur\'an Kemenag. Bacaan rukuk sampai salam dari rekaman mNamaz.']].map(([k,n,d])=>`<div class="ks"><b>${n}</b>${d}<button class="b${BY.set[k]?'':' w'}" data-by="${k}" aria-pressed="${!!BY.set[k]}">${BY.set[k]?'Nyala':'Mati'}</button></div>`).join('')+'<p>Kalau tidak terdengar, naikkan volume HP dan matikan mode senyap.</p>'+`<div class="ks"><b>Grafis</b>Otomatis: gambar tajam tapi tetap ringan, dan turun sendiri kalau HP kewalahan. Hemat: paling ringan. Bagus: paling lengkap, untuk HP yang kuat.<div style="display:flex;gap:8px;flex-wrap:wrap">${[['auto','Otomatis'],['hemat','Hemat'],['bagus','Bagus']].map(([k,n])=>`<button class="b${grafis===k?'':' w'}" data-gr="${k}" aria-pressed="${grafis===k}">${n}</button>`).join('')}</div></div><div class="ks"><b>Laju gambar</b>Otomatis: halus saat bergerak, santai saat diam. Adem: 30 gambar per detik terus, untuk HP yang cepat panas atau baterainya boros.<div style="display:flex;gap:8px;flex-wrap:wrap">${[['auto','Otomatis'],['halus','Halus terus'],['adem','Adem']].map(([k,n])=>`<button class="b${LJ.n===k?'':' w'}" data-lj="${k}" aria-pressed="${LJ.n===k}">${n}</button>`).join('')}</div></div><div class="ks"><b>Jarak pandang</b>Makin dekat makin ringan. Dekat memakai kabut tipis di kejauhan.<div style="display:flex;gap:8px;flex-wrap:wrap">${[['dekat','Dekat'],['sedang','Sedang'],['jauh','Jauh']].map(([k,n])=>`<button class="b${PANDANG.n===k?'':' w'}" data-jp="${k}" aria-pressed="${PANDANG.n===k}">${n}</button>`).join('')}</div><p id="ukurlaju">${tulisLaju()}</p>${(()=>{try{const L=JSON.parse(localStorage.getItem("kampunggalat")||"[]");return L.length?`<p style="font-size:13px;opacity:.75">Galat terakhir: ${esc(L.join(" | "))}</p>`:""}catch{return""}})()}</div>`);
+ if(p==='suara')hal('Suara dan grafis',[['musik','Musik latar','Lagu kampung yang santai, beda siang dan malam.'],['suara','Suara dunia','Burung, jangkrik, air, langkah, pintu, dan mesin.'],['bicara','Suara orang','Penjual dan warga bicara. Memakai suara bahasa Indonesia bawaan HP.'],['ngaji','Bacaan sholat','Al-Fatihah dan surah pendek juz 30 oleh qari Mishary Rashid Alafasy (versebyversequran.com), teks dari Qur\'an Kemenag. Bacaan rukuk sampai salam dan aamiin dari rekaman mNamaz.']].map(([k,n,d])=>`<div class="ks"><b>${n}</b>${d}<button class="b${BY.set[k]?'':' w'}" data-by="${k}" aria-pressed="${!!BY.set[k]}">${BY.set[k]?'Nyala':'Mati'}</button></div>`).join('')+'<p>Kalau tidak terdengar, naikkan volume HP dan matikan mode senyap.</p>'+`<div class="ks"><b>Grafis</b>Otomatis: gambar tajam tapi tetap ringan, dan turun sendiri kalau HP kewalahan. Hemat: paling ringan. Bagus: paling lengkap, untuk HP yang kuat.<div style="display:flex;gap:8px;flex-wrap:wrap">${[['auto','Otomatis'],['hemat','Hemat'],['bagus','Bagus']].map(([k,n])=>`<button class="b${grafis===k?'':' w'}" data-gr="${k}" aria-pressed="${grafis===k}">${n}</button>`).join('')}</div></div><div class="ks"><b>Laju gambar</b>Otomatis: halus saat bergerak, santai saat diam. Adem: 30 gambar per detik terus, untuk HP yang cepat panas atau baterainya boros.<div style="display:flex;gap:8px;flex-wrap:wrap">${[['auto','Otomatis'],['halus','Halus terus'],['adem','Adem']].map(([k,n])=>`<button class="b${LJ.n===k?'':' w'}" data-lj="${k}" aria-pressed="${LJ.n===k}">${n}</button>`).join('')}</div></div><div class="ks"><b>Jarak pandang</b>Makin dekat makin ringan. Dekat memakai kabut tipis di kejauhan.<div style="display:flex;gap:8px;flex-wrap:wrap">${[['dekat','Dekat'],['sedang','Sedang'],['jauh','Jauh']].map(([k,n])=>`<button class="b${PANDANG.n===k?'':' w'}" data-jp="${k}" aria-pressed="${PANDANG.n===k}">${n}</button>`).join('')}</div><p id="ukurlaju">${tulisLaju()}</p>${(()=>{try{const L=JSON.parse(localStorage.getItem("kampunggalat")||"[]");return L.length?`<p style="font-size:13px;opacity:.75">Galat terakhir: ${esc(L.join(" | "))}</p>`:""}catch{return""}})()}</div>`);
  for(const[d,u]of[['lj',k=>{LJ.n=k;try{localStorage.setItem('kampunglaju',k)}catch{}}],['jp',k=>{aturPandang(k);try{localStorage.setItem('kampungpandang',k)}catch{}}]])if(b.dataset[d]){u(b.dataset[d]);b.parentElement.querySelectorAll(`[data-${d}]`).forEach(q=>{const y=q===b;q.classList.toggle('w',!y);q.setAttribute('aria-pressed',y)});return}
  if(b.dataset.gr){pilihGrafis(b.dataset.gr);b.parentElement.querySelectorAll('[data-gr]').forEach(q=>{const y=q===b;q.classList.toggle('w',!y);q.setAttribute('aria-pressed',y)})}
  if(b.dataset.by){const k=b.dataset.by;BY.nyala();BY.atur({[k]:BY.set[k]?0:1});S.bunyi=BY.set;simpan();b.textContent=BY.set[k]?'Nyala':'Mati';b.classList.toggle('w',!BY.set[k]);b.setAttribute('aria-pressed',!!BY.set[k])}
@@ -388,7 +388,7 @@ function majuAksi(dt,ls){const s=saya(),p=s.root.position,a=s.aksi;if(!a){dekati
 // ---- pernikahan, masak di rumah, dan mode video
 var NK=new Nikah({S:()=>S,rpc:(n,a)=>akun.rpc(n,a),login:()=>akun.login,masuk:()=>akun.masuk(),simpan,hud,panel,tutup,mulaiPanel:()=>{mode='panel';hud()},kabar,nama:p=>p.kades?rapi(p.nama):bersih(p.nama),hai:()=>{if(jaring.siap)jaring.hai(0)},colek:()=>{for(const w of LW.values())jaring.kirim({t:'nkd',ke:w.id})},acara:q=>{$('pn').hidden=true;tutupObrol();nikah(q)},undangan,halaman:j=>{tutup();bukaHp();$('ly').querySelector(`[data-p=${j}]`)?.click()}});
 var MS=new Masak(D,{saya,pos:()=>saya().root.position,diRumah:p=>diRumah(p||saya().root.position),kabar,panel,tutup,mulaiPanel:()=>{mode='panel';hud()},mode:m=>{mode=m;baru=true;hud()},boleh:()=>!naik&&!tumpang&&!duduk&&!misiK&&['main','hp','panel','foto','obrol'].includes(mode),mata:()=>mataku,makan:(n,e)=>{if(S.kenyang>=100)kabar('Kamu sudah kenyang, tapi tetap enak',2000);santapi('warung',n,e,'bekal')},kirim:o=>jaring.kirim(o),bunyi:n=>BY.main(n),foto:n=>fotoMenu(R,n).u,hud});
-var SN=new Sinema({R,kanvas:$('k'),BY,Warna:T.Color,kabar,keluar:()=>{zum=1;pit=.3;baru=true;hud()}});
+var SN=new Sinema({V2:T.Vector2,ukuran:p=>ukurVideo(p),gambar:()=>gambar(),R,kanvas:$('k'),BY,Warna:T.Color,kabar,keluar:()=>{zum=1;pit=.3;baru=true;hud()}});
 // ---- chat
 function bukaObrol(t){if(mode!=='main')return;mode='obrol';hud();obrolan.buka();if(t==='teman')obrolan.pindah(t)}
 const tutupObrol=()=>{if(mode!=='obrol')return;obrolan.tutup();mode='main';hud()};
@@ -489,7 +489,11 @@ const LJ={hz:60,g:16,n:'auto',ti:0,bagi(s){const m=SN.rekaman?30:SN.on?60:this.n
 for(const n of['pointerdown','pointermove','keydown','wheel'])addEventListener(n,()=>{LJ.ti=performance.now()},{passive:true,capture:true});
 const santai=t=>{if(['main','foto'].includes(mode))return t-LJ.ti>4500&&!arah.x&&!arah.y&&!naik&&!tumpang&&!jari.size&&tapak&&saya().laju<.04&&!saya().aksi&&!(saya().joget>0);return['panel','hp','obrol','sholat','tidur','layar'].includes(mode)&&t-LJ.ti>900};
 pasangPandang(K);
-function ukur(){const w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,MUTU[mutu][0]));R.setSize(w,h,false);K.aspect=w/h;K.fov=w<h?54:48;K.updateProjectionMatrix()}
+// mode video memakai bingkai 16:9 atau 9:16, dan saat merekam ukurannya bisa sampai 4K. p: sisi pendek dalam piksel, 0 pratinjau, null selesai
+function ukurVideo(p){const k=$('k'),bs=alam.bintang?.material;if(bs)bs.size=ukur.b0??bs.size;if(p===null){ukur.v=null;k.style.objectFit=k.style.background='';ukur();return}
+ const w=innerWidth,h=innerHeight,tegak=w<h;p=p||Math.round(Math.min(Math.min(w,h),Math.max(w,h)*9/16)*Math.min(devicePixelRatio||1,MUTU[mutu][0])/2)*2;const q=Math.round(p*8/9)*2,W=tegak?p:q,H=tegak?q:p;ukur.v=[W,H];k.style.objectFit='contain';k.style.background='#000';if(bs){ukur.b0??=bs.size;bs.size=ukur.b0*H/h}
+ R.setPixelRatio(1);R.setSize(W,H,false);K.aspect=W/H;K.fov=tegak?54:48;K.updateProjectionMatrix();const gl=R.getContext();return[W,H,gl.drawingBufferWidth===W&&gl.drawingBufferHeight===H&&!gl.isContextLost()]}
+function ukur(){if(ukur.v){if(!SN.rekaman&&!SN.siapR)ukurVideo(0);return}const w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,MUTU[mutu][0]));R.setSize(w,h,false);K.aspect=w/h;K.fov=w<h?54:48;K.updateProjectionMatrix()}
 addEventListener('resize',ukur);addEventListener('pagehide',()=>jaring.siap&&jaring.kirim({t:'bye'}));const gambar=(b=true)=>{R.shadowMap.needsUpdate=b;PANDANG.on=mode!=='lemari';R.render(D,K);PANDANG.on=false;SN.pita(R)};
 // siapkan semua bahan dan gambar sejak layar pemuatan, supaya tidak tersendat waktu pertama kali melihat sesuatu
 const siapkan=async L=>{const TX=new Set;for(const o of L)for(const m of[].concat(o.material))for(const k in m){const v=m[k];if(v?.isTexture&&v.image&&!v.isVideoTexture)TX.add(v)}try{await Promise.race([Promise.all(L.map(o=>R.compileAsync(o,K,D))),new Promise(r=>setTimeout(r,6000))])}catch{}return[...TX]};
@@ -504,4 +508,4 @@ if(UJI)window.uji={IZ,LJ,santai,PANDANG,aturPandang,jari,suaraObj:()=>suara,klik
 else{let l=performance.now(),r=l,n=0,S1=[];const putar=t=>{requestAnimationFrame(putar);if(document.hidden){l=r=t;return}
  // kecepatan layar HP (60, 90, 120 Hz) diukur, lalu yang digambar dibatasi. Jaraknya selalu rata supaya tidak patah-patah
  const g=t-r;r=t;LJ.g+=(Math.min(g,300)-LJ.g)*.06;if(g>4&&g<60){S1.push(g);if(S1.length>=90){S1.sort((a,b)=>a-b);const z=[30,60,72,90,120,144,165].find(z=>Math.abs(S1[45]*z/1000-1)<.09);if(z)LJ.hz=z;S1=[]}}
- const k=window.lajuG=LJ.bagi(santai(t));if(++n<k)return;n=0;const ms=t-l,dt=Math.min(.05,ms/1000);l=t;maju(SN.on&&SN.lambat?dt*.42:dt);gambar();if(SN.rekaman)SN.bingkai();else jaga(ms,Math.min(1,1000/60/(k*1000/LJ.hz)))};requestAnimationFrame(putar)}
+ const k=window.lajuG=LJ.bagi(santai(t));if(++n<k)return;n=0;if(SN.coba){l=t;return}const ms=t-l,dt=Math.min(.05,ms/1000);l=t;maju(SN.on&&SN.lambat?dt*.42:dt);gambar();if(SN.rekaman)SN.bingkai();else if(!SN.on)jaga(ms,Math.min(1,1000/60/(k*1000/LJ.hz)))};requestAnimationFrame(putar)}

@@ -1,9 +1,9 @@
 // Sholat di mushola: jamaah bersama imam pada waktunya, memilih imam di luar waktu itu, atau sholat sendiri. Bacaan tidak disuarakan.
-import {T} from './alat.js?v=9a610d20';
-import {Tokoh} from './tokoh.js?v=9a610d20';
-import {TEMPAT} from './denah.js?v=9a610d20';
-import {Ngaji,urutan,keras} from './bacaan.js?v=9a610d20';
-import {SHOLAT,jadwal,waktuKini,teksJam,susun,lama,cariGerak,terlewat} from './waktu.js?v=9a610d20';
+import {T} from './alat.js?v=2cbecf0a';
+import {Tokoh} from './tokoh.js?v=2cbecf0a';
+import {TEMPAT} from './denah.js?v=2cbecf0a';
+import {Ngaji,urutan,keras} from './bacaan.js?v=2cbecf0a';
+import {SHOLAT,jadwal,waktuKini,teksJam,susun,lama,cariGerak,terlewat} from './waktu.js?v=2cbecf0a';
 export {SHOLAT,teksJam};
 const PI=Math.PI,[MX,MZ]=TEMPAT.mushola,FL=.49,saf=(i,k)=>[MX-4.7+k*1.175,MZ-3.0+i*1.25];
 export const diMushola=p=>Math.abs(p.x-MX)<5.4&&Math.abs(p.z-MZ)<4.7;
@@ -67,7 +67,7 @@ export class Sholat{
  letak(imam){const p=this.k.saya().root;let t=null;if(imam)t=saf(0,4);else{const pr=this.k.S().jk==='cewe';for(const i of pr?[4,5]:[1,2,3]){const k=KP.find(k=>this.kosong(i,k));if(k!==undefined){t=saf(i,k);break}}t??=saf(pr?5:3,4)}p.position.set(t[0],FL,t[1]);p.rotation.y=PI}
  ikut(){const j=this.jamaah();if(!j)return;const L=susun(SHOLAT[j.n][1],0,j.b),imam=j.im===this.k.jaring.id,m=j.e>0?terlewat(L,j.e):0;this.aku={n:j.n,t0:Date.now()-j.e*1000,m,im:j.im,imam,b:j.b};this.siap(imam);if(m)this.k.kabar(`Kamu terlambat ${m} rakaat. Nanti disempurnakan setelah imam salam.`,4200)}
  sendiri(n){this.aku={n,t0:Date.now()+2500,m:0,im:'',imam:true,solo:true,b:Math.floor(Math.random()*999)};this.siap(true)}
- siap(imam){const o=this.k.saya();this.mundur=0;this.tahan=0;this.ng.buka();this.k.sebelum();this.semua=false;this.nm=0;this.e.querySelector('[data-l]').textContent='Lihat jamaah';this.k.arah(false);if(this.aku.solo){const t=[[2,4],[2,3],[3,4],[3,5],[2,6]].find(([i,k])=>this.kosong(i,k))||[3,4];const[x,z]=saf(...t);o.root.position.set(x,FL,z);o.root.rotation.y=PI}else this.letak(imam);pakaiS(o,this.k.S().gaya[o.jk]);this.k.mode('sholat');this.k.hud();this.e.hidden=false;this.kabari(1)}
+ siap(imam){const o=this.k.saya();this.mundur=0;this.tahan=0;this.ng.buka();this.unduh(this.aku.n,this.aku.b);this.k.sebelum();this.semua=false;this.nm=0;this.e.querySelector('[data-l]').textContent='Lihat jamaah';this.k.arah(false);if(this.aku.solo){const t=[[2,4],[2,3],[3,4],[3,5],[2,6]].find(([i,k])=>this.kosong(i,k))||[3,4];const[x,z]=saf(...t);o.root.position.set(x,FL,z);o.root.rotation.y=PI}else this.letak(imam);pakaiS(o,this.k.S().gaya[o.jk]);this.k.mode('sholat');this.k.hud();this.e.hidden=false;this.kabari(1)}
  kabari(){const a=this.aku;this.tk=Date.now();if(a)this.k.kirim({t:'sh',n:a.n,m:a.m,e:+((Date.now()-a.t0)/1000).toFixed(1),im:a.im,b:a.b})}
  berhenti(selesai){const o=this.k.saya();if(!this.aku)return;this.aku=null;this.mundur=0;this.nm=0;this.ng.henti();this.e.hidden=true;lepasTapak(o);lepasS(o);this.k.kirim({t:'shx'});this.k.mode('main');this.k.sesudah();this.k.hud();if(selesai)this.k.kabar('Sholat selesai. Alhamdulillah.',3000)}
  // gerak pada detik e; m = rakaat yang disempurnakan sendiri setelah imam salam
@@ -83,14 +83,15 @@ export class Sholat{
  // siapa saja yang sedang ikut
  peserta(){const L=['Kamu'];for(const q of this.P||[])if(q.o?.root.visible&&(q.o.sholat&&q.o.sholat!=='duduk'||this.jamaah()))L.push(q.n);for(const w of this.k.LW.values())if(w.o?.sholat)L.push(w.nama);return L}
  // tampilkan dan suarakan bacaan gerakan g
- baca(g,e,aku){const K=this.e.children[1],a=this.aku,L=urutan(g);let q=null;if(L){const v=this.k.suara()?JAHR(a.n)||g[0]!=='sedekap'?1:.4:0,i=g[5]||0;q=this.ng.maju([a.n,g[2],g[0],g[3],g[4]].join(),L,i,v);
+ baca(g,e,aku){const K=this.e.children[1],a=this.aku,L=urutan(g);let q=null;this.ng.ramai=!a.solo&&JAHR(a.n)&&!!g[4];if(L){const v=this.k.suara()?g[0]!=='sedekap'||JAHR(a.n)&&g[4]?1:.55:0,i=g[5]||0;q=this.ng.maju([a.n,g[2],g[0],g[3],g[4]].join(),L,i,v);
    // bacaan belum selesai: gerakannya ikut menunggu, supaya tidak ada yang terpotong
    const kini=performance.now(),dt=Math.min(200,kini-(this.tb||kini));this.tb=kini;if(this.tg!==this.ng.k){this.tg=this.ng.k;this.tahan=0}if(g[1]-i<.35&&this.ng.sibuk&&this.tahan<25000){this.tahan+=dt;a.t0+=dt;if(a.im==='U')this.mundur=(this.mundur||0)+dt/1000;else if(this.J)this.J.t0+=dt}
    const s=susun(SHOLAT[a.n][1],0,a.b),n=s.findIndex(x=>x[2]===g[2]&&x[0]===g[0]&&x[3]===g[3]);if(n>=0&&this.ps!==this.ng.k){this.ps=this.ng.k;this.ng.siapkan(urutan(s[n+1]||g)?.slice(0,5));this.ng.siapkan(urutan(s[n+2]||g)?.slice(0,3))}}
   else{this.ng.henti();if(a.b!==undefined&&this.ps!==a.b){this.ps=a.b;const s=susun(SHOLAT[a.n][1],0,a.b);this.ng.siapkan(urutan(['ihram']));this.ng.siapkan(urutan(s[1]||s[0]).slice(0,8))}}
   if(q&&!q[0]&&!q[1])q=null;const ku=q?q[0]+q[1]+q[4]:'';if(ku!==this.kb){this.kb=ku;K.hidden=!q;if(q){K.children[0].textContent=q[0];K.children[1].textContent=q[1]+(q[4]?`  (${q[4]})`:'')}}}
+ unduh(n,b){const k=n+'_'+b;if(this.ud===k||!this.k.suara())return;this.ud=k;this.ng.simpan(['aamiin-ramai'].concat(susun(SHOLAT[n][1],0,b).flatMap(g=>(urutan(g)||[]).map(q=>q[3]))))}
  // yang sedang di mushola tapi tidak ikut, tetap mendengar imam
- dengar(d){const j=d<17?this.jamaah():null;if(!j||j.e<0||!this.k.suara()){this.ng.henti();return}const g=cariGerak(susun(SHOLAT[j.n][1],0,j.b),j.e),L=g&&keras(g,JAHR(j.n));if(L)this.ng.maju(['d',j.n,g[2],g[0],g[3],g[4]].join(),L,g[5],Math.max(.05,.8*(1-d/17)));else this.ng.henti()}
+ dengar(d){if(d<45&&!this.u0&&this.k.suara()){this.u0=1;this.ng.simpan(['aamiin-ramai',...urutan(['sedekap',0,2,'',0]),...['ruku','bangkit','itidal','sujud','duduk','tahiyat','akhir','kanan','kiri'].flatMap(i=>urutan([i]))].map(q=>typeof q==='string'?q:q[3]))}const j=d<17?this.jamaah():null;if(j)this.unduh(j.n,j.b);if(!j||j.e<0||!this.k.suara()){this.ng.henti();return}const g=cariGerak(susun(SHOLAT[j.n][1],0,j.b),j.e),L=g&&keras(g,JAHR(j.n));this.ng.ramai=true;if(L)this.ng.maju(['d',j.n,g[2],g[0],g[3],g[4]].join(),L,g[5],Math.max(.05,.8*(1-d/17)));else this.ng.henti()}
  orang(dt,d,kam){if(d>46){this.P?.forEach(q=>{if(q.o)q.o.root.visible=false});return}
   this.P??=ORANG.map(([i,n,jk])=>({i,n,o:null,jk}));const j=this.jamaah(),U=this.utama(),H=new Set(this.hadir().map(i=>'N'+i));if(U){H.add('U');H.add('W0');H.add('W1')}
   for(const q of this.P){const on=H.has(q.i)||j&&q.i===j.im;if(!on){if(q.o)q.o.root.visible=false;q.tuju=null;continue}if(!q.o){if(this.bt)continue;this.bt=1;setTimeout(()=>this.bt=0,120);const G=ORANG.find(v=>v[0]===q.i);q.o=new Tokoh(q.jk,G[3]);tanpaSandal(q.o);q.o.root.rotation.y=PI;this.D.add(q.o.root);const[x,z]=saf(...SILA[q.i]);q.o.root.position.set(x,FL,z)}
