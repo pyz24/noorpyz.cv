@@ -1,8 +1,8 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=20429775';
-import {Tokoh,AWAL} from './tokoh.js?v=20429775';
-import {halangan,tinggi,keDunia} from './desa.js?v=20429775';
-import {diKios,KIOS,KIOSKU} from './denah.js?v=20429775';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=9c3e327e';
+import {Tokoh,AWAL} from './tokoh.js?v=9c3e327e';
+import {halangan,tinggi,keDunia} from './desa.js?v=9c3e327e';
+import {diKios,KIOS,KIOSKU} from './denah.js?v=9c3e327e';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z),KK=(id,x,z)=>diKios(KIOSKU[id],x,z),RK=id=>KIOS[KIOSKU[id]][2];
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
@@ -85,7 +85,7 @@ const rak=(id,L,y=.94,z=-4.7)=>L.map((n,i)=>[n,...LK(id,1.95+i%3*.6,z+(i>2?-.2:.
 const PAJANG={kafe:rak('kafe',['Kue cokelat','Es krim','Roti bakar']),resto:rak('resto',['Puding karamel','Nasi goreng','Ayam goreng']),...Object.fromEntries([['angkringan',['Nasi kucing','Sate usus','Gorengan','Klepon']],['alun',['Bakso','Mendoan','Klepon']],['warung',['Tahu aci','Ayam goreng','Pisang goreng','Nasi lengko']]].map(([i,L])=>[i,L.map((n,k)=>[n,...KK(i,.75+k*.40,1.16+(k%2?-.10:.10)),1.085,RK(i)])]))};
 const papanMenu=(R,j)=>{const M=MENU[j],lebar=j==='kafe'||j==='resto',kol=lebar?5:2,br=Math.ceil(M.length/kol),W=lebar?1280:640,sel=lebar?W/kol-12:W/kol-16,ti=lebar?212:M.length>6?164:200,H=100+br*(ti+10)+14,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#2b1c14';x.fillRect(0,0,W,H);x.strokeStyle='#c98a4f';x.lineWidth=14;x.strokeRect(7,7,W-14,H-14);x.fillStyle='#ffe08a';x.textAlign='center';x.textBaseline='middle';x.font='64px Anton, Impact, sans-serif';x.fillText('MENU',W/2,60);
  M.forEach(([n,h],i)=>{const X=(lebar?30:24)+(i%kol)*(sel+(lebar?2:0)),Y=104+(i/kol|0)*(ti+10),f=ti-(lebar?66:62);x.fillStyle='#fffaf0';x.beginPath();x.roundRect?.(X+4,Y,sel-8,ti,14);x.fill();x.drawImage(fotoMenu(R,n).k,X+sel/2-f/2,Y+2,f,f);x.fillStyle='#1c2430';let u=lebar?30:30;do{x.font=`700 ${u}px "DM Sans", sans-serif`;u--}while(x.measureText(n).width>sel-24);x.fillText(n,X+sel/2,Y+ti-(lebar?50:44));x.fillStyle='#d7261e';x.font='700 24px "DM Sans", sans-serif';x.fillText(h+' hati',X+sel/2,Y+ti-18)});
- const p=new T.CanvasTexture(c);p.colorSpace=T.SRGBColorSpace;p.anisotropy=8;return[p,H/W]};
+ const p=lepasKanvas(new T.CanvasTexture(c));p.colorSpace=T.SRGBColorSpace;p.anisotropy=8;return[p,H/W]};
 export class Jajan{
  constructor(D,{label,taruh,R}){this.R=R;Object.assign(this,{D,taruh,P:{},X:{}});for(const j in PENJUAL){const[x,z]=PENJUAL[j];halangan.push({x,z,r:.3})}
   this.l=label('penjual','');this.l.firstChild.style.cssText='white-space:normal;width:max-content;max-width:min(230px,34vw)';for(const j in PAPAN){const[x,z,,,w]=PAPAN[j];if(w<3)halangan.push({x,z,r:.35})}}

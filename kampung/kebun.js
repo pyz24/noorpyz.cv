@@ -1,9 +1,9 @@
 // Kebun sawit di luar kampung, di ujung terusan Jalan Utama: pohon dewasa berbaris segitiga, jalan panen, tumpukan tandan, pos kebun, dan parit.
-import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=20429775';
-import {PELEPAH,sawitTuaG} from './nyata.js?v=20429775';
-import {diSawit,KEBUN,JALUR,jarakKebun} from './denah.js?v=20429775';
-import {tanahNyata} from './nyata.js?v=20429775';
-import {kebunT} from './kota.js?v=20429775';
+import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB} from './alat.js?v=9c3e327e';
+import {PELEPAH,sawitTuaG} from './nyata.js?v=9c3e327e';
+import {diSawit,KEBUN,JALUR,jarakKebun} from './denah.js?v=9c3e327e';
+import {tanahNyata} from './nyata.js?v=9c3e327e';
+import {kebunT} from './kota.js?v=9c3e327e';
 const PI=Math.PI,JX=-150,JZ=-144,PETAK=[-141.3,-134.3],acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(77);
 export const LUBANG=[-4.2,0,4.2].flatMap(x=>[-4.2,0,4.2].map(z=>[PETAK[0]+x,PETAK[1]+z]));
 const jalan=(x,z,m=0)=>Math.abs(x-JX)<1.9+m||Math.abs(z-JZ)<1.7+m,diPetak=(x,z,m=0)=>Math.abs(x-PETAK[0])<6.4+m&&Math.abs(z-PETAK[1])<7+m;

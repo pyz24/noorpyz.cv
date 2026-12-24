@@ -73,3 +73,12 @@ export class Tumpuk{
 export const TANAHLIAT=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,metalness:0});
 export const KILAP=new T.MeshStandardMaterial({vertexColors:true,roughness:.32,metalness:.05});
 export const buang=o=>o?.traverse(m=>{if(m.isMesh&&m.geometry)m.geometry.dispose()});
+
+// kanvas gambar dikosongkan setelah masuk kartu grafis, supaya memori HP tidak penuh dan game tidak tertutup sendiri
+export const lepasKanvas=t=>{t.onUpdate=()=>{t.onUpdate=null;const c=t.image;if(c?.getContext)c.width=c.height=1};return t};
+// bahan yang dipakai benda biasa dan benda berulang dipisah. Kalau dicampur, program gambarnya dihitung ulang tiap kali berganti
+const VR=new Map,kunciB=o=>(o.isInstancedMesh?'i':o.isSkinnedMesh?'s':'n')+(o.instanceColor?'c':'');
+export const varian=(m,o)=>{const k=kunciB(o),q=VR.get(m);if(!q||q.u===k)return m;let c=q.L[k];if(!c){c=q.L[k]=m.clone();c.onBeforeCompile=m.onBeforeCompile;if(Object.hasOwn(m,'customProgramCacheKey'))c.customProgramCacheKey=m.customProgramCacheKey}return c};
+export const pisahBahan=D=>{const N=new Map;D.traverse(o=>{if(!o.isMesh)return;for(const m of[].concat(o.material)){if(m.transparent&&m.side===T.DoubleSide)m.forceSinglePass=true;let q=N.get(m);if(!q)N.set(m,q={});const k=kunciB(o);q[k]=(q[k]||0)+1}});for(const[m,q]of N){const L=Object.entries(q);if(L.length>1)VR.set(m,{u:L.sort((a,b)=>b[1]-a[1])[0][0],L:{}})}D.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(m=>varian(m,o)):varian(o.material,o)})};
+// gambar daun dan lain-lain datang menyusul, jadi salinannya ikut disamakan
+export const samakanBahan=()=>{for(const[m,q]of VR)for(const k in q.L){const c=q.L[k];let u=false;for(const n of['map','alphaMap','normalMap','roughnessMap','emissiveMap'])if(m[n]!==undefined&&m[n]!==c[n]){c[n]=m[n];u=true}c.visible=m.visible;c.opacity=m.opacity;if(m.color)c.color.copy(m.color);if(m.emissive){c.emissive.copy(m.emissive);c.emissiveIntensity=m.emissiveIntensity}if(m.roughness!==undefined)c.roughness=m.roughness;if(u)c.needsUpdate=true}};
