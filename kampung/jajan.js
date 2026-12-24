@@ -1,8 +1,8 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=c2d0dd68';
-import {Tokoh,AWAL} from './tokoh.js?v=c2d0dd68';
-import {halangan,tinggi,keDunia} from './desa.js?v=c2d0dd68';
-import {diKios,KIOS,KIOSKU} from './denah.js?v=c2d0dd68';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar} from './alat.js?v=f0785e00';
+import {Tokoh,AWAL} from './tokoh.js?v=f0785e00';
+import {halangan,tinggi,keDunia} from './desa.js?v=f0785e00';
+import {diKios,KIOS,KIOSKU} from './denah.js?v=f0785e00';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z),KK=(id,x,z)=>diKios(KIOSKU[id],x,z),RK=id=>KIOS[KIOSKU[id]][2];
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
@@ -96,6 +96,7 @@ export class Jajan{
  penjual(j){if(!this.P[j]){const[x,z,r,,jk,gaya,,y]=PENJUAL[j],o=new Tokoh(jk,{...AWAL[jk],...gaya});o.root.position.set(x,y??tinggi({x,z},0),z);o.root.rotation.y=r;this.D.add(o.root);this.P[j]=o}return this.P[j]}
  // ucapan singkat di luar adegan jajan
  ucap(j,t){if(this.P[j]?.masak!==undefined)return;this.kata(t);this.u={j,t:2.6}}
+ bilang(j,t){this.kata(t);this.u=t?{j,t:9}:null}
  kata(t){const e=this.l.firstChild;e.textContent=t;e.hidden=!t}
  // dipanggil setelah semua tokoh bergerak
  gerak(dt,wkt,p,kam){for(const j in PENJUAL){const[x,z,r]=PENJUAL[j],d=Math.hypot(p.x-x,p.z-z);if(d>30){if(this.P[j])this.P[j].root.visible=false;if(this.X[j])this.X[j].visible=false;continue}if(!this.X[j]&&!this.baru){this.baru=1;setTimeout(()=>{this.pajang(j);this.baru=0},60)}else if(this.X[j])this.X[j].visible=true;const o=this.penjual(j);o.root.visible=true;o.jarak(Math.hypot(kam.x-x,kam.z-z));let ar=r;if(o.masak!==undefined)ar=o.masak;else if(o.aksi)ar=o.root.rotation.y;else if(d<4)ar=r+Math.max(-1.1,Math.min(1.1,Math.atan2(Math.sin(Math.atan2(p.x-x,p.z-z)-r),Math.cos(Math.atan2(p.x-x,p.z-z)-r))));o.root.rotation.y+=(ar-o.root.rotation.y)*Math.min(1,dt*5);o.gerak(dt,0,wkt+x)}
