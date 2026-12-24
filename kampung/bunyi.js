@@ -33,6 +33,7 @@ export class Bunyi{
   switch(n){
    case'langkah':{const a=k;// 0 tanah, 1 batu, 2 kayu, 3 air
     if(a===3){s('bandpass',900*r,1700,.24,.16);b(260*r,520,.12,.03)}else if(a===2){b(150*r,80,.09,.12);s('lowpass',900,400,.06,.08)}else if(a===1){s('bandpass',1500*r,700,.055,.11,{q:1.2});b(170*r,95,.05,.05)}else{s('lowpass',900*r,340,.10,.13);s('highpass',4200,3000,.05,.018,{tunda:.02})}break}
+   case'ular':s('highpass',5200,4200,.9,.20,{naik:.12,q:.6});s('bandpass',7000,6200,.7,.10,{tunda:.15});break;
    case'lompat':b(230,420,.16,.06,{tipe:'triangle'});s('bandpass',500,1200,.14,.05);break;
    case'darat':b(130*r,55,.14,.20);s('lowpass',700,240,.12,.14);break;
    case'pintu':for(let i=0;i<5;i++)b((210+i*26)*r,(240+i*30)*r,.09,.018,{tipe:'sawtooth',tunda:.05+i*.075+acak()*.02,saring:900});s('bandpass',2400,1500,.03,.14);b(420,300,.035,.07,{tipe:'square',saring:1600});break;

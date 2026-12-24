@@ -1,11 +1,11 @@
 // Dana Desa: kas bersama di server, papan di kantor desa, dan bangunan yang dibiayainya.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,putar} from './alat.js?v=0a931994';
-import {halangan,LAMPU,lampu} from './desa.js?v=0a931994';
-import {JALUR,titikJalan} from './denah.js?v=0a931994';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,tabung,donat,kotakB,putar} from './alat.js?v=c4f9a3bf';
+import {halangan,LAMPU,lampu} from './desa.js?v=c4f9a3bf';
+import {JALUR,titikJalan} from './denah.js?v=c4f9a3bf';
 const PI=Math.PI;
 export const PROYEK={jalan:{n:'Perbaikan jalan',h:1500000,d:'Lubang ditambal dan jalan diaspal baru.'},lampu:{n:'Lampu jalan tambahan',h:2000000,d:'Tujuh lampu di jalan yang masih gelap.'},air:{n:'Menara air bersih',h:2500000,d:'Dibangun di barat laut alun-alun, dekat kebun sawit.',k:[-38,-30]},bermain:{n:'Taman bermain',h:3000000,d:'Perosotan dan ayunan di timur alun-alun, dekat Kafe.',k:[30.5,-17]}};
 export const PAPAN=[-2.6,-46.4];
-const lubang=()=>{const t=new Tumpuk;let i=0;for(const j of JALUR)for(const[X,Z,r]of titikJalan(j.p,8.5,6)){if(Math.abs(X)>90||Math.abs(Z)>98)continue;i++;const g=((i*7)%5-2)*.55,x=X+Math.cos(r)*g,z=Z-Math.sin(r)*g;t.isi(tabung(1,1,1,9),'#3a3b3f',{p:[x,.012,z],s:[.62+i%3*.14,.012,.5+i%4*.09],r:[0,i,0]});t.isi(tabung(1,1,1,9),i%3?'#2b2c30':'#46545c',{p:[x+.03,.015,z],s:[.44+i%3*.1,.014,.34+i%4*.07],r:[0,i+.4,0]});for(let k=0;k<4;k++){const u=i+k*1.7;t.isi(kotakB(.09,.05,.08,.01),'#55575c',{p:[x+Math.cos(u)*(.75+i%3*.14),.03,z+Math.sin(u)*.68],r:[0,u,0]})}}return t.jadi(TANAHLIAT,false)};
+const CK=new T.CircleGeometry(1,9).rotateX(-PI/2);const lubang=()=>{const t=new Tumpuk;let i=0;for(const j of JALUR)for(const[X,Z,r]of titikJalan(j.p,13,6)){if(Math.abs(X)>90||Math.abs(Z)>98)continue;i++;const g=((i*7)%5-2)*.55,x=X+Math.cos(r)*g,z=Z-Math.sin(r)*g;t.isi(CK,'#3a3b3f',{p:[x,.018,z],s:[.62+i%3*.14,1,.5+i%4*.09],r:[0,i,0]});t.isi(CK,i%3?'#2b2c30':'#46545c',{p:[x+.03,.022,z],s:[.44+i%3*.1,1,.34+i%4*.07],r:[0,i+.4,0]});for(let k=0;k<0;k++){const u=i+k*1.7;t.isi(kotakB(.09,.05,.08,.01),'#55575c',{p:[x+Math.cos(u)*(.75+i%3*.14),.03,z+Math.sin(u)*.68],r:[0,u,0]})}}return t.jadi(TANAHLIAT,false)};
 // aspal baru: pita mengikuti jalan
 const pita=(P,w,y,ds)=>{const V=[],I=[];let u=0,n=0;P.forEach(([x,z],i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,e=-(b[1]-a[1])/l*w/2,f=(b[0]-a[0])/l*w/2;V.push(x+e,y,z+f,x-e,y,z-f);if(i){const o=i*2-2;I.push(o,o+2,o+1,o+1,o+2,o+3)}});const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(V,3));g.setIndex(I);g.computeVertexNormals();return g};
 const aspal=()=>{const G=new T.Group,A=new T.MeshStandardMaterial({color:'#3c3e43',roughness:.9,side:T.DoubleSide}),t=new Tumpuk;JALUR.forEach((j,n)=>{const m=new T.Mesh(pita(j.p,j.w,.012+n*.0012),A);m.receiveShadow=true;G.add(m);if(j.g)for(const[x,z,r]of titikJalan(j.p,3,2))t.isi(kotakB(.17,.006,1.5,.001),'#ffffff',{p:[x,.026,z],r:[0,r,0]})});G.add(t.jadi(TANAHLIAT,false));return G};

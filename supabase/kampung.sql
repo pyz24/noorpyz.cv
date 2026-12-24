@@ -240,6 +240,15 @@ select d.k,d.us,d.n,d.j,d.bj,d.s,d.o,d.h,case when d.h='teman' and d.o and d.r<>
 from d order by d.s desc,(d.h='masuk') desc,(d.h='teman') desc,d.kd desc,d.o desc,lower(d.n),d.k limit 30 offset greatest(0,least(coalesce(p_lewat,0),5000));
 end $$;
 
+-- kapan terakhir online, untuk daftar warga
+create or replace function public.kampung_terakhir(p_kode text[]) returns table(kode text,lihat timestamptz) language plpgsql stable security definer set search_path='' as $$
+declare u uuid := kampung.saya();
+begin
+return query select w.kode,w.lihat from kampung.warga w where w.kode=any(p_kode[1:40]) and not exists(select 1 from kampung.blokir x where x.a=w.id and x.b=u);
+end $$;
+revoke all on function public.kampung_terakhir(text[]) from public,anon;
+grant execute on function public.kampung_terakhir(text[]) to authenticated;
+
 drop function if exists public.kampung_ramai_baca(text);
 create function public.kampung_ramai_baca(p_ruang text default '') returns table(id bigint,kode text,saya boolean,nama text,isi text,waktu timestamptz,kades boolean) language plpgsql stable security definer set search_path='' as $$
 declare u uuid := kampung.saya();

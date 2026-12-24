@@ -1,7 +1,7 @@
 // Rumah kepala desa: ruang bawah menyatu tanpa sekat, dua ruang setinggi dua lantai, dinding kaca, garasi kaca, balkon senja.
 // Titik lokal sama dengan rumah.js: x ke timur, z ke arah jalan. Lantai bawah FL, lantai atas Y2.
-import {T,Tumpuk,DEKAT} from './alat.js?v=0a931994';
-import {bahanApi} from './vila.js?v=0a931994';
+import {T,Tumpuk,DEKAT} from './alat.js?v=c4f9a3bf';
+import {bahanApi} from './vila.js?v=c4f9a3bf';
 const PI=Math.PI,HT='#17191c',EMAS='#b8965a',KREM='#e9e2d4',ABU='#8f8b84',LMP='#ffe2ac';
 export const MALAMI={value:0};
 // ---- gambar bahan, semuanya bisa diulang tanpa sambungan
@@ -11,11 +11,11 @@ const gambar=(n,f)=>{const c=document.createElement('canvas');c.width=c.height=n
 const urat=(u,v,k,a,t=9)=>{const w=fb(u,v,3)*a+fb(u+.37,v+.11,7)*a*.45,s=Math.abs(Math.sin((u*k+v*(k-1)+w)*PI));return Math.pow(1-s,t)},cm=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
 const CITRA={
  // lantai marmer: lempeng besar, dua kali dua, nat tipis
- marmer:()=>gambar(512,(u,v)=>{const i=u*2|0,j=v*2|0,a=u*2%1,b=v*2%1,g=Math.min(a,b,1-a,1-b)<.0035,q=(i*2+j)*.23,p=[(u+q)%1,(v+q*1.7)%1],n=fb(p[0],p[1],4),m=fb(p[1],p[0],6),k=urat(p[0],p[1],2,.75,20)*Math.max(0,m*1.7-.45)+urat(p[1],p[0],3,.55,34)*Math.max(0,n*1.6-.6)*.7,l=urat(p[0],p[1],2,.75,3)*.16;let c=cm([243,240,235],[228,223,214],n*1.1);c=cm(c,[196,188,176],l);c=cm(c,[158,143,122],Math.min(.62,k*.62));return g?[205,198,187]:c}),
- batu:()=>gambar(512,(u,v)=>{const j=Math.floor(v*4),o=(j%2)*.5,a=(u+o)*2%1,b=v*4%1,g=Math.min(a,1-a)<.004||Math.min(b,1-b)<.010,n=fb(u,v,3,18),m=fb(u+.4,v,16,40),l=NL[(Math.floor(((u+o)%1)*2)*7+j*13)%4096];let c=cm([224,214,198],[190,177,157],n*1.0+(l-.5)*.45);if(m>.68)c=cm(c,[150,136,116],(m-.68)*3);return g?[142,131,115]:c}),
- gelap:()=>gambar(512,(u,v)=>{const n=fb(u,v,4),m=fb(v,u,5),k=urat(u,v,2,.95,26)*Math.max(0,m*2-.6)+urat(v,u,3,.7,46)*Math.max(0,n*2-.75)*.6;return cm(cm([48,48,51],[31,32,35],n),[212,198,174],Math.min(.72,k))}),
+ marmer:()=>gambar(384,(u,v)=>{const i=u*2|0,j=v*2|0,a=u*2%1,b=v*2%1,g=Math.min(a,b,1-a,1-b)<.0035,q=(i*2+j)*.23,p=[(u+q)%1,(v+q*1.7)%1],n=fb(p[0],p[1],4),m=fb(p[1],p[0],6),k=urat(p[0],p[1],2,.75,20)*Math.max(0,m*1.7-.45)+urat(p[1],p[0],3,.55,34)*Math.max(0,n*1.6-.6)*.7,l=urat(p[0],p[1],2,.75,3)*.16;let c=cm([243,240,235],[228,223,214],n*1.1);c=cm(c,[196,188,176],l);c=cm(c,[158,143,122],Math.min(.62,k*.62));return g?[205,198,187]:c}),
+ batu:()=>gambar(384,(u,v)=>{const j=Math.floor(v*4),o=(j%2)*.5,a=(u+o)*2%1,b=v*4%1,g=Math.min(a,1-a)<.004||Math.min(b,1-b)<.010,n=fb(u,v,3,18),m=fb(u+.4,v,16,40),l=NL[(Math.floor(((u+o)%1)*2)*7+j*13)%4096];let c=cm([224,214,198],[190,177,157],n*1.0+(l-.5)*.45);if(m>.68)c=cm(c,[150,136,116],(m-.68)*3);return g?[142,131,115]:c}),
+ gelap:()=>gambar(384,(u,v)=>{const n=fb(u,v,4),m=fb(v,u,5),k=urat(u,v,2,.95,26)*Math.max(0,m*2-.6)+urat(v,u,3,.7,46)*Math.max(0,n*2-.75)*.6;return cm(cm([48,48,51],[31,32,35],n),[212,198,174],Math.min(.72,k))}),
  // papan kayu: 8 papan, serat memanjang ke arah u
- kayu:()=>gambar(512,(u,v)=>{const p=v*8|0,b=v*8%1,q=NL[p*31+5],a=(u+q)%1,g=b<.012||b>.988||Math.abs(a-.5)<.0016,s=ns(a*3,v*96+q*40,3,96)*.5+ns(a*7,v*190,7,190)*.3+ns(a*2,v*30,2,30)*.4,l=Math.sin((v*40+fb(a,v,2,6)*7)*PI)*.5+.5;let c=cm([172,133,94],[114,82,55],s*.72+l*.16+(q-.5)*.34);return g?[62,40,25]:c}),
+ kayu:()=>gambar(384,(u,v)=>{const p=v*8|0,b=v*8%1,q=NL[p*31+5],a=(u+q)%1,g=b<.012||b>.988||Math.abs(a-.5)<.0016,s=ns(a*3,v*96+q*40,3,96)*.5+ns(a*7,v*190,7,190)*.3+ns(a*2,v*30,2,30)*.4,l=Math.sin((v*40+fb(a,v,2,6)*7)*PI)*.5+.5;let c=cm([172,133,94],[114,82,55],s*.72+l*.16+(q-.5)*.34);return g?[62,40,25]:c}),
  kain:()=>gambar(256,(u,v)=>{const a=Math.sin(u*PI*128),b=Math.sin(v*PI*128),k=226+a*b*13+(ns(u*64,v*64,64,64)-.5)*34;return[k,k,k]}),
  bulu:()=>gambar(256,(u,v)=>{const k=206+(ns(u*64,v*64,64,64)-.5)*70+(ns(u*32,v*32,32,32)-.5)*40;return[k,k,k]}),
  cat:()=>gambar(256,(u,v)=>{const k=247+(ns(u*64,v*64,64,64)-.5)*7+(fb(u,v,4)-.5)*7;return[k,k,k]})};
@@ -28,7 +28,7 @@ let BH;export const bahan=()=>BH||=(()=>{const C={};for(const k in CITRA)C[k]=CI
 let BY;const bayang=()=>{if(BY)return BY;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),I=x.createImageData(64,64);for(let j=0;j<64;j++)for(let i=0;i<64;i++){const a=Math.min(1,Math.min(i,63-i)/17),b=Math.min(1,Math.min(j,63-j)/17),s=v=>v*v*(3-2*v);I.data[(j*64+i)*4+3]=255*s(a)*s(b)}x.putImageData(I,0,0);const t=new T.CanvasTexture(c);return BY=new T.MeshBasicMaterial({color:'#120d08',map:t,transparent:true,opacity:.46,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})};
 let CH;const cahaya=()=>{if(CH)return CH;const c=document.createElement('canvas');c.width=4;c.height=64;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(255,214,150,.9)');g.addColorStop(.35,'rgba(255,205,140,.32)');g.addColorStop(1,'rgba(255,200,130,0)');x.fillStyle=g;x.fillRect(0,0,4,64);return CH=new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.42,side:T.DoubleSide,toneMapped:false})};
 // tempel gambar menurut arah permukaan, ukurannya mengikuti meter sebenarnya
-export const jadiU=(t,mat,s,by)=>{const P=t.p,N=t.n,n=P.length/3,U=new Float32Array(n*2);if(s)for(let i=0;i<n;i+=3){let a=0,b=0,c=0;for(let k=0;k<3;k++){a+=Math.abs(N[(i+k)*3]);b+=Math.abs(N[(i+k)*3+1]);c+=Math.abs(N[(i+k)*3+2])}for(let k=0;k<3;k++){const o=(i+k)*3,x=P[o],y=P[o+1],z=P[o+2],q=(i+k)*2;if(b>=a&&b>=c){U[q]=x/s;U[q+1]=z/s}else if(a>c){U[q]=(t.tegak?y:z)/s;U[q+1]=(t.tegak?z:y)/s}else{U[q]=(t.tegak?y:x)/s;U[q+1]=(t.tegak?x:y)/s}}}const m=t.jadi(mat,by);if(s)m.geometry.setAttribute('uv',new T.BufferAttribute(U,2));return m};
+export const jadiU=(t,mat,s,by)=>{const P=t.p,N=t.n,n=P.length/3,U=new Float32Array(n*2);if(s)for(let i=0;i<n;i+=3){let a=0,b=0,c=0;for(let k=0;k<3;k++){a+=Math.abs(N[(i+k)*3]);b+=Math.abs(N[(i+k)*3+1]);c+=Math.abs(N[(i+k)*3+2])}for(let k=0;k<3;k++){const o=(i+k)*3,x=P[o],y=P[o+1],z=P[o+2],q=(i+k)*2;if(b>=a&&b>=c){U[q]=x/s;U[q+1]=z/s}else if(a>c){U[q]=(t.tegak?y:z)/s;U[q+1]=(t.tegak?z:y)/s}else{U[q]=(t.tegak?y:x)/s;U[q+1]=(t.tegak?x:y)/s}}}return t.jadi(mat,by,s?U:undefined)};
 
 export function rancang({X,Z,G,t,K,C,PN,P,blok,kam,daf,lk,kursi,lampu,pagar,atur,LANTAIBAWAH:FL,ing,kotak,kotakB,tabung,bola,kapsul,donat,putar,CERMIN,KACA,tv}){
  const H1=3.25,Y2=FL+H1+.25,H2=3.0,ATAP=Y2+H2,S={},AO=[],GL=[];
@@ -149,7 +149,7 @@ export function rancang({X,Z,G,t,K,C,PN,P,blok,kam,daf,lk,kursi,lampu,pagar,atur
  atur(FL,H1);Y=FL;
 
  // ==== sisi luar: atap melayang dengan soffit kayu, bingkai putih, kisi, kanopi, lampu
- const atap=(x1,z1,x2,z2,y,tb)=>{const x=(x1+x2)/2,z=(z1+z2)/2,w=x2-x1,d=z2-z1;kt('luarcat',x,y+tb/2+.05,z,w,tb,d,'#f6f3ec');kt('luar',x,y+tb+.07,z,w+.06,.05,d+.06,HT);kt('luarkayu',x,y+.035,z,w-.06,.03,d-.06,'#d9b78f');kam(x,z,w,d,y,y+tb+.1)};
+ const atap=(x1,z1,x2,z2,y,tb)=>{const x=(x1+x2)/2,z=(z1+z2)/2,w=x2-x1,d=z2-z1;kt('luarcat',x,y+tb/2+.05,z,w,tb,d,'#f6f3ec');kt('luar',x,y+tb+.07,z,w+.06,.05,d+.06,'#b9b5ab');kt('luarkayu',x,y+.035,z,w-.06,.03,d-.06,'#d9b78f');kam(x,z,w,d,y,y+tb+.1)};
  atap(-W-1.5,-6.3,8.4,6.7,ATAP,.30);atap(7.0,A-.9,E+1.3,F+1.7,ATAP+.02,.46);for(const[a,b,c,d]of[[-W-1.4,6.6,8.3,6.6],[7.2,F+1.6,E+1.2,F+1.6],[-W-1.4,-6.2,-W-1.4,6.6]])kt('nyala',(a+c)/2,ATAP+.03,(b+d)/2,Math.max(.03,c-a),.02,Math.max(.03,d-b),LMP);
  for(let i=0;i<4;i++)q('luar',kotakB(1.6,.04,1.0,.01),'#16243c',[-5+i*1.75,ATAP+.62,-2.4],[.30,0,0]);
  // kotak kayu di atas garasi

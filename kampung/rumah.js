@@ -1,9 +1,9 @@
 // Enam rumah yang bisa dimasuki: dinding dengan jendela kaca, pintu yang membuka sendiri, perabot tiap ruangan, tangga, dan kolam renang.
 // Titik lokal: x ke kanan, z ke arah jalan. Arah rumah hanya 0 atau PI, jadi balok lantainya selalu lurus.
-import {DEKAT,T,Tumpuk,TANAHLIAT,bola as bolaP,tabung as tabungP,kotak,putar as putarP} from './alat.js?v=0a931994';
-import {rancang,MALAMI} from './istana.js?v=0a931994';
-import {U} from './nyata.js?v=0a931994';
-import {permukaan,kaustik} from './alun.js?v=0a931994';
+import {DEKAT,T,Tumpuk,TANAHLIAT,bola as bolaP,tabung as tabungP,kotak,putar as putarP} from './alat.js?v=c4f9a3bf';
+import {rancang,MALAMI} from './istana.js?v=c4f9a3bf';
+import {U} from './nyata.js?v=c4f9a3bf';
+import {permukaan,kaustik} from './alun.js?v=c4f9a3bf';
 // bentuk hemat segitiga, karena satu rumah berisi ratusan benda
 const SM=new Map,ing=(k,f)=>{let g=SM.get(k);if(!g)SM.set(k,g=f());return g},bola=(w=12,h=9)=>bolaP(Math.min(w,12),Math.min(h,8)),tabung=(a,b,t,n=14,c)=>tabungP(a,b,t,Math.min(n,Math.max(a,b)<.03?6:Math.max(a,b)<.1?10:18),c),kapsul=(r,p)=>ing('k'+r+','+p,()=>new T.CapsuleGeometry(r,p,2,7)),donat=(R,r,l=Math.PI*2)=>ing('d'+[R,r,l],()=>new T.TorusGeometry(R,r,5,l>4?18:9,l)),putar=(t,n=18)=>putarP(t,Math.min(n,18)),
  kotakB=(x,y,z,r=.03)=>ing('b'+[x,y,z,r],()=>{if(Math.min(x,y,z)<.035)return kotak(x,y,z);r=Math.min(r,x/2.2,y/2.2,z/2.2);const P=[],N=[],I=[],h=[x/2,y/2,z/2],id={},v=(s,m)=>{const k=s+'|'+m;if(id[k]!==undefined)return id[k];const S=s.split(',').map(Number),p=S.map((q,i)=>q*(h[i]-(i===m?0:r))),n=S.map((q,i)=>q*(i===m?1:.28)),l=Math.hypot(...n);P.push(...p);N.push(...n.map(q=>q/l));return id[k]=P.length/3-1},f=(...q)=>{const a=q.map(i=>new T.Vector3(P[i*3],P[i*3+1],P[i*3+2])),n=a[1].clone().sub(a[0]).cross(a[2].clone().sub(a[0])),c=a[0].clone().add(a[1]).add(a[2]),b=n.dot(c)>0?q:[...q].reverse();for(let i=1;i<b.length-1;i++)I.push(b[0],b[i],b[i+1])};
@@ -106,7 +106,7 @@ export function bangunRumah(ke,X,Z,ry,cat,gt,daf){const S=ry?-1:1,G=new T.Group,
   // WC
   b?P.jongkok(a-.65,-d+.75,0):P.kloset(a-.6,-d+.48,0);P.bak(cx+.62,-d+.58,0);P.wastafel(a-.38,wz-.62,-PI/2,.55);if(!b)P.shower(cx+1.65,-d+.6,0);lampu(2.2,-1.9);
   // luar
-  const td=1.7;teras(0,d+td/2+.08,W-.4,td,[[-a+.4,d+td-.1,2.6,b?'bambu':0],[a-.4,d+td-.1,2.6,b?'bambu':0],...(b?[[-.9,d+td-.1,2.6,'bambu'],[.95,d+td-.1,2.6,'bambu']]:[])]);atp(W+1.3,Dp+td+1.1,b?2.3:2.0,b?W+1.3:W-3.2,FL+H+.08,td/2-.05);
+  const td=1.7;teras(0,d+td/2+.08,W-.4,td,[[-a+.4,d+td-.1,2.6,b?'bambu':0],[a-.4,d+td-.1,2.6,b?'bambu':0],...(b?[[-.9,d+td-.1,2.6,'bambu'],[.95,d+td-.1,2.6,'bambu']]:[])]);if(b)atp(W+1.3,Dp+td+1.1,2.3,W+1.3,FL+H+.08,td/2-.05);else{atp(10.4,10.4,1.1,5.8,FL+H+.08,td/2-.05,3.0);atp(6.0,3.2,2.5,2.4,FL+H+1.16,td/2-.05,0);for(const s of[-1,1])t.isi(putar([[0,0],[.07,0],[.10,.12],[.03,.2],[.05,.3],[0,.5]],14),gelap(gt,.8),{p:[s*1.2,FL+H+3.62,td/2-.05]})}
   if(b){for(const s of[-1,1]){const g=new T.Shape([new T.Vector2(-(Dp+td)/2-.4,0),new T.Vector2((Dp+td)/2+.4,0),new T.Vector2(0,2.12)]);t.isi(new T.ExtrudeGeometry(g,{depth:.08,bevelEnabled:false}),cat,{p:[s*a-.04,FL+H+.10,td/2-.05],r:[0,-PI/2,0]})}for(const s of[-1,1]){for(let i=0;i<Math.round(Dp/.34);i++)t.isi(tabung(.03,.03,H,8),i%2?'#c9a562':'#bb9450',{p:[s*(a+.09),FL+H/2,-d+.17+i*.34]})}for(let i=0;i<Math.round(W/.34);i++)t.isi(tabung(.03,.03,H,8),i%2?'#c9a562':'#bb9450',{p:[-a+.17+i*.34,FL+H/2,-d-.09]});t.isi(kotakB(1.5,.08,.42,.02),'#a5803f',{p:[-2.3,FL+.44,d+.45]});for(const s of[-1,1])t.isi(tabung(.035,.035,.42,8),'#8a6a3c',{p:[-2.3+s*.6,FL+.21,d+.45]});blok(-2.3,d+.45,1.5,.42,0,.6,{perabot:1});for(const u of[-2.65,-1.95])kursi(u,d+.45,0,.50)}
   else{for(const s of[-1,1]){t.isi(kotakB(.52,.06,.48,.02),KY3,{p:[-2.2+s*.55,FL+.42,d+.55]});t.isi(kotakB(.52,.52,.06,.02),KY3,{p:[-2.2+s*.55,FL+.70,d+.32],r:[-.12,0,0]});for(const q of[-1,1])for(const e of[-1,1])t.isi(tabung(.02,.02,.42,8),KY,{p:[-2.2+s*.55+q*.22,FL+.21,d+.55+e*.2]});blok(-2.2+s*.55,d+.52,.5,.5,0,.6,{perabot:1});kursi(-2.2+s*.55,d+.58,0,.48)}lampuD(.95,FL+2.0,d+.14);t.isi(kotakB(.78,.55,.30,.03),'#eceeee',{p:[a+.26,FL+1.9,-1.5],r:[0,PI/2,0]});t.isi(tabung(.2,.2,.02,22),'#3a3d42',{p:[a+.42,FL+1.9,-1.4],r:[0,0,PI/2]})}pot(-a+.5,d+td+.45);pot(a-.6,d+td+.45,.9)}
  if(ke===2){// joglo: pendopo, ruang keluarga, dapur dan ruang makan, dua kamar, kamar mandi

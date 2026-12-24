@@ -1,13 +1,14 @@
 // Bukit Kabut: dataran tinggi berundak dengan sawah terasering, kol, wortel, ubi, dan teh. Kabut turun malam sampai pagi.
-import {T,Tumpuk,TANAHLIAT,tabung,kotakB,bola,kapsul,donat} from './alat.js?v=0a931994';
-import {tanahNyata,U,BTANAM,DAUN} from './nyata.js?v=0a931994';
-import {hijauT,putar,PUTAR} from './denah.js?v=0a931994';
+import {T,Tumpuk,TANAHLIAT,tabung,kotakB,bola,kapsul,donat} from './alat.js?v=c4f9a3bf';
+import {tanahNyata,U,BTANAM,DAUN} from './nyata.js?v=c4f9a3bf';
+import {dakiT} from './daki.js?v=c4f9a3bf';
+import {hijauT,putar,PUTAR} from './denah.js?v=c4f9a3bf';
 const PI=Math.PI,CX=-27,CZ=-53,AX=23.5,AZ=13.2,JL=-25,K=5,NA=1.25,KP=K*1.12,Z0=-39.7,Z1=-49.7,ATAS=K*NA,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(91),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const mentah=(x,z)=>(1-Math.hypot((x-CX)/AX,(z-CZ)/AZ)+.045*Math.sin(x*.33+1)+.035*Math.sin(z*.47+x*.21)+.018*Math.sin(x*.93-z*.4))*KP;
 const tepi=()=>1;
 // tinggi bukit di titik x, z. Nol di luar bukit
 const bukitL=(x,z)=>{if(x<-53||x>-1||z<-69||z>-38.4)return 0;const v=Math.min(K-.001,mentah(x,z));let h=0;if(v>0){const i=Math.floor(v),f=v-i;h=NA*(i+hal(0,.17,f));if(i<2&&f>.17&&f<.30)h+=.11*Math.sin((f-.17)/.13*PI);else if(i>1&&i<4&&f>.24)h+=.055*Math.sin(f*PI*2*4.5)}h*=tepi(x,z);const d=Math.abs(x-JL);if(d<1.5&&z<Z0+.3&&z>Z1-1.2){const r=ATAS*Math.max(0,Math.min(1,(Z0-z)/(Z0-Z1))),u=hal(1.5,1.05,d);h+=(r-h)*u}return h};
-export const bukitT=(x,z)=>Math.max(hijauT(x,z),bukitL(...putar('bukit',x,z)));
+export const bukitT=(x,z)=>z>105?dakiT(x,z):Math.max(hijauT(x,z),bukitL(...putar('bukit',x,z)));
 // titik pada undakan i, baris f, arah a
 const cari=(i,f,a)=>{const c=Math.cos(a),s=Math.sin(a);let r=1-(i+f)/KP;for(let n=0;n<7;n++)r+=(mentah(CX+c*r*AX,CZ+s*r*AZ)-(i+f))/KP*.9;return[CX+c*r*AX,CZ+s*r*AZ]};
 const baris=(i,F,jarak,jatuh)=>{for(const f of F){let a=0;while(a<PI*2){const[x,z]=cari(i,f,a),[p,q]=cari(i,f,a+.02),l=Math.max(.02,Math.hypot(p-x,q-z)/.02);a+=jarak/l;if(Math.abs(x-JL)<1.75&&z>CZ-1||tepi(x,z)<.98||a>PI*2)continue;jatuh(x,z,a,l)}}};

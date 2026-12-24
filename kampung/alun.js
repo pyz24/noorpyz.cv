@@ -1,6 +1,7 @@
 // Alun-alun: lantai batu berpola, air mancur bertingkat dengan ikan koi, pagar batu, pilar gerbang, dan tiang bendera.
-import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=0a931994';
-import {tanahNyata,U} from './nyata.js?v=0a931994';
+import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=c4f9a3bf';
+import {tanahNyata,U} from './nyata.js?v=c4f9a3bf';
+import {dalam} from './denah.js?v=c4f9a3bf';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(23),BT='#cfc6b6',BT2='#b7ad9b',BG='#8f8676',EM='#b8893a';
 // lantai belah ketupat. Titik lokal: a ke timur laut, b ke tenggara. Sisi timur laut dan barat laut berpaving untuk kios
 const lantai=()=>{const N=2048,S=43,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),k=N/S,P=v=>N/2+v*k,lk=(r,w)=>{x.fillStyle=w;x.beginPath();x.arc(P(0),P(0),r*k,0,7);x.fill()},jl=(a,b,e,f,w)=>{x.fillStyle=w;x.fillRect(P(a),P(b),(e-a)*k,(f-b)*k)};x.fillStyle='#8a8273';x.fillRect(0,0,N,N);
@@ -14,7 +15,7 @@ const lantai=()=>{const N=2048,S=43,c=document.createElement('canvas');c.width=c
  lkGaris(x,P,k);x.strokeStyle='#d8cfbf';x.lineWidth=.5*k;x.strokeRect(P(-21.2),P(-21.2),42.4*k,42.4*k);
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const m=new T.Mesh(new T.PlaneGeometry(S,S).rotateX(-PI/2).rotateY(PI/4),tanahNyata(new T.MeshStandardMaterial({map:t,roughness:.85})));m.position.y=.025;m.receiveShadow=true;return m};
 // petak rumput dalam titik lokal lantai. Sisi kios (a besar dan b kecil) lebih pendek
-const PETAK=()=>{const L=[],w=1.75,d=2.35,o=19.4,s=11.0;const T8=(X,Y,dx)=>{const A=Math.sqrt(10.6*10.6-w*w),r=10.6/Math.SQRT2,e=d/Math.SQRT2,q=[];q.push([A,w]);const a1=Math.atan2(w,A),a2=PI/4-Math.asin(d/10.6);for(let i=1;i<6;i++){const a=a1+(a2-a1)*i/5;q.push([Math.cos(a)*10.6,Math.sin(a)*10.6])}if(X-d*Math.SQRT2>q[q.length-1][0]+.3)q.push([X,X-d*Math.SQRT2]);q.push([X,w]);return q};
+const PETAK=()=>{const L=[],w=1.75,d=2.35,o=19.4,s=13.3;const T8=(X,Y,dx)=>{const A=Math.sqrt(10.6*10.6-w*w),r=10.6/Math.SQRT2,e=d/Math.SQRT2,q=[];q.push([A,w]);const a1=Math.atan2(w,A),a2=PI/4-Math.asin(d/10.6);for(let i=1;i<6;i++){const a=a1+(a2-a1)*i/5;q.push([Math.cos(a)*10.6,Math.sin(a)*10.6])}if(X-d*Math.SQRT2>q[q.length-1][0]+.3)q.push([X,X-d*Math.SQRT2]);q.push([X,w]);return q};
  for(const[f,X]of[[([a,b])=>[a,b],s],[([a,b])=>[b,a],o],[([a,b])=>[-b,a],o],[([a,b])=>[-a,b],o],[([a,b])=>[-a,-b],o],[([a,b])=>[-b,-a],s],[([a,b])=>[b,-a],s],[([a,b])=>[a,-b],s]]){if(X<11.5)continue;L.push(T8(X,X).map(f))}return L};
 export const dunia45=([a,b])=>[a*Math.SQRT1_2+b*Math.SQRT1_2,-a*Math.SQRT1_2+b*Math.SQRT1_2],PETAKRUMPUT=PETAK().map(Q=>Q.map(dunia45));
 const lkGaris=(x,P,k)=>{x.strokeStyle='#7d7465';x.lineWidth=.2*k;x.beginPath();x.arc(P(0),P(0),10.1*k,0,7);x.stroke()};
@@ -52,7 +53,7 @@ export const buatAlun=({t,g,tanam,LAMPU,KURSI,blok,bulat,papan,pohon})=>{const[F
  for(const s of[-1,1])for(const q of[-1,1]){lampuA(s*3.1,q*11.8);lampuA(s*11.8,q*3.1)}
  // lampu di ujung jalur, pagar tanaman, dan pohon di petak rumput
  for(const[x,z]of[[-24.5,2.9],[-24.5,-2.9],[24.5,2.9],[24.5,-2.9],[2.9,24.5],[-2.9,24.5]])lampuA(x,z);
- for(const Q of PETAKRUMPUT){const cx=Q.reduce((s,p)=>s+p[0],0)/Q.length,cz=Q.reduce((s,p)=>s+p[1],0)/Q.length;let u=0;for(let i=0;i<Q.length;i++){const[a,b]=Q[i],[e,f]=Q[(i+1)%Q.length],l=Math.hypot(e-a,f-b);for(let q=.35;q<l;q+=.80){const X=a+(e-a)*q/l,Z=b+(f-b)*q/l,m=Math.hypot(cx-X,cz-Z)||1;tanam(u++%5===4?'bunga':'semak',X+(cx-X)/m*.62,Z+(cz-Z)/m*.62,.46+acak()*.10)}}const L=Math.hypot(cx,cz);for(const[j,s]of[[1.02,.82],[1.36,.72]]){const X=cx*j,Z=cz*j;if(Math.abs(X)+Math.abs(Z)<26)pohon(X,Z,s)}for(let i=0;i<22;i++){const a=acak()*7,r=.6+acak()*1.1;tanam('bunga',cx+Math.cos(a)*r,cz+Math.sin(a)*r,.7+acak()*.35)}}
+ for(const Q of PETAKRUMPUT){const cx=Q.reduce((s,p)=>s+p[0],0)/Q.length,cz=Q.reduce((s,p)=>s+p[1],0)/Q.length;let u=0;for(let i=0;i<Q.length;i++){const[a,b]=Q[i],[e,f]=Q[(i+1)%Q.length],l=Math.hypot(e-a,f-b);for(let q=.35;q<l;q+=.80){const X=a+(e-a)*q/l,Z=b+(f-b)*q/l,m=Math.hypot(cx-X,cz-Z)||1;tanam(u++%5===4?'bunga':'semak',X+(cx-X)/m*.62,Z+(cz-Z)/m*.62,.46+acak()*.10)}}const L=Math.hypot(cx,cz);for(const[j,s]of[[1.02,.82],[1.36,.72]]){const X=cx*j,Z=cz*j;if(dalam(Q,X,Z)&&dalam(Q,X*1.06,Z*1.06))pohon(X,Z,s)}for(let i=0;i<22;i++){const a=acak()*7,r=.6+acak()*1.1;tanam('bunga',cx+Math.cos(a)*r,cz+Math.sin(a)*r,.7+acak()*.35)}}
  // tulisan emas di pintu masuk selatan
  for(const[s,n]of[[-1,'ALUN-ALUN'],[1,'KAMPUNG SOSMED']]){const X=s*7.4,Z=21.0,ry=s*PI/4;blok(X,Z,6.2,.34,ry,1.66);t.dalam(X,0,Z,ry,()=>{t.isi(kotakB(6.2,1.55,.34,.05),BT,{p:[0,.78,0]});t.isi(kotakB(6.5,.14,.48,.04),BT2,{p:[0,1.60,0]})});const p=papan(n,5.7,1.05,'#4a3b30','#e2b659','#b8893a');p.position.set(X+Math.sin(ry)*.18,.82,Z+Math.cos(ry)*.18);p.rotation.y=ry;g.add(p)}
  // tiang bendera di sisi utara plaza

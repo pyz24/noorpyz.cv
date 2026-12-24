@@ -1,5 +1,15 @@
 // Alat bantu: gabungkan banyak bentuk berwarna menjadi satu mesh supaya ringan di HP
 import * as T from './three.module.min.js';
+// ringan: lampu yang padam atau jauh tidak dihitung, dan bayangan cukup sembilan contoh yang dihaluskan
+{const C=T.ShaderChunk,L=C.lights_fragment_begin,a=L.indexOf('getPointLightInfo( pointLight'),b=L.indexOf('RE_Direct(',a);if(a>0&&b>0)C.lights_fragment_begin=L.slice(0,b)+'if ( directLight.visible ) '+L.slice(b);
+ const P=C.lights_pars_begin,p=P.indexOf('void getPointLightInfo'),q=P.indexOf('light.visible',p);if(p>0&&q>0){const e=P.indexOf(';',q);C.lights_pars_begin=P.slice(0,q)+'light.visible = max( light.color.r, max( light.color.g, light.color.b ) ) > 0.002'+P.slice(e)}
+ const E=C.lights_fragment_maps,r0='radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );';if(E.includes(r0))C.lights_fragment_maps=E.replace(r0,'if ( material.roughness > 0.6 ) radiance += iblIrradiance * 0.3183; else '+r0);else console.warn('pantulan');
+ const S=C.shadowmap_pars_fragment,s=S.indexOf('defined( SHADOWMAP_TYPE_PCF_SOFT )'),i=S.indexOf('\n',s),j=S.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )',i);if(s>0&&j>0)C.shadowmap_pars_fragment=S.slice(0,i)+`
+ vec2 tx=1./shadowMapSize,sp=shadowCoord.xy*shadowMapSize,f=fract(sp),c=(floor(sp)+.5)*tx;float z=shadowCoord.z;
+ shadow=((1.-f.y)*((1.-f.x)*texture2DCompare(shadowMap,c-tx,z)+texture2DCompare(shadowMap,c+vec2(0.,-tx.y),z)+f.x*texture2DCompare(shadowMap,c+vec2(tx.x,-tx.y),z))
+ +(1.-f.x)*texture2DCompare(shadowMap,c+vec2(-tx.x,0.),z)+texture2DCompare(shadowMap,c,z)+f.x*texture2DCompare(shadowMap,c+vec2(tx.x,0.),z)
+ +f.y*((1.-f.x)*texture2DCompare(shadowMap,c+vec2(-tx.x,tx.y),z)+texture2DCompare(shadowMap,c+vec2(0.,tx.y),z)+f.x*texture2DCompare(shadowMap,c+tx,z)))*.25;
+`+S.slice(j)}
 export {T};
 const simpan=new Map(),G=(k,f)=>{if(!simpan.has(k))simpan.set(k,f());return simpan.get(k)};
 export const bola=(w=20,h=14)=>G('b'+w+h,()=>new T.SphereGeometry(1,w,h));
@@ -26,7 +36,10 @@ export class Tumpuk{
  // pecah per petak supaya bagian kampung yang tidak terlihat tidak ikut digambar
  // Benda kecil dipisah dan hanya digambar kalau kamera dekat, jadi pemandangan jauh ringan
  petak(bahan,u=24,bayang=true,jarak=30,ox=0,oz=0){const K=new Map,q=new T.Group,B=this.b;let e=0;for(let i=0;i<this.p.length;i+=9){while(e+2<B.length&&B[e+2]<=i)e+=2;const kc=B[e+1]<.27,U=kc?12:u,k=(kc?'k':'')+Math.floor((this.p[i]+this.p[i+3]+this.p[i+6])/3/U)+','+Math.floor((this.p[i+2]+this.p[i+5]+this.p[i+8])/3/U);let t=K.get(k);if(!t){K.set(k,t=new Tumpuk);t.kc=kc}for(let j=0;j<9;j++){t.p.push(this.p[i+j]);t.n.push(this.n[i+j]);t.c.push(this.c[i+j])}}K.forEach(t=>{const m=t.jadi(bahan,bayang&&!t.kc);if(t.kc){m.geometry.computeBoundingSphere();const s=m.geometry.boundingSphere;DEKAT.push([m,s.center.x+ox,s.center.z+oz,jarak+s.radius*.6])}q.add(m)});this.p=this.n=this.c=[];return q}
- jadi(bahan,bayang=true){const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));{const n=this.n.length/3,N=new Int8Array(n*4),W=new Uint16Array(n*4);for(let i=0;i<n;i++)for(let k=0;k<3;k++){N[i*4+k]=Math.round(this.n[i*3+k]*127);W[i*4+k]=Math.round(Math.min(1,this.c[i*3+k])*65535)}const b=(A)=>{const q=new T.BufferAttribute(A,4,true);return q};g.setAttribute('normal',b(N));for(let i=3;i<W.length;i+=4)W[i]=65535;g.setAttribute('color',b(W))}const m=new T.Mesh(g,bahan);m.castShadow=bayang;m.receiveShadow=true;return m}
+ // titik yang sama persis dipakai bersama supaya kartu grafis menghitung jauh lebih sedikit
+ jadi(bahan,bayang=true,uv){const P=this.p,NN=this.n,CC=this.c,n=P.length/3,g=new T.BufferGeometry;let h=64;while(h<n*2)h*=2;const H=new Int32Array(h).fill(-1),A=new Float32Array(n*3),N=new Int8Array(n*4),W=new Uint16Array(n*4),V=uv?new Float32Array(n*2):null,I=n>65535?new Uint32Array(n):new Uint16Array(n);let m=0;
+  for(let i=0;i<n;i++){const o=i*3,a=Math.fround(P[o]),b=Math.fround(P[o+1]),c=Math.fround(P[o+2]),x=Math.round(NN[o]*127),y=Math.round(NN[o+1]*127),z=Math.round(NN[o+2]*127),r=Math.round(Math.min(1,CC[o])*65535),s=Math.round(Math.min(1,CC[o+1])*65535),t=Math.round(Math.min(1,CC[o+2])*65535),u=uv?uv[i*2]:0,v=uv?uv[i*2+1]:0;let k=Math.imul(a*4096|0,73856093)^Math.imul(b*4096|0,19349663)^Math.imul(c*4096|0,83492791)^Math.imul(x+y*257+z*65537,2654435)^r*31^s;k=(k^k>>>15)&h-1;for(;;){const j=H[k];if(j<0){H[k]=m;A[m*3]=a;A[m*3+1]=b;A[m*3+2]=c;N[m*4]=x;N[m*4+1]=y;N[m*4+2]=z;W[m*4]=r;W[m*4+1]=s;W[m*4+2]=t;W[m*4+3]=65535;if(V){V[m*2]=u;V[m*2+1]=v}I[i]=m++;break}if(A[j*3]===a&&A[j*3+1]===b&&A[j*3+2]===c&&N[j*4]===x&&N[j*4+1]===y&&N[j*4+2]===z&&W[j*4]===r&&W[j*4+1]===s&&W[j*4+2]===t&&(!V||V[j*2]===Math.fround(u)&&V[j*2+1]===Math.fround(v))){I[i]=j;break}k=k+1&h-1}}
+  g.setAttribute('position',new T.BufferAttribute(A.slice(0,m*3),3));g.setAttribute('normal',new T.BufferAttribute(N.slice(0,m*4),4,true));g.setAttribute('color',new T.BufferAttribute(W.slice(0,m*4),4,true));if(V)g.setAttribute('uv',new T.BufferAttribute(V.slice(0,m*2),2));g.setIndex(new T.BufferAttribute(m>65535?I:I instanceof Uint16Array?I:new Uint16Array(I),1));const q=new T.Mesh(g,bahan);q.castShadow=bayang;q.receiveShadow=true;return q}
 }
 export const TANAHLIAT=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,metalness:0});
 export const KILAP=new T.MeshStandardMaterial({vertexColors:true,roughness:.32,metalness:.05});
