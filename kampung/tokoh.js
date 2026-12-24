@@ -1,7 +1,7 @@
 // Karakter realistis. Bentuk tubuh, baju, dan rambut dari MakeHuman (CC0), diolah ulang; kain, sablon, sarung, hoodie, hijab, dan peci dibuat sendiri.
-import {T,RINGAN,lepasKanvas} from './alat.js?v=3fa70b1f';
-import {Ponsel} from './ponsel.js?v=3fa70b1f';
-import {poseAksi} from './aksi.js?v=3fa70b1f';
+import {T,RINGAN,lepasKanvas} from './alat.js?v=6dcaa85e';
+import {Ponsel} from './ponsel.js?v=6dcaa85e';
+import {poseAksi} from './aksi.js?v=6dcaa85e';
 const PI=Math.PI,JALUR=new URL('./orang/',import.meta.url).href,VQ='?a=a30d110d';
 // data padat (.kps): gzip, selisih antar titik, dipisah per bita. HP lama yang belum bisa membukanya memakai .bin
 const buka=async(n,lapor,kira=7e5)=>{const padat=typeof DecompressionStream!=='undefined',r=await fetch(JALUR+n+(padat?'.kps':'.bin')+VQ);if(!r.ok)throw new Error(n);let b;if(lapor&&r.body?.getReader){const g=r.body.getReader(),q=[];let k=0;for(;;){const{done,value}=await g.read();if(done)break;q.push(value);k+=value.length;lapor(Math.min(1,k/(padat?kira:kira*2.2)))}b=await new Blob(q).arrayBuffer()}else b=await r.arrayBuffer();
@@ -96,6 +96,8 @@ export class Tokoh{
   // tangan tepat di setang dan kaki tepat di pijakan, beda untuk tiap jenis motor
   if(this.duduk===4){const P=NAIK[this.motorJ]?.[this.jk]||NAIK.klasik[this.jk];if(P){const[B,A,K]=P;for(const[S,x]of[['L',-1],['R',1]]){k('lenganA'+S,A[0],A[1]*x,A[2]*x);k('lenganB'+S,A[3],0,A[4]*x);k('jari'+S,0,0,x*1.25);k('paha'+S,K[0],0,K[1]*x);k('betis'+S,K[2]);k('kaki'+S,-(K[0]+K[2])*.85+.05)}k('pinggul',B[0]);k('perut',B[1]);k('dada',B[2]);const c=B[0]+B[1]+B[2];k('leher',-c*.45);k('kepala',-c*.42-.02)}}
   if(this.duduk===6){y=.13;for(const[S,x]of[['L',1],['R',-1]]){k('paha'+S,S==='L'?-.62:-.04,0,x*.06);k('betis'+S,S==='L'?1.02:.06);k('kaki'+S,.5);k('lenganA'+S,-2.55,0,x*.62);k('lenganB'+S,-1.95,0,-x*.35)}k('kepala',.22);k('leher',.10);k('pinggul');k('perut');k('dada')}
+  // 8 tidur telentang, tangan di perut
+  if(this.duduk===8){const h=Math.sin(wkt*1.3)*.012;y=.13;for(const[S,x]of[['L',1],['R',-1]]){k('paha'+S,-.03,0,x*.05);k('betis'+S,.05);k('kaki'+S,.45);k('lenganA'+S,-.12-h,0,x*.20);k('lenganB'+S,-1.05+h,x*-.5,-x*.75);k('jari'+S,0,0,-x*.3)}k('kepala',.16,.22);k('leher',.08);k('pinggul');k('perut',h);k('dada',-h)}
   if(this.duduk===7){const a=wkt*(2.2+3*L);y=0;for(const[S,x,q]of[['L',1,0],['R',-1,PI]]){k('lenganA'+S,-1.6-1.3*Math.sin(a+q)*(L>.1?1:.25),0,x*(.35+.5*(1-L)));k('lenganB'+S,-.35-.3*Math.cos(a+q));k('paha'+S,Math.sin(a*2+q)*.28);k('betis'+S,.18+.18*Math.sin(a*2+q+1));k('kaki'+S,.7)}k('leher',-.35*L);k('kepala',-.45*L)}
   if((this.bawa||this.peluk)&&!this.duduk){for(const[S,x]of[['L',1],['R',-1]]){k('lenganA'+S,-.42,0,x*.04);k('lenganB'+S,-1.12,0,-x*.2)}}
   if(this.uang&&this.hp<.4){k('lenganAR',-.42,0,-.05);k('lenganBR',-1.05)}
@@ -103,7 +105,7 @@ export class Tokoh{
   if(this.lambai>0){this.lambai=Math.max(0,this.lambai-dt);k('lenganAR',-.18,0,-1.15);k('lenganBR',-.25,0,-1.75+Math.sin(wkt*10)*.32);k('jariR',0,0,-.25)}
   if(this.joget>0&&!this.duduk){this.joget-=dt;const j=wkt*7.6,a=Math.sin(j),h=Math.sin(j/2);k('pinggul',.04,h*.22,a*.10);k('perut',.02,-h*.12,-a*.10);k('dada',0,-h*.18,-a*.05);k('pahaL',-.28-a*.16,0,.10+a*.04);k('pahaR',-.28+a*.16,0,-.10+a*.04);k('betisL',.55+a*.22);k('betisR',.55-a*.22);k('kakiL',-.26);k('kakiR',-.26);k('lenganAL',-1.0-a*.55,0,.35);k('lenganAR',-1.0+a*.55,0,-.35);k('lenganBL',-1.25+a*.3);k('lenganBR',-1.25-a*.3);k('kepala',.05+Math.abs(a)*.08,h*.15,a*.08);y-=.055+Math.abs(a)*.02}
   if(this.tatap!=null&&!this.aksi&&this.hp<.4){k('kepala',.0,this.tatap*.62);k('leher',.0,this.tatap*.38)}
-  if(this.aksi)y-=poseAksi(this,k,dt);this.pose?.(k);const e=Math.min(1,dt*(this.lambat?this.lambat:this.aksi?this.aksi.id==='pukul'||this.aksi.id==='kena'?34:20:this.joget>0||this.lambai>0?13:g>.3?22:10));for(const n in Q){const q=Q[n],r=b[n].rotation;r.x+=(q[0]-r.x)*e;r.y+=(q[1]-r.y)*e;r.z+=(q[2]-r.z)*e}this.badan.position.y+=(y-this.badan.position.y)*Math.min(1,dt*14);{const rb=this.duduk===6,rx=rb?-PI/2:this.duduk===7?.25+1.05*L:R*g*.07;this.badan.rotation.x+=(rx-this.badan.rotation.x)*Math.min(1,dt*8);this.badan.position.z+=((rb?.86:this.duduk===7?-.85*L:0)-this.badan.position.z)*Math.min(1,dt*8)};this.ipong.visible=this.hp>.4;this.kertas.visible=!this.ipong.visible}
+  if(this.aksi)y-=poseAksi(this,k,dt);this.pose?.(k);const e=Math.min(1,dt*(this.lambat?this.lambat:this.aksi?this.aksi.id==='pukul'||this.aksi.id==='kena'?34:20:this.joget>0||this.lambai>0?13:g>.3?22:10));for(const n in Q){const q=Q[n],r=b[n].rotation;r.x+=(q[0]-r.x)*e;r.y+=(q[1]-r.y)*e;r.z+=(q[2]-r.z)*e}this.badan.position.y+=(y-this.badan.position.y)*Math.min(1,dt*14);{const rb=this.duduk===6||this.duduk===8,rx=rb?-PI/2:this.duduk===7?.25+1.05*L:R*g*.07;this.badan.rotation.x+=(rx-this.badan.rotation.x)*Math.min(1,dt*8);this.badan.position.z+=((rb?.86:this.duduk===7?-.85*L:0)-this.badan.position.z)*Math.min(1,dt*8)};this.ipong.visible=this.hp>.4;this.kertas.visible=!this.ipong.visible}
 }
 // uang permainan dengan desain sendiri, bukan tiruan uang asli
 export const PECAHAN=[[5000,'#c98a3f'],[10000,'#8d6bc4'],[20000,'#4f9f6a'],[50000,'#3f86c9'],[100000,'#d1495b']];

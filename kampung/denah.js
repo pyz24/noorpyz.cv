@@ -31,7 +31,7 @@ export const titikJalan=(P,s,o=0)=>{const L=[];let u=o;for(let i=1;i<P.length;i+
 export const PUTAR={vila:[43.4,86.5],bukit:[-73,27]};
 export const putar=(k,x,z)=>[PUTAR[k][0]-x,PUTAR[k][1]-z];
 // jalankan f di titik lama, lalu semua yang ditambahkannya dipindah ke titik baru. A: {halangan,...}
-export const pindahkan=(k,A,f)=>{const n={};for(const i in A)n[i]=A[i].length;const r=f();const[cx,cz]=PUTAR[k];for(const i in A)for(let j=n[i];j<A[i].length;j++){const q=A[i][j];if(i==='LAMPU'){q[0]=cx-q[0];q[2]=cz-q[2]}else if(i==='KURSI'){q[0]=cx-q[0];q[1]=cz-q[1];q[2]+=PI}else if(i==='LANTAI'){q[0]=cx-q[0];q[1]=cz-q[1]}else if(i==='TANAM'){q[1]=cx-q[1];q[2]=cz-q[2];q[4]=(q[4]||0)+PI}else if(i==='DEKAT'){q[1]=cx-q[1];q[2]=cz-q[2]}else{q.x=cx-q.x;q.z=cz-q.z;if(i==='TELEVISI')q.ry+=PI}}return r};
+export const pindahkan=(k,A,f)=>{const n={};for(const i in A)n[i]=A[i].length;const r=f();const[cx,cz]=PUTAR[k];for(const i in A)for(let j=n[i];j<A[i].length;j++){const q=A[i][j];if(i==='LAMPU'){q[0]=cx-q[0];q[2]=cz-q[2]}else if(i==='KURSI'){q[0]=cx-q[0];q[1]=cz-q[1];q[2]+=PI}else if(i==='LANTAI'){q[0]=cx-q[0];q[1]=cz-q[1]}else if(i==='TANAM'){q[1]=cx-q[1];q[2]=cz-q[2];q[4]=(q[4]||0)+PI}else if(i==='DEKAT'){q[1]=cx-q[1];q[2]=cz-q[2]}else{q.x=cx-q.x;q.z=cz-q.z;if(i==='TELEVISI'||i==='DAPUR')q.ry+=PI}}return r};
 // ---- bukit hijau
 export const HIJAU={x:28,z:84.5,r:13.6,h:6.4};
 export const hijauT=(x,z)=>{const d=Math.hypot(x-HIJAU.x,(z-HIJAU.z)*.95)/HIJAU.r;if(d>=1)return 0;return HIJAU.h*hal(1,0,d)*(1+.10*Math.sin(x*.55)*Math.cos(z*.47))};

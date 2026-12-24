@@ -1,8 +1,7 @@
 // Halaman vila kepala desa: pagar jaring kawat, gerbang geser otomatis, garasi, kebun buah, rumput Jepang, dan sungai kecil yang bermuara ke laut.
-import {T,Tumpuk,bola,kapsul,tabung,donat,kotak,kotakB} from './alat.js?v=3fa70b1f';
-import {U} from './nyata.js?v=3fa70b1f';
-import {buatMobil} from './mobil.js?v=3fa70b1f';
-import {putar,PUTAR} from './denah.js?v=3fa70b1f';
+import {T,Tumpuk,bola,kapsul,tabung,donat,kotak,kotakB} from './alat.js?v=6dcaa85e';
+import {U} from './nyata.js?v=6dcaa85e';
+import {putar,PUTAR} from './denah.js?v=6dcaa85e';
 const PI=Math.PI,HT='#17191c',LAMPUW='#fff0b8',rn=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(41);
 export const VILA=[-49.4,21],LOT={x1:-65.4,x2:-26.6,z1:5,z2:34},GB={x:-44.5,w:2.8,z:34};
 // ---- sungai: titik tengah, lalu jarak ke alirannya
@@ -35,7 +34,6 @@ let pancur;export function buatVila({t,g,TANAM,LAMPU,KURSI,LANTAI,RIMBUN,halanga
  const KD=new T.MeshStandardMaterial({color:'#e8791c',emissive:'#ff7a10',emissiveIntensity:0,roughness:.3}),kd=new T.Mesh(bola(12,9),KD);kd.scale.setScalar(.075);kd.position.set(GB.x-GB.w-.18,2.6,z2+.27);g.add(kd);
  // ---- pintu garasi: bilah naik lalu rebah di langit-langit
  const NB=8,HB=2.44/NB,BL=[],gb=new Tumpuk;gb.isi(kotak(4.98,HB-.015,.05),'#2c2f34');gb.isi(kotak(4.98,.012,.056),'#474b51',{p:[0,HB*.2,0]});for(let i=0;i<NB;i++){const m=i?BL[0].clone():gb.jadi(gm.material);g.add(m);BL.push(m)}const ZG=VILA[1]+5,aturBilah=v=>BL.forEach((m,i)=>{const y=.18+(i+.5)*HB+v*2.36,k=y-2.46;if(k<=0){m.position.set(GB.x,y,ZG-.05);m.rotation.x=0}else{m.position.set(GB.x,2.50,ZG-.10-k);m.rotation.x=PI/2}}),HP=blok(GB.x,ZG,5,.14,2.6);aturBilah(0);
- {const m=buatMobil(3,'#15171c');m.position.set(-43.05,.17,23.1);g.add(m);halangan.push({x:-43.05,z:23.1,w:.9,d:2.15,ry:0,rumah:1,y1:1.7})}
  // ---- jalan masuk dari batu andesit
  LANTAI.push([GB.x,30,5.6,8,.05],[-51.3,26.9,8,2,.06],[-53.35,14.75,7.8,2.4,.14],[-49,8.2,1.3,2.7,.16]);t.isi(kotak(5.7,.03,8.1),'#5b5a55',{p:[GB.x,.012,30]});for(let j=0;j<18;j++)for(let i=-1;i<6;i++){const a=Math.max(-2.8,-2.8+(i+(j%2)*.5)*.94),b=Math.min(2.8,-2.8+(i+1+(j%2)*.5)*.94);if(b-a<.2)continue;t.isi(kotak(+(b-a-.03).toFixed(3),.05,.41),['#77766f','#6d6c66','#807e77','#73716a'][(i*3+j*5+9)%4],{p:[GB.x+(a+b)/2,.025,26.25+j*.445]})}
  t.isi(kotak(5.8,.04,3.6),'#8f8b82',{p:[GB.x,.01,35.8]});for(let i=0;i<6;i++)t.isi(kotak(1.18,.06,1.75),i%2?'#a6a39b':'#9b988f',{p:[-54.6+i*1.26,.03,26.95]});

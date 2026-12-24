@@ -1,11 +1,11 @@
 // Lahan tani: seluruh petak padi, jagung, bunga, kol, dan sawit ditanam, dirawat, lalu dipanen. Mandor memberi kerja, buruh tani ikut menggarap.
-import {T,RINGAN} from './alat.js?v=3fa70b1f';
-import {Tokoh} from './tokoh.js?v=3fa70b1f';
-import {suaraNama} from './bicara.js?v=3fa70b1f';
-import {Kerja} from './kerja.js?v=3fa70b1f';
-import {rumputG,padiG,jagungG,bungaG,TUMBUHAN} from './nyata.js?v=3fa70b1f';
-import {LADANG,KEBUNBUNGA,PUTAR} from './denah.js?v=3fa70b1f';
-import {bukitT,tabrak} from './desa.js?v=3fa70b1f';
+import {T,RINGAN} from './alat.js?v=6dcaa85e';
+import {Tokoh} from './tokoh.js?v=6dcaa85e';
+import {suaraNama} from './bicara.js?v=6dcaa85e';
+import {Kerja} from './kerja.js?v=6dcaa85e';
+import {rumputG,padiG,jagungG,bungaG,TUMBUHAN} from './nyata.js?v=6dcaa85e';
+import {LADANG,KEBUNBUNGA,PUTAR} from './denah.js?v=6dcaa85e';
+import {bukitT,tabrak} from './desa.js?v=6dcaa85e';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(4411),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},pilih=L=>L[Math.floor(Math.random()*L.length)];
 // tiap tahap: [nama kerja, gerakan, yang dilakukan, suara mandor]
 export const TANI={

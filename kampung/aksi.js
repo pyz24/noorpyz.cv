@@ -2,7 +2,7 @@
 export const AKSI=[
  {id:'tangkap',n:'Tangkap',d:.95},{id:'pukul',n:'Pukul',d:.42},{id:'salaman',n:'Salaman',d:2.1},
  {id:'ketawa',n:'Ketawa',d:3,kata:'Wkwkwkwk!',gaya:1},{id:'hidup',n:'Hidup Jokowi',d:2.8,kata:'Hidup Jokowi!',gaya:1},{id:'tepuk',n:'Tepuk tangan',d:2.4,kata:'Prok prok prok!',gaya:1},{id:'hormat',n:'Hormat',d:2.2,kata:'Siap!',gaya:1},{id:'kaget',n:'Kaget',d:1.9,kata:'Ehh kaget!',gaya:1},{id:'nangis',n:'Nangis',d:3,kata:'Huhuhu…',gaya:1},
- {id:'kena',d:.8,kata:'Aduh!'},{id:'bacot',n:'Bacot',d:21.3,kata:'Bla bla bla bla…',gaya:1}];
+ {id:'kena',d:.8,kata:'Aduh!'},{id:'bacot',n:'Bacot',d:21.3,kata:'Bla bla bla bla…',gaya:1},{id:'peluk',d:3.6}];
 export const nomor=id=>AKSI.findIndex(a=>a.id===id);
 export const mulaiAksi=(o,id)=>{const a=AKSI[nomor(id)];o.joget=o.lambai=0;if(id==='pukul')o.kiri=!o.kiri;o.aksi={id,t:0,d:a.d};mulaiAksi.bunyi?.(o,id)};
 const halus=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},S=Math.sin;
@@ -12,6 +12,7 @@ export function poseAksi(o,k,dt){const a=o.aksi;a.t+=dt;if(a.t>=a.d){o.aksi=null
  if(a.id==='pukul'){const u=halus(t/.13)*(1-halus((t-.2)/.2)),h=o.kiri?'L':'R',g=o.kiri?'R':'L',m=o.kiri?-1:1;L(g,-.55,.1,.1,-1.95,.35,1.3);L(h,-.55-.95*u,.1+.12*u,.1,-1.95+1.85*u,.35-.3*u,1.3);k('dada',.05,.42*u*m,0);k('pinggul',.04,.2*u*m,0);return 0}
  if(a.id==='tangkap'){const u=halus(t/.3)*(1-halus((t-.65)/.28)),r=halus((t-.28)/.14);for(const s of['L','R'])L(s,-1.0,-.45+.75*r,-.55+.55*r,-.35-.35*r,.1+.2*r,.2+.5*r);if(berdiri){k('pahaL',-1.0*u);k('betisL',1.5*u);k('kakiL',-.5*u);k('pahaR',-.75*u);k('betisR',1.45*u);k('kakiR',-.55*u)}k('perut',.38*u);k('dada',.22*u);k('kepala',-.3*u);return berdiri?.22*u:0}
  if(a.id==='salaman'){const u=t>.35&&t<1.75?S((t-.35)*13)*.1:0;L('R',(ce?-1.12:-.86)+u,ce?.78:.42,.08,(ce?-.12:-.38)-u,.15,.5);k('perut',.08);k('kepala',.1);return 0}
+ if(a.id==='peluk'){const u=halus(t/.45)*(1-halus((t-3.1)/.45)),g=S(t*2.2)*.03,P=ce?[[-1.2,.70,-.30,-.62,.34],[-.80,.74,-.36,-.55,.26]]:[[-1.16,.76,-.13,-.61,.65],[-.92,.66,-.12,-.34,.64]];['R','L'].forEach((s,i)=>{const q=P[i];L(s,q[0]*u,q[1]*u,q[2]*u,q[3]*u+g*(i?-1:1),q[4]*u,.5)});k('perut',.07*u);k('dada',.06*u+g*.4);k('leher',.10*u,(ce?.25:-.25)*u);k('kepala',.10*u,(ce?.35:-.35)*u,(ce?.22:-.22)*u);return 0}
  if(a.id==='ketawa'){const j=S(t*17),u=halus(t/.25)*(1-halus((t-2.7)/.3));L('L',-.2,.45,.02,-1.45,.75);L('R',-.3+.25*Math.max(0,S(t*8.5)),.4,-.1,-1.25,.6);k('perut',(.2+.22*S(t*2.1)+j*.035)*u);k('dada',(-.12+j*.06)*u);k('leher',-.1*u);k('kepala',(-.32+j*.07)*u,.12*S(t*3),0);return .012*(1+j)*u}
  if(a.id==='hidup'){const p=.5+.5*S(t*7.5);L('R',-2.55-.35*p,.05,-.12,-.75+.7*p,.05,1.35);L('L',.28,0,-.5,-1.55,1.0);k('dada',-.12);k('kepala',-.16);return .02*(1-p)}
  if(a.id==='tepuk'){const p=.5+.5*S(t*19);for(const s of['L','R'])L(s,-.62,.12+.32*p,-.12*(1-p),-1.18,.3+.22*p,.1);k('kepala',.06,.08*S(t*3));return 0}
@@ -34,5 +35,6 @@ export class Laci{
  buka(y){this.e.hidden=!y;this.b.setAttribute('aria-expanded',y);document.body.classList.toggle('laci',y)}
  tampil(y){for(const i in this.T)this.T[i].hidden=!y;if(!y&&!this.e.hidden)this.buka(false)}
  posisi(p){for(const[i,n,k]of[['duduk','Duduk',1],['rebahan','Rebahan',2]]){const b=this.T[i],t=p===k?'Berdiri':n;b.lastChild.textContent=t;b.setAttribute('aria-label',t);b.classList.toggle('isi',p===k)}}
+ kunci(y){const b=this.e.querySelector('[data-ak=peluk]');b?.classList.toggle('knc',y);b?.setAttribute('aria-label',y?'Peluk, terbuka setelah menikah':'Peluk')}
  tulis(t){const b=this.T.tangkap,q=b.lastChild;if(q.textContent!==t){q.textContent=t;b.setAttribute('aria-label',t);b.classList.toggle('isi',t!=='Tangkap')}}
 }

@@ -1,7 +1,7 @@
 // Adegan makan: dimasak, dihidangkan di meja, dimakan sambil duduk, atau dibungkus.
-import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=3fa70b1f';
-import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=3fa70b1f';
-import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=3fa70b1f';
+import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=6dcaa85e';
+import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=6dcaa85e';
+import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=6dcaa85e';
 const PI=Math.PI,MASAK=3.6,SERAH=2.2,MULAI=.7,SUAP=1.15,N=4,HABIS=MULAI+SUAP*N,B=new T.Vector3,C=new T.Vector3;
 // tinggi kompor atau meja tempat memasak di tiap penjual
 const TM={kafe:1.07,resto:1.12,warung:1.085,angkringan:1.085,alun:1.085};
@@ -46,5 +46,5 @@ export class Santap{
   let sisa=1;for(let i=0;i<N;i++)sisa-=halus((n-i-.4)/.3)/N;sisa=Math.max(.001,sisa);if(b.cara==='suap'){const e=Math.min(1,sisa*1.02);b.isi.scale.set(.35+.65*e,.2+.8*e,.35+.65*e);b.isi.visible=sisa>.02}else{b.isi.scale.y=Math.max(.04,sisa);if(b.es)b.es.position.y=-.066+.075*(sisa-.35)}
   if(b.suap){const f=n%1,di=u>MULAI-.3&&u<HABIS&&(b.sendok||f<.55);b.suap.visible=di;if(di){pasanganTangan(s,'R',C);b.suap.position.copy(C);b.suap.rotation.y=s.root.rotation.y+PI*d}}if(u>HABIS+.5)this.tutup()}
  kamera(tp,tl,pt){const a=this.a,j=a.j;if(a.t<MASAK||a.cara==='bungkus'){const m=a.t<MASAK;if(m){const q=a.panci,[x,z]=a.sisi,h=a.h,l=pt?1.75:1.5,u=a.t*.05;tp.set(q.x+x*l+Math.sin(h)*(-.12+u),q.y+(a.belakang?.62:1.05)-u,q.z+z*l+Math.cos(h)*(-.12+u));tl.set(q.x-Math.sin(h)*.24,q.y+.10,q.z-Math.cos(h)*.24);if(a.belakang)dalamRuang(j,tl,tp)}else{const r=a.r,g=PENJUAL[j][6],X=a.asal.x+Math.sin(r)*g/2,Z=a.asal.z+Math.cos(r)*g/2,i=PENJUAL[j][3],l=pt?3.4:2.5;tp.set(X+Math.cos(r)*i*l+Math.sin(r)*.5,1.75,Z-Math.sin(r)*i*l+Math.cos(r)*.5);tl.set(X,1.25,Z);if(a.belakang)dalamRuang(j,tl,tp)}return}
-  const q=a.s.root,r=q.rotation.y,y=a.kursi?a.kursi[3]+.55:1.28,l=pt?1.95:1.6,e=(a.tetap?.75:.62)-(a.t-MASAK)*.05;{const m=a.tetap?.42:.16;tl.set(q.position.x+Math.sin(r)*m,y-(a.tetap?.06:0),q.position.z+Math.cos(r)*m)}tp.set(q.position.x+Math.sin(r+e)*l,y+.52,q.position.z+Math.cos(r+e)*l);for(const id in ARAH)dalamRuang(id,tl,tp)}
+  const q=a.s.root,r=q.rotation.y,y=a.kursi?a.kursi[3]+.55:q.position.y+1.28,l=pt?1.95:1.6,e=(a.tetap?.75:.62)-(a.t-MASAK)*.05;{const m=a.tetap?.42:.16;tl.set(q.position.x+Math.sin(r)*m,y-(a.tetap?.06:0),q.position.z+Math.cos(r)*m)}tp.set(q.position.x+Math.sin(r+e)*l,y+.52,q.position.z+Math.cos(r+e)*l);for(const id in ARAH)dalamRuang(id,tl,tp)}
 }

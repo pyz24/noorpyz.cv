@@ -1,7 +1,7 @@
 // Rumah kepala desa: ruang bawah menyatu tanpa sekat, dua ruang setinggi dua lantai, dinding kaca, garasi kaca, balkon senja.
 // Titik lokal sama dengan rumah.js: x ke timur, z ke arah jalan. Lantai bawah FL, lantai atas Y2.
-import {T,Tumpuk,DEKAT} from './alat.js?v=3fa70b1f';
-import {bahanApi} from './vila.js?v=3fa70b1f';
+import {T,Tumpuk,DEKAT} from './alat.js?v=6dcaa85e';
+import {bahanApi} from './vila.js?v=6dcaa85e';
 const PI=Math.PI,HT='#17191c',EMAS='#b8965a',KREM='#e9e2d4',ABU='#8f8b84',LMP='#ffe2ac';
 export const MALAMI={value:0};
 // ---- gambar bahan, semuanya bisa diulang tanpa sambungan
@@ -30,7 +30,7 @@ let CH;const cahaya=()=>{if(CH)return CH;const c=document.createElement('canvas'
 // tempel gambar menurut arah permukaan, ukurannya mengikuti meter sebenarnya
 export const jadiU=(t,mat,s,by)=>{const P=t.p,N=t.n,n=P.length/3,U=new Float32Array(n*2);if(s)for(let i=0;i<n;i+=3){let a=0,b=0,c=0;for(let k=0;k<3;k++){a+=Math.abs(N[(i+k)*3]);b+=Math.abs(N[(i+k)*3+1]);c+=Math.abs(N[(i+k)*3+2])}for(let k=0;k<3;k++){const o=(i+k)*3,x=P[o],y=P[o+1],z=P[o+2],q=(i+k)*2;if(b>=a&&b>=c){U[q]=x/s;U[q+1]=z/s}else if(a>c){U[q]=(t.tegak?y:z)/s;U[q+1]=(t.tegak?z:y)/s}else{U[q]=(t.tegak?y:x)/s;U[q+1]=(t.tegak?x:y)/s}}}return t.jadi(mat,by,s?U:undefined)};
 
-export function rancang({X,Z,G,t,K,C,PN,P,blok,kam,daf,lk,kursi,lampu,pagar,atur,LANTAIBAWAH:FL,ing,kotak,kotakB,tabung,bola,kapsul,donat,putar,CERMIN,KACA,tv}){
+export function rancang({X,Z,G,t,K,C,PN,P,blok,kam,daf,lk,kursi,lampu,pagar,atur,LANTAIBAWAH:FL,ing,kotak,kotakB,tabung,bola,kapsul,donat,putar,CERMIN,KACA,tv,dp}){
  const H1=3.25,Y2=FL+H1+.25,H2=3.0,ATAP=Y2+H2,S={},AO=[],GL=[];
  const st=k=>{let s=S[k];if(!s){s=S[k]=new Tumpuk;s.tegak=/kayu/.test(k)}return s},SEMUA=['kain','polos','logam','kayu','marmer','gelap','bulu','nyala','batu','cat'];
  let Y=FL;const q=(k,g,w,p,r,s)=>st(k).isi(g,w,{p,r,s}),kb=(k,x,y,z,w,h,d,c='#fff',r=.03)=>q(k,kotakB(w,h,d,r),c,[x,y,z]),kt=(k,x,y,z,w,h,d,c='#fff')=>q(k,kotak(+w.toFixed(3),+h.toFixed(3),+d.toFixed(3)),c,[x,y,z]);
@@ -105,7 +105,7 @@ export function rancang({X,Z,G,t,K,C,PN,P,blok,kam,daf,lk,kursi,lampu,pagar,atur
  kb('logam',4.3,FL+2.02,-2.75,2.9,.045,.09,EMAS,.012);kt('nyala',4.3,FL+1.99,-2.75,2.8,.012,.06,'#ffecc6');for(const s of[-1,1])q('luar',tabung(.005,.005,1.2,4),HT,[4.3+s*1.2,FL+2.64,-2.75]);sinarL(4.3,-2.75,FL+1.8);tanam(7.15,-4.5,1.15);tanam(-.55,-4.5,1.0);
  // --- dapur terbuka dengan pulau marmer
  {const z=A+.42,x0=8.35,x1=16.55,L=x1-x0,cx=(x0+x1)/2;kt('polos',cx,FL+.05,z-.02,L,.10,.54,'#0f0f10');const n=13;for(let i=0;i<n;i++){const a=x0+(i+.5)*L/n;kb('kayu',a,FL+.49,z,L/n-.012,.76,.60,'#c2a083',.006);kt('polos',a,FL+.865,z+.27,L/n-.02,.02,.05,'#0f0f10')}kb('marmer',cx,FL+.90,z+.01,L+.04,.045,.66,'#fff',.008);kt('marmer',cx,FL+1.0,A+.10,L,.16,.02,'#fff');for(let i=0;i<10;i++){const a=x0+(i+.5)*L/10;kb('polos',a,FL+2.45,A+.29,L/10-.012,1.42,.38,'#efeae0',.006)}strip(x0,A+.47,x1,A+.47,FL+1.725,.55);
-  di(x0+1.1,z,0,()=>{kb('polos',0,.93,0,.9,.014,.52,'#0c0d0f',.004);for(const[a,b]of[[-.25,.1],[.25,.1],[-.25,-.12],[.25,-.12]])q('polos',donat(.085,.004),'#4a4d52',[a,.938,b],[PI/2,0,0]);q('polos',tabung(.12,.10,.13,24),'#2f4a48',[-.25,1.0,-.10]);q('polos',tabung(.125,.125,.014,24),'#263d3b',[-.25,1.07,-.10])});di(x0+4.4,z,0,()=>{kb('logam',0,.925,.02,.78,.012,.44,'#c9ccd0',.004);kt('polos',0,.93,.02,.68,.006,.34,'#5d6166');q('logam',tabung(.014,.014,.34,10),EMAS,[0,1.09,-.20]);q('logam',donat(.09,.013,PI),EMAS,[0,1.26,-.11],[0,PI/2,0])});blok(cx,z,L,.66,FL,FL+.93,{perabot:1});noda(cx,z+.1,L,.8);
+  dp('kompor',x0+1.1,z,0);dp('kulkas',16.05,z,0);dp('meja',4.3,-2.75,0,.78);di(x0+1.1,z,0,()=>{kb('polos',0,.93,0,.9,.014,.52,'#0c0d0f',.004);for(const[a,b]of[[-.25,.1],[.25,.1],[-.25,-.12],[.25,-.12]])q('polos',donat(.085,.004),'#4a4d52',[a,.938,b],[PI/2,0,0]);q('polos',tabung(.12,.10,.13,24),'#2f4a48',[-.25,1.0,-.10]);q('polos',tabung(.125,.125,.014,24),'#263d3b',[-.25,1.07,-.10])});di(x0+4.4,z,0,()=>{kb('logam',0,.925,.02,.78,.012,.44,'#c9ccd0',.004);kt('polos',0,.93,.02,.68,.006,.34,'#5d6166');q('logam',tabung(.014,.014,.34,10),EMAS,[0,1.09,-.20]);q('logam',donat(.09,.013,PI),EMAS,[0,1.26,-.11],[0,PI/2,0])});blok(cx,z,L,.66,FL,FL+.93,{perabot:1});noda(cx,z+.1,L,.8);
   // kulkas dan oven tanam
   for(const[a,c]of[[16.05,0]]){kb('polos',a,FL+1.65,z-.02,.98,3.2,.66,'#26211d',.01);for(const s of[-1,1]){kb('logam',a+s*.235,FL+1.25,z+.325,.455,2.2,.02,'#6b6f74',.006);kb('logam',a+s*.05,FL+1.25,z+.36,.02,.9,.03,EMAS,.008)}blok(a,z,.98,.68,FL,FL+3)}
   // pulau

@@ -1,8 +1,8 @@
 // Penjaga warung dan adegan jajan: pesan, disiapkan, disodorkan, lalu dimakan atau diminum.
-import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=3fa70b1f';
-import {Tokoh,AWAL} from './tokoh.js?v=3fa70b1f';
-import {halangan,tinggi,keDunia} from './desa.js?v=3fa70b1f';
-import {diKios,KIOS,KIOSKU} from './denah.js?v=3fa70b1f';
+import {T,Tumpuk,TANAHLIAT,KILAP,bola,kapsul,tabung,donat,kotakB,putar,lepasKanvas} from './alat.js?v=6dcaa85e';
+import {Tokoh,AWAL} from './tokoh.js?v=6dcaa85e';
+import {halangan,tinggi,keDunia} from './desa.js?v=6dcaa85e';
+import {diKios,KIOS,KIOSKU} from './denah.js?v=6dcaa85e';
 const PI=Math.PI,LK=(id,x,z)=>keDunia(id,x,z),KK=(id,x,z)=>diKios(KIOSKU[id],x,z),RK=id=>KIOS[KIOSKU[id]][2];
 // x, z, arah hadap, sisi kamera, karakter, dandanan, jarak pembeli, tinggi pijakan. Semua penjual berdiri di belakang mejanya
 export const PENJUAL={
@@ -63,13 +63,17 @@ export const BENDA={
  'Pisang goreng':piring(t=>{for(let i=0;i<4;i++)t.isi(kapsul(.017,.075),i%2?'#d9942f':'#e8b04a',{p:[-.048+i*.032,.02+i%2*.008,0],r:[PI/2,0,.12*(i-1.5)]})},t=>t.isi(kapsul(.015,.035),'#e8b04a',{p:[0,0,.03],r:[PI/2,0,0]})),
  'Sauto Tegal':piring(t=>{t.isi(tabung(.076,.05,.03,24),'#c9853a',{p:[0,.002,0]});cincin(12,.06,(x,z,i)=>t.isi(kapsul(.004,.022),['#fff3d6','#6fbf4a','#f0cf8a'][i%3],{p:[x,.019,z],r:[1.5,i,0]}))},sendok('#d9984a'),{mangkuk:1,sendok:1,uap:1}),
  'Bakso':piring(t=>{t.isi(tabung(.076,.05,.03,24),'#d9b27a',{p:[0,.002,0]});cincin(5,.055,(x,z)=>t.isi(bola(14,10),'#a87c58',{p:[x,.02,z],s:.022}));cincin(9,.066,(x,z,i)=>t.isi(kapsul(.003,.03),i%2?'#ffe9a8':'#6fbf4a',{p:[x,.019,z],r:[1.5,i,0]}))},sendok('#a87c58'),{mangkuk:1,sendok:1,uap:1,garis:'#1450d2'}),
+ 'Sop ayam':piring(t=>{t.isi(tabung(.076,.05,.03,24),'#ead9a4',{p:[0,.002,0]});cincin(6,.055,(x,z,i)=>t.isi(i%2?tabung(.013,.013,.008,14):bola(10,8),i%2?'#e8812a':'#e9cfa2',{p:[x,.02,z],r:[.3*i,0,.3],...(i%2?{}:{s:[.018,.013,.016]})}));cincin(5,.045,(x,z,i)=>t.isi(kotakB(.015,.012,.015,.003),'#f2dc8a',{p:[z,.019,x],r:[i,i,0]}));cincin(9,.066,(x,z,i)=>t.isi(kapsul(.0028,.012),'#4f9a3c',{p:[x,.022,z],r:[1.5,i,0]}))},sendok('#ead9a4'),{mangkuk:1,sendok:1,uap:1,garis:'#3f8f3a'}),
+ 'Mi rebus':piring(t=>{t.isi(tabung(.076,.05,.03,24),'#d9a860',{p:[0,.002,0]});mi(t,'#f0cf6a',26,.004);telur(t,.015,.05,-.01);cincin(8,.066,(x,z,i)=>t.isi(kapsul(.003,.016),i%3?'#4f9a3c':'#e0522a',{p:[x,.024,z],r:[1.5,i,0]}))},sendok('#f0cf6a'),{mangkuk:1,sendok:1,uap:1}),
+ 'Telur dadar':piring(t=>{t.isi(tabung(.076,.078,.012,30),'#f2c04a',{p:[0,.01,0]});t.isi(tabung(.066,.07,.004,28),'#e0a030',{p:[0,.018,0]});cincin(16,.064,(x,z,i)=>t.isi(kapsul(.0024,.006),i%4?'#4f9a3c':'#d7261e',{p:[x,.022,z],r:[1.5,i,0]}));timun(t,.06,.055)},t=>t.isi(kotakB(.04,.008,.04,.003),'#f2c04a',{p:[0,0,.03]}),{garis:'#ffd028'}),
+ 'Tumis kangkung':piring(t=>{cincin(34,.058,(x,z,i)=>t.isi(kapsul(.0042,.034),i%3?'#3f8a36':'#6aa84f',{p:[x,.016+(i%5)*.006,z],r:[1.35+(i%3)*.12,i*1.3,0]}));cincin(12,.055,(x,z,i)=>t.isi(bola(8,6),'#2f6d2a',{p:[z,.034+(i%3)*.006,x],r:[.4,i,.2],s:[.02,.003,.012]}));cincin(7,.05,(x,z,i)=>t.isi(kapsul(.0032,.009),i%2?'#d7261e':'#fff0d0',{p:[x,.05,z],r:[1.5,i,0]}))},sendok('#3f8a36'),{sendok:1,garis:'#39b7a5'}),
  'Popcorn':()=>{const g=new T.Group,isi=new T.Group;isi.add(tumpuk(t=>cincin(26,.052,(x,z,i)=>{t.isi(bola(7,6),i%3?'#fff6d8':'#ffe08a',{p:[x,.012+(.0027-x*x-z*z)*9,z],s:[.014,.012,.014]})})));isi.position.y=.075;g.add(isi,tumpuk(t=>{for(let i=0;i<16;i++){const a=i/16*PI*2,b=a+PI/16;t.isi(kotakB(.024,.16,.004,.0015),i%2?'#d7261e':'#ffffff',{p:[Math.sin(b)*.052,0,Math.cos(b)*.052],r:[.09,b,0]})}t.isi(tabung(.046,.044,.006,16),'#ffffff',{p:[0,-.076,0]});t.isi(tabung(.054,.05,.04,16),'#ffe08a',{p:[0,.055,0]})}));return{g,isi,suap:tumpuk(t=>{t.isi(bola(8,6),'#fff6d8',{p:[0,0,.03],s:.014});t.isi(bola(8,6),'#ffe08a',{p:[.014,.004,.026],s:.012})}),cara:'suap'}},
  'Sosis bakar':piring(t=>{for(let i=0;i<3;i++){const x=(i-1)*.045;t.isi(kapsul(.015,.11),'#b5432a',{p:[x,.018,0],r:[PI/2,0,0]});for(let j=0;j<4;j++)t.isi(kotakB(.03,.004,.005,.001),'#6b2414',{p:[x,.033,-.04+j*.026],r:[0,.5,0]})}t.isi(kapsul(.004,.12),'#ffd028',{p:[0,.036,.0],r:[0,0,PI/2]})},t=>{t.isi(tabung(.0025,.0025,.14,5),'#d9b67a',{p:[0,0,-.02],r:[PI/2,0,0]});t.isi(kapsul(.015,.055),'#b5432a',{p:[0,0,.05],r:[PI/2,0,0]})}),
  'Mendoan':piring(t=>{for(let i=0;i<4;i++)t.isi(kotakB(.095,.009,.075,.003),i%2?'#e3b050':'#d29a3c',{p:[(i%2-.5)*.03,.008+i*.01,(i>1?.5:-.5)*.02],r:[.04*i,.35*i,.03]});cincin(6,.05,(x,z,i)=>t.isi(kapsul(.0025,.008),'#3f8f3a',{p:[x,.047,z],r:[1.5,i,0]}))},t=>{t.isi(kotakB(.045,.008,.04,.003),'#e3b050',{p:[0,0,.03]})},{garis:'#3f8f3a'}),
  'Gorengan':piring(goreng('#d9942f','#eab959',7),potong('#d9942f'),{warna:'#ffd028',garis:'#d7261e'}),
  'Nasi kucing':piring(t=>{nasi(t,0,0,.95);t.isi(bola(12,8),'#c0392b',{p:[.03,.04,.015],s:[.022,.01,.018]});t.isi(kapsul(.008,.03),'#a0642f',{p:[-.02,.045,.01],r:[PI/2,0,.6]})},sendok('#fffdf4'),{daun:1,sendok:1})};
 export const minuman=n=>KOPI.includes(n)||NONKOPI.includes(n);
-const MANGKUK=['Bakso','Sauto Tegal','Es krim','Es campur'];
+const MANGKUK=['Bakso','Sop ayam','Mi rebus','Sauto Tegal','Es krim','Es campur'];
 // sajian untuk ditaruh di meja atau etalase
 export const sajian=(n,s=1.3)=>{const b=(BENDA[n]||BENDA['Tahu aci'])();b.g.scale.setScalar(s);b.g.userData.dasar=(b.cara==='sedot'?.077:b.cara==='teguk'?.041:n==='Popcorn'?.08:MANGKUK.includes(n)?.046:.016)*s;return b.g};
 // foto menu: tiap sajian difoto sekali memakai penggambar yang sama

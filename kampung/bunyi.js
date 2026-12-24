@@ -9,7 +9,7 @@ export class Bunyi{
  ikuti(n,o,keras){if(!this.c||!this.set.suara)return;const a=o.aksi,X={o,a,keras};(this.PJ??=[]).push(X);const main=()=>{if(o.aksi!==a)return;const q=this.R?.[n];if(!q||q===1)return;const c=this.c,s=c.createBufferSource(),g=c.createGain();s.buffer=q;g.gain.value=0;s.connect(g);g.connect(this.efek);s.start(0,Math.min(q.duration-.1,a.t));X.s=s;X.g=g};this.R?.[n]&&this.R[n]!==1?main():this.muat(n).then(main)}
  // suara mulut tiruan: gelombang gergaji lewat dua saringan huruf hidup
  mulut(f,f2,d,v,o={}){const c=this.c,t=c.currentTime+(o.tunda||0),s=c.createOscillator(),g=c.createGain();s.type='sawtooth';s.frequency.setValueAtTime(f,t);s.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*this.kv*1.35,t+(o.naik||.02));g.gain.exponentialRampToValueAtTime(.0001,t+d);for(const[a,q,w]of o.h||[[750,7,1],[1250,8,.6],[2600,8,.2]]){const F=c.createBiquadFilter(),k=c.createGain();F.type='bandpass';F.frequency.value=a;F.Q.value=q;k.gain.value=w;s.connect(F);F.connect(k);k.connect(g)}g.connect(this.efek);s.start(t);s.stop(t+d+.05)}
- constructor(set){this.kv=1;this.set={musik:1,suara:1,bicara:1,...set};this.t={}}
+ constructor(set){this.kv=1;this.set={musik:1,suara:1,bicara:1,ngaji:1,...set};this.t={}}
  // dipanggil dari ketukan pertama, karena HP melarang suara sebelum layar disentuh
  nyala(){if(!AC)return;if(!this.c)try{this.pasang()}catch{return}if(this.c.state!=='running'&&!document.hidden)this.c.resume?.().catch(()=>{})}
  pasang(){const c=this.c=new AC,g=v=>{const q=c.createGain();q.gain.value=v;return q},K=c.createDynamicsCompressor();K.threshold.value=-16;K.ratio.value=4;K.connect(c.destination);this.induk=g(.9);this.induk.connect(K);this.musik=g(0);this.efek=g(1);this.alam=g(1);
@@ -66,6 +66,9 @@ export class Bunyi{
    case'duduk':s('lowpass',700,260,.18,.12);b(140,85,.10,.07);break;
    case'cebur':s('lowpass',2600,380,.75,.42);s('bandpass',1300,3200,.5,.18,{tunda:.06});for(let i=0;i<9;i++)b(260+acak()*300,700+acak()*700,.08,.05,{tunda:.15+acak()*.6});break;
    case'starter':for(let i=0;i<4;i++)b(70,95,.10,.16,{tipe:'sawtooth',saring:700,tunda:i*.10});break;
+   case'rem':s('bandpass',2600,1500,.42,.16);b(1900,1300,.34,.05,{tipe:'sawtooth',saring:2600});break;
+   case'atap':b(150,210,2.2,.10,{tipe:'sawtooth',saring:600,naik:.2});break;
+   case'peluk':s('lowpass',700,400,.5,.10);break;
    case'klakson':b(392,392,.42,.12,{tipe:'square',saring:1500});b(494,494,.42,.12,{tipe:'square',saring:1500});break;
    case'pintumobil':b(105,52,.17,.34);s('lowpass',1300,300,.12,.26);break;
    case'ayam':for(const[t,a,e,d]of[[0,560,820,.16],[.19,820,760,.12],[.34,760,1120,.22],[.58,1100,560,.62]])b(a,e,d,.05*k,{tipe:'sawtooth',saring:2400,tunda:t,naik:.03,ke:this.alam});break;
