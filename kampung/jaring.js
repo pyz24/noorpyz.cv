@@ -1,9 +1,9 @@
 // Main bareng lewat Supabase Realtime (broadcast). Tidak ada data yang disimpan di server.
 // Yang dikirim nama karakter, baju, posisi, sapaan, like, dan chat yang sudah disaring.
-import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=d1bd153f';
-import {saring} from './obrolan.js?v=d1bd153f';
-import {AKSI} from './aksi.js?v=d1bd153f';
-import {sahBk,sahVp} from './kunci.js?v=d1bd153f';
+import {PILIHAN,AWAL,rambutBaru} from './tokoh.js?v=2c02080c';
+import {saring} from './obrolan.js?v=2c02080c';
+import {AKSI} from './aksi.js?v=2c02080c';
+import {sahBk,sahVp} from './kunci.js?v=2c02080c';
 const KX={kty:'EC',crv:'P-256',x:'Ayq03ooOCAk8KqXXhk4gbZdpjx8IDjJrcebLyUaY7Jw',y:'I9vRgSSY92xDUBObQilXyqnwxicgUIvnsbqPHBSAXMI'},AL={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'},isi=id=>new TextEncoder().encode('kampung|'+id);
 // jabatan kepala desa hanya sah kalau ditandatangani kunci milik pemilik kampung
 export const tandaKades=async(d,id)=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(SG,await crypto.subtle.importKey('jwk',{...KX,d},AL,false,['sign']),isi(id)))));
@@ -53,7 +53,7 @@ export class Jaring{
  suara(ke,o){this.kirim({t:'v',ke,...o})}
  terima(m){if(m.topic===OBROL){if(m.event==='phx_reply'&&m.ref===this.or){this.osiap=m.payload?.status==='ok';this.k.status('obrol')}else if(m.event==='broadcast')this.terimaObrol('semua',m.payload?.payload);return}if(m.event==='phx_reply'&&m.topic===this.topik&&m.ref===this.jr){if(m.payload?.status==='ok'){this.siap=true;this.gagal=0;this.k.status('nyala');this.hai(1);const r=this.ruang;setTimeout(()=>{if(this.siap&&!this.kode&&r===this.ruang&&this.warga.size>=PENUH&&r<8){this.kirim({t:'bye'});this.mentah(this.topik,'phx_leave',{});this.kosong();this.ruang++;this.gabung()}},2500)}else{this.k.status('gagal');this.nyala&&this.ws.close()}return}
   if(m.event!=='broadcast'||m.topic!==this.topik)return;const d=m.payload?.payload;if(!d||typeof d.i!=='string'||d.i.length>12||d.i===this.id||this.sembunyi.has(d.i))return;
-  let w=this.warga.get(d.i);const pos=Array.isArray(d.p)?[angka(d.p[0],73),angka(d.p[1],73),angka(d.p[2],100),Math.abs(angka(d.p[3],1)),Math.max(-2,angka(d.p[4],25)),Math.max(0,Math.min(99,Math.round(angka(d.p[5],99))))]:null;
+  let w=this.warga.get(d.i);const pos=Array.isArray(d.p)?[angka(d.p[0],73),angka(d.p[1],165),angka(d.p[2],100),Math.abs(angka(d.p[3],1)),Math.max(-2,angka(d.p[4],25)),Math.max(0,Math.min(99,Math.round(angka(d.p[5],99))))]:null;
   if(d.t==='hai'){const jk=d.j==='cewe'?'cewe':'cowo',baru=!w;if(baru&&this.warga.size>=(this.kode?7:PENUH+6))return;const g=gaya(d.g,jk),us=USAHA.filter(u=>Array.isArray(d.us)&&d.us.includes(u)),rm=[...new Set(Array.isArray(d.rm)?d.rm:[])].filter(r=>typeof r==='string'&&/^rumah[1-6]$/.test(r)),tanda=JSON.stringify([jk,g,us]);if(baru){w={id:d.i,x:pos?.[0]??0,z:pos?.[1]??18,p:pos};this.warga.set(d.i,w)}w.asli=rapi(d.n);w.nama=this.k.resmi?.(d.i)?w.asli:bersih(d.n);w.lihat=Date.now();if(pos)w.p=pos;const ganti=w.tanda!==tanda;w.jk=jk;w.gaya=g;w.usaha=us;w.rumah=rm;w.bk=sahBk(d.bk);w.vp=sahVp(d.vp);w.tanda=tanda;if(typeof d.k==='string'&&d.k.length<120&&!w.cek){w.cek=1;sahKades(d.k,d.i).then(y=>{if(y&&this.warga.get(d.i)===w){w.kades=true;this.k.kades(w)}})}if(baru)this.k.masuk(w);else if(ganti)this.k.baju(w);if(d.b||baru){const n=Date.now();if(n-(w.balas||0)>3000){w.balas=n;setTimeout(()=>this.hai(0),Math.random()*500)}}return}
   if(!w){if(d.t==='g'&&Date.now()-(this.tanya||0)>2500){this.tanya=Date.now();this.hai(1)}return}w.lihat=Date.now();
   if(d.t==='g'&&pos)w.p=pos;if(d.t==='bye')this.hapus(d.i);if(d.t==='s'&&SAPAAN[d.s]&&Date.now()-(w.ts||0)>700){w.ts=Date.now();this.k.sapa(w,SAPAAN[d.s])}
