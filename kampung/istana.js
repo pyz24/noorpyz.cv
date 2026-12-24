@@ -1,7 +1,7 @@
 // Rumah kepala desa: ruang bawah menyatu tanpa sekat, dua ruang setinggi dua lantai, dinding kaca, garasi kaca, balkon senja.
 // Titik lokal sama dengan rumah.js: x ke timur, z ke arah jalan. Lantai bawah FL, lantai atas Y2.
-import {T,Tumpuk,DEKAT} from './alat.js?v=6a8db654';
-import {bahanApi} from './vila.js?v=6a8db654';
+import {T,Tumpuk,DEKAT} from './alat.js?v=0a931994';
+import {bahanApi} from './vila.js?v=0a931994';
 const PI=Math.PI,HT='#17191c',EMAS='#b8965a',KREM='#e9e2d4',ABU='#8f8b84',LMP='#ffe2ac';
 export const MALAMI={value:0};
 // ---- gambar bahan, semuanya bisa diulang tanpa sambungan
@@ -21,14 +21,14 @@ const CITRA={
  cat:()=>gambar(256,(u,v)=>{const k=247+(ns(u*64,v*64,64,64)-.5)*7+(fb(u,v,4)-.5)*7;return[k,k,k]})};
 // bahan menyala lembut waktu malam supaya ruangan terasa diterangi lampu
 const hangat=(m,k=.42)=>{m.onBeforeCompile=s=>{s.uniforms.uMl=MALAMI;s.fragmentShader='uniform float uMl;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*(vec3(1.,.80,.56)*uMl*${k.toFixed(2)}+vec3(.115,.075,.070)*${(k>.2?1:0).toFixed(1)}*(1.-uMl));`)};m.customProgramCacheKey=()=>'hangat'+k;return m};
-let BH;const bahan=()=>BH||=(()=>{const C={};for(const k in CITRA)C[k]=CITRA[k]();const b=(k,o,h)=>hangat(new T.MeshStandardMaterial({vertexColors:true,map:C[k],...o}),h);return{
+let BH;export const bahan=()=>BH||=(()=>{const C={};for(const k in CITRA)C[k]=CITRA[k]();const b=(k,o,h)=>hangat(new T.MeshStandardMaterial({vertexColors:true,map:C[k],...o}),h);return{
  marmer:[b('marmer',{roughness:.16,envMapIntensity:.55}),2.4],gelap:[b('gelap',{roughness:.2,envMapIntensity:.7}),2.6],batu:[b('batu',{roughness:.85,bumpMap:C.batu,bumpScale:1.4}),2.0],kayu:[b('kayu',{roughness:.5,envMapIntensity:.6}),1.6],lantai:[b('kayu',{roughness:.34,envMapIntensity:.6}),1.6],
  kain:[b('kain',{roughness:.95,bumpMap:C.kain,bumpScale:.6,side:T.DoubleSide}),.34],bulu:[b('bulu',{roughness:1,bumpMap:C.bulu,bumpScale:2}),.6],cat:[b('cat',{roughness:.9}),2],polos:[hangat(new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.05})),0],logam:[hangat(new T.MeshStandardMaterial({vertexColors:true,roughness:.24,metalness:.85}),.25),0],nyala:[new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}),0],
  luarcat:[b('cat',{roughness:.88},.10),2],luarbatu:[b('batu',{roughness:.85,bumpMap:C.batu,bumpScale:1.6},.10),2.0],luarkayu:[b('kayu',{roughness:.6},.16),1.6],luargelap:[b('gelap',{roughness:.35},.10),2.6],luar:[hangat(new T.MeshStandardMaterial({vertexColors:true,roughness:.5,metalness:.2}),.05),0]}})();
 let BY;const bayang=()=>{if(BY)return BY;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),I=x.createImageData(64,64);for(let j=0;j<64;j++)for(let i=0;i<64;i++){const a=Math.min(1,Math.min(i,63-i)/17),b=Math.min(1,Math.min(j,63-j)/17),s=v=>v*v*(3-2*v);I.data[(j*64+i)*4+3]=255*s(a)*s(b)}x.putImageData(I,0,0);const t=new T.CanvasTexture(c);return BY=new T.MeshBasicMaterial({color:'#120d08',map:t,transparent:true,opacity:.46,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})};
 let CH;const cahaya=()=>{if(CH)return CH;const c=document.createElement('canvas');c.width=4;c.height=64;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(255,214,150,.9)');g.addColorStop(.35,'rgba(255,205,140,.32)');g.addColorStop(1,'rgba(255,200,130,0)');x.fillStyle=g;x.fillRect(0,0,4,64);return CH=new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.42,side:T.DoubleSide,toneMapped:false})};
 // tempel gambar menurut arah permukaan, ukurannya mengikuti meter sebenarnya
-const jadiU=(t,mat,s,by)=>{const P=t.p,N=t.n,n=P.length/3,U=new Float32Array(n*2);if(s)for(let i=0;i<n;i+=3){let a=0,b=0,c=0;for(let k=0;k<3;k++){a+=Math.abs(N[(i+k)*3]);b+=Math.abs(N[(i+k)*3+1]);c+=Math.abs(N[(i+k)*3+2])}for(let k=0;k<3;k++){const o=(i+k)*3,x=P[o],y=P[o+1],z=P[o+2],q=(i+k)*2;if(b>=a&&b>=c){U[q]=x/s;U[q+1]=z/s}else if(a>c){U[q]=(t.tegak?y:z)/s;U[q+1]=(t.tegak?z:y)/s}else{U[q]=(t.tegak?y:x)/s;U[q+1]=(t.tegak?x:y)/s}}}const m=t.jadi(mat,by);if(s)m.geometry.setAttribute('uv',new T.BufferAttribute(U,2));return m};
+export const jadiU=(t,mat,s,by)=>{const P=t.p,N=t.n,n=P.length/3,U=new Float32Array(n*2);if(s)for(let i=0;i<n;i+=3){let a=0,b=0,c=0;for(let k=0;k<3;k++){a+=Math.abs(N[(i+k)*3]);b+=Math.abs(N[(i+k)*3+1]);c+=Math.abs(N[(i+k)*3+2])}for(let k=0;k<3;k++){const o=(i+k)*3,x=P[o],y=P[o+1],z=P[o+2],q=(i+k)*2;if(b>=a&&b>=c){U[q]=x/s;U[q+1]=z/s}else if(a>c){U[q]=(t.tegak?y:z)/s;U[q+1]=(t.tegak?z:y)/s}else{U[q]=(t.tegak?y:x)/s;U[q+1]=(t.tegak?x:y)/s}}}const m=t.jadi(mat,by);if(s)m.geometry.setAttribute('uv',new T.BufferAttribute(U,2));return m};
 
 export function rancang({X,Z,G,t,K,C,PN,P,blok,kam,daf,lk,kursi,lampu,pagar,atur,LANTAIBAWAH:FL,ing,kotak,kotakB,tabung,bola,kapsul,donat,putar,CERMIN,KACA,tv}){
  const H1=3.25,Y2=FL+H1+.25,H2=3.0,ATAP=Y2+H2,S={},AO=[],GL=[];

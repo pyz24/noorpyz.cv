@@ -1,10 +1,10 @@
 // Adegan makan: dimasak, dihidangkan di meja, dimakan sambil duduk, atau dibungkus.
-import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=6a8db654';
-import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=6a8db654';
-import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=6a8db654';
+import {T,Tumpuk,KILAP,TANAHLIAT,bola,tabung,donat,kotakB,putar} from './alat.js?v=0a931994';
+import {BENDA,PENJUAL,POSE,campur,lengan,halus,pasanganTangan,minuman} from './jajan.js?v=0a931994';
+import {MEJA,ARAH,keDunia,tinggi,dalamRuang} from './desa.js?v=0a931994';
 const PI=Math.PI,MASAK=3.6,SERAH=2.2,MULAI=.7,SUAP=1.15,N=4,HABIS=MULAI+SUAP*N,B=new T.Vector3,C=new T.Vector3;
 // tinggi kompor atau meja tempat memasak di tiap penjual
-const TM={kafe:1.07,resto:1.12,warung:1.6,angkringan:1.09,alun:1.09};
+const TM={kafe:1.07,resto:1.12,warung:1.085,angkringan:1.085,alun:1.085};
 const buat=(f,b=KILAP)=>{const t=new Tumpuk;f(t);return t.jadi(b)};
 const UAP=new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.16,depthWrite:false}),API=new T.MeshBasicMaterial({color:'#ff8a2a',transparent:true,opacity:.75,depthWrite:false,blending:T.AdditiveBlending});
 const wajan=()=>buat(t=>{t.isi(putar([[.0,.0],[.07,.004],[.13,.035],[.165,.085],[.172,.085],[.135,.028],[.07,-.006],[.0,-.01]],28),'#22252b',{p:[0,.02,0]});t.isi(tabung(.012,.014,.24,8),'#3a2a1e',{p:[0,.1,-.28],r:[PI/2-.15,0,0]})}),teko=()=>buat(t=>{t.isi(tabung(.05,.062,.13,20),'#c9ced6');t.isi(tabung(.052,.05,.012,20),'#8f98a8',{p:[0,.07,0]});t.isi(tabung(.007,.013,.09,8),'#c9ced6',{p:[0,.03,.085],r:[1,0,0]});t.isi(donat(.042,.007,PI),'#22252b',{p:[0,.0,-.055],r:[0,PI/2,PI/2]})}),
@@ -15,7 +15,7 @@ export class Santap{
  get aktif(){return !!this.a}
  // cara: 'sini', 'bungkus', atau 'bekal'. kursi kosong berarti sambil berdiri
  mulai({j,nama,s,kursi,cara}){this.tutup(true);const a=this.a={j,nama,s,kursi,cara,t:cara==='bekal'?MASAK:0,minum:minuman(nama)};s.joget=s.lambai=0;s.aksi=null;
-  if(cara!=='bekal'){const o=a.o=this.jajan.penjual(j),r=a.r=PENJUAL[j][2],bl=a.belakang=j==='kafe'||j==='resto',h=a.h=bl?r+PI:r;a.asal=o.root.position.clone();o.masak=h;if(bl){const[X,Z]=keDunia(j,-.62,-5.69);o.root.position.x=X;o.root.position.z=Z}a.panci=new T.Vector3(o.root.position.x+Math.sin(h)*.56,(j==='warung'?0:tinggi(a.asal,0))+TM[j],o.root.position.z+Math.cos(h)*.56);
+  if(cara!=='bekal'){const o=a.o=this.jajan.penjual(j),r=a.r=PENJUAL[j][2],bl=a.belakang=j==='kafe'||j==='resto',h=a.h=bl?r+PI:r;a.asal=o.root.position.clone();o.masak=h;if(bl){const[X,Z]=keDunia(j,-.62,-5.69);o.root.position.x=X;o.root.position.z=Z}a.panci=new T.Vector3(o.root.position.x+Math.sin(h)*.56,(PENJUAL[j][7]?0:tinggi(a.asal,0))+TM[j],o.root.position.z+Math.cos(h)*.56);
    const sx=Math.cos(h),sz=-Math.sin(h),u=bl?(()=>{const[X,Z]=keDunia(j,.6,-4);return Math.sign((X-a.panci.x)*sx+(Z-a.panci.z)*sz)||1})():PENJUAL[j][3];a.sisi=[sx*u,sz*u];o.pose=k=>this.poseMasak(k);const d=this.dapur;d.visible=true;d.position.copy(a.panci);d.rotation.y=h;const panas=!a.minum;this.wajan.visible=panas;this.isi.forEach(m=>m.visible=panas);this.api.forEach(m=>m.visible=panas);this.teko.visible=this.alir.visible=a.minum;if(a.minum){a.gl=(BENDA[nama]||BENDA['Es teh'])();a.gelas=a.gl.g;a.gelas.scale.setScalar(1.25);a.gelas.position.y=(a.gl.cara==='sedot'?.077:.041)*1.25;d.add(a.gelas)}this.jajan.kata(cara==='bungkus'?`${nama} satu, dibungkus ya!`:`${nama} satu, ditunggu ya!`)}
   this.lewati.hidden=false}
  // lewati langsung ke bagian berikutnya

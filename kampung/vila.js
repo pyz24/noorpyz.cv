@@ -1,19 +1,20 @@
 // Halaman vila kepala desa: pagar jaring kawat, gerbang geser otomatis, garasi, kebun buah, rumput Jepang, dan sungai kecil yang bermuara ke laut.
-import {T,Tumpuk,bola,kapsul,tabung,donat,kotak,kotakB} from './alat.js?v=6a8db654';
-import {U} from './nyata.js?v=6a8db654';
-import {buatMobil} from './mobil.js?v=6a8db654';
+import {T,Tumpuk,bola,kapsul,tabung,donat,kotak,kotakB} from './alat.js?v=0a931994';
+import {U} from './nyata.js?v=0a931994';
+import {buatMobil} from './mobil.js?v=0a931994';
+import {putar,PUTAR} from './denah.js?v=0a931994';
 const PI=Math.PI,HT='#17191c',LAMPUW='#fff0b8',rn=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(41);
 export const VILA=[-49.4,21],LOT={x1:-65.4,x2:-26.6,z1:5,z2:34},GB={x:-44.5,w:2.8,z:34};
 // ---- sungai: titik tengah, lalu jarak ke alirannya
 const JL=[[-31,8.1],[-34.2,9.6],[-38.4,8.1],[-42.4,9.6],[-45.6,9.4],[-48.6,8.1],[-52.2,9.9],[-56.2,8.9],[-60,10.2],[-64.4,11.4],[-69,13.6],[-73,15.1]],CV=new T.CatmullRomCurve3(JL.map(([x,z])=>new T.Vector3(x,0,z))),TT=CV.getSpacedPoints(118),LB=i=>.60+.13*Math.sin(i*.9)+Math.max(0,-65.8-TT[i].x)*.075;
-export const jarakSungai=(x,z)=>{if(x>-29.6||z<5||z>18)return 99;let d=99;for(let i=0;i<TT.length;i++){const e=Math.hypot(TT[i].x-x,TT[i].z-z)-LB(i);if(e<d)d=e}return d};
+const parit=(x,z)=>{if(x>-29.6||z<5||z>18)return 99;let d=99;for(let i=0;i<TT.length;i++){const e=Math.hypot(TT[i].x-x,TT[i].z-z)-LB(i);if(e<d)d=e}return d};
 const SISI=k=>TT.map((p,i)=>{const a=TT[Math.max(0,i-1)],b=TT[Math.min(TT.length-1,i+1)],l=Math.hypot(b.x-a.x,b.z-a.z)||1;return[p.x-(b.z-a.z)/l*LB(i)*k,p.z+(b.x-a.x)/l*LB(i)*k]});
-// lubang di tanah untuk alirannya
-export const lubangSungai=()=>{const h=new T.Path,L=[...SISI(1.14),...SISI(-1.14).reverse()];L.forEach(([x,z],i)=>i?h.lineTo(x,-z):h.moveTo(x,-z));h.closePath();return h};
+// semua fungsi ini menerima titik di peta kampung
+export const jarakSungai=(x,z)=>parit(...putar('vila',x,z)),milikVila=(x,z)=>milik0(...putar('vila',x,z)),rumputVila=(x,z)=>rumput0(...putar('vila',x,z)),lubangSungai=()=>[...SISI(1.14),...SISI(-1.14).reverse()].map(([x,z])=>putar('vila',x,z));
 const di=(x,z,a,b,c,d,m=0)=>x>a-m&&x<c+m&&z>b-m&&z<d+m;
 // daerah yang tidak boleh ditumbuhi pohon kampung
-export const milikVila=(x,z)=>di(x,z,-67,3.4,-25.2,37.2)||x<-59&&z>7&&z<30;
-export const rumputVila=(x,z)=>di(x,z,LOT.x1,LOT.z1,LOT.x2,LOT.z2,-.25)?(di(x,z,-57.2,15.8,-41.5,26.3)||di(x,z,-41.9,12.8,-29.5,28.6)||di(x,z,-41.8,28.5,-34.4,29.9)||Math.hypot(x+31.6,z-31.2)<1.75||di(x,z,-47.4,26,-41.6,34)||di(x,z,-55.3,25.8,-47.3,28.1)||di(x,z,-57.3,13.5,-49.4,16)||jarakSungai(x,z)<.42||Math.hypot(x+49,z-8.2)<1.2?0:.62):di(x,z,-47.7,33.7,-41.3,38)?0:-1;
+const milik0=(x,z)=>di(x,z,-67,3.4,-25.2,37.2)||x<-59&&z>7&&z<30;
+const rumput0=(x,z)=>di(x,z,LOT.x1,LOT.z1,LOT.x2,LOT.z2,-.25)?(di(x,z,-57.2,15.8,-41.5,26.3)||di(x,z,-41.9,12.8,-29.5,28.6)||di(x,z,-41.8,28.5,-34.4,29.9)||Math.hypot(x+31.6,z-31.2)<1.75||di(x,z,-47.4,26,-41.6,34)||di(x,z,-55.3,25.8,-47.3,28.1)||di(x,z,-57.3,13.5,-49.4,16)||parit(x,z)<.42||Math.hypot(x+49,z-8.2)<1.2?0:.62):di(x,z,-47.7,33.7,-41.3,38)?0:-1;
 const RAGAM={mangga:{w:['#c9b23a','#8fa63a','#d98a35'],s:[.105,.135,.09],n:20},jeruk:{w:['#ee8a1d','#f09a2c'],s:[.085,.082,.085],n:26},apel:{w:['#c4242b','#d8453a','#b01d28'],s:[.082,.08,.082],n:24},rambutan:{w:['#c22a26','#d6452c'],s:[.062,.07,.062],n:34}};
 let AP0;export const bahanApi=()=>{if(AP0)return AP0;const AP=new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,toneMapped:false});AP.onBeforeCompile=s=>{s.uniforms.uR=U.rinci;s.uniforms.uW=U.waktu;s.vertexShader='varying vec2 vQ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=uv;');s.fragmentShader='varying vec2 vQ;uniform sampler2D uR;uniform float uW;\n'+s.fragmentShader.replace('#include <color_fragment>','float n=texture2D(uR,vec2(vQ.x*.35,vQ.y*.30-uW*.55)).b*.6+texture2D(uR,vec2(vQ.x*.8+.3,vQ.y*.55-uW*.9)).g*.4;float e=(1.-pow(abs(vQ.x*2.-1.),1.6))*1.25-vQ.y*1.05+(n-.5)*1.25;float a=smoothstep(.18,.62,e);diffuseColor=vec4(mix(vec3(1.,.22,.03),vec3(1.,.78,.30),smoothstep(.45,1.05,e)),a*.9);')};AP.customProgramCacheKey=()=>'api';return AP0=AP};
 let pancur;export function buatVila({t,g,TANAM,LAMPU,KURSI,LANTAI,RIMBUN,halangan,RUANG,papan}){
@@ -86,4 +87,4 @@ let pancur;export function buatVila({t,g,TANAM,LAMPU,KURSI,LANTAI,RIMBUN,halanga
  {const p=papan('VILA NOORPYZ',2.2,.42,'#17191c','#e2b659');p.position.set(-50.5,1.75,z2+.14);g.add(p);t.isi(kotak(2.3,.52,.06),'#3a3d42',{p:[-50.5,1.75,z2+.10]})}
  const s={u:0,v:0};
  // orang: posisi semua pemain di dekat sini. bunyi(nama) dipanggil saat gerbang atau garasi mulai bergerak
- return(dt,orang,bunyi,buka)=>{const a=buka||orang.some(p=>Math.abs(p.x-GB.x)<4&&p.z<z2-.3&&p.z>z2-2.9)||s.u>.4&&orang.some(p=>Math.abs(p.x-GB.x)<3.3&&Math.abs(p.z-z2)<1.9),b=orang.some(p=>Math.abs(p.x-GB.x)<3.6&&p.z>20.2&&p.z<30.4);if(a!==!!s.a){s.a=a;bunyi(a?'pintu':'tutup',GB.x,z2)}if(b!==!!s.b){s.b=b;bunyi(b?'pintu':'tutup',GB.x,ZG)}const k=(v,q,l)=>q?Math.min(1,v+dt/l):Math.max(0,v-dt/l),h=v=>v*v*(3-2*v),u0=s.u;s.u=k(s.u,a,1.7);s.v=k(s.v,b,1.5);const x=GB.x-h(s.u)*(GB.w*2+.05);G.position.x=x;HG.x=x;aturBilah(h(s.v));HP.y1=s.v>.75?-9:2.6;s.w=(s.w||0)+dt;KD.emissiveIntensity=s.u!==u0&&s.w%.5<.25?3:0}}
+ return(dt,orang0,bunyi0,buka)=>{const orang=orang0.map(p=>({x:PUTAR.vila[0]-p.x,z:PUTAR.vila[1]-p.z})),bunyi=(n,x,z)=>bunyi0(n,...putar('vila',x,z));const a=buka||orang.some(p=>Math.abs(p.x-GB.x)<4&&p.z<z2-.3&&p.z>z2-2.9)||s.u>.4&&orang.some(p=>Math.abs(p.x-GB.x)<3.3&&Math.abs(p.z-z2)<1.9),b=orang.some(p=>Math.abs(p.x-GB.x)<3.6&&p.z>20.2&&p.z<30.4);if(a!==!!s.a){s.a=a;bunyi(a?'pintu':'tutup',GB.x,z2)}if(b!==!!s.b){s.b=b;bunyi(b?'pintu':'tutup',GB.x,ZG)}const k=(v,q,l)=>q?Math.min(1,v+dt/l):Math.max(0,v-dt/l),h=v=>v*v*(3-2*v),u0=s.u;s.u=k(s.u,a,1.7);s.v=k(s.v,b,1.5);const x=GB.x-h(s.u)*(GB.w*2+.05);G.position.x=x;HG.x=PUTAR.vila[0]-x;aturBilah(h(s.v));HP.y1=s.v>.75?-9:2.6;s.w=(s.w||0)+dt;KD.emissiveIntensity=s.u!==u0&&s.w%.5<.25?3:0}}
