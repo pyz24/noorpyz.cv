@@ -1,7 +1,7 @@
 // Halaman vila kepala desa: pagar jaring kawat, gerbang geser otomatis, garasi, kebun buah, rumput Jepang, dan sungai kecil yang bermuara ke laut.
-import {T,Tumpuk,bola,kapsul,tabung,donat,kotak,kotakB} from './alat.js?v=0d516058';
-import {U} from './nyata.js?v=0d516058';
-import {buatMobil} from './mobil.js?v=0d516058';
+import {T,Tumpuk,bola,kapsul,tabung,donat,kotak,kotakB} from './alat.js?v=b386e6c5';
+import {U} from './nyata.js?v=b386e6c5';
+import {buatMobil} from './mobil.js?v=b386e6c5';
 const PI=Math.PI,HT='#17191c',LAMPUW='#fff0b8',rn=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(41);
 export const VILA=[-49.4,21],LOT={x1:-65.4,x2:-26.6,z1:5,z2:34},GB={x:-44.5,w:2.8,z:34};
 // ---- sungai: titik tengah, lalu jarak ke alirannya
@@ -15,6 +15,7 @@ const di=(x,z,a,b,c,d,m=0)=>x>a-m&&x<c+m&&z>b-m&&z<d+m;
 export const milikVila=(x,z)=>di(x,z,-67,3.4,-25.2,37.2)||x<-59&&z>7&&z<30;
 export const rumputVila=(x,z)=>di(x,z,LOT.x1,LOT.z1,LOT.x2,LOT.z2,-.25)?(di(x,z,-57.2,15.8,-41.5,26.3)||di(x,z,-41.9,12.8,-29.5,28.6)||di(x,z,-41.8,28.5,-34.4,29.9)||Math.hypot(x+31.6,z-31.2)<1.75||di(x,z,-47.4,26,-41.6,34)||di(x,z,-55.3,25.8,-47.3,28.1)||di(x,z,-57.3,13.5,-49.4,16)||jarakSungai(x,z)<.42||Math.hypot(x+49,z-8.2)<1.2?0:.62):di(x,z,-47.7,33.7,-41.3,38)?0:-1;
 const RAGAM={mangga:{w:['#c9b23a','#8fa63a','#d98a35'],s:[.105,.135,.09],n:20},jeruk:{w:['#ee8a1d','#f09a2c'],s:[.085,.082,.085],n:26},apel:{w:['#c4242b','#d8453a','#b01d28'],s:[.082,.08,.082],n:24},rambutan:{w:['#c22a26','#d6452c'],s:[.062,.07,.062],n:34}};
+let AP0;export const bahanApi=()=>{if(AP0)return AP0;const AP=new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,toneMapped:false});AP.onBeforeCompile=s=>{s.uniforms.uR=U.rinci;s.uniforms.uW=U.waktu;s.vertexShader='varying vec2 vQ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=uv;');s.fragmentShader='varying vec2 vQ;uniform sampler2D uR;uniform float uW;\n'+s.fragmentShader.replace('#include <color_fragment>','float n=texture2D(uR,vec2(vQ.x*.35,vQ.y*.30-uW*.55)).b*.6+texture2D(uR,vec2(vQ.x*.8+.3,vQ.y*.55-uW*.9)).g*.4;float e=(1.-pow(abs(vQ.x*2.-1.),1.6))*1.25-vQ.y*1.05+(n-.5)*1.25;float a=smoothstep(.18,.62,e);diffuseColor=vec4(mix(vec3(1.,.22,.03),vec3(1.,.78,.30),smoothstep(.45,1.05,e)),a*.9);')};AP.customProgramCacheKey=()=>'api';return AP0=AP};
 let pancur;export function buatVila({t,g,TANAM,LAMPU,KURSI,LANTAI,RIMBUN,halangan,RUANG,papan}){
  const blok=(x,z,w,d,y1,o={})=>{const q={x,z,w:w/2,d:d/2,ry:0,y1,rumah:1,...o};halangan.push(q);return q};
  // ---- pagar hitam dengan jaring kawat
@@ -48,7 +49,7 @@ let pancur;export function buatVila({t,g,TANAM,LAMPU,KURSI,LANTAI,RIMBUN,halanga
  {const X=-62.9,Z=18.4,Y=.16;for(let i=0;i<41;i++)t.isi(kotak(3.9,.05,.158),['#97724f','#a37d58','#8d6947'][i%3],{p:[X,Y-.025,Z-3.3+i*.165]});t.isi(kotak(3.9,.12,6.65),'#4b3828',{p:[X,.055,Z]});LANTAI.push([X,Z,3.9,6.7,Y]);
   // api unggun
   const AX=-63.3,AZ=18.4;t.isi(tabung(.52,.40,.34,28),'#6d6a63',{p:[AX,Y+.17,AZ]});t.isi(donat(.47,.055),'#8d887c',{p:[AX,Y+.34,AZ],r:[PI/2,0,0]});t.isi(tabung(.43,.43,.02,24),'#1a1512',{p:[AX,Y+.31,AZ]});for(let i=0;i<5;i++)t.isi(tabung(.045,.055,.55,8),'#3a2618',{p:[AX+Math.cos(i*1.26)*.09,Y+.42,AZ+Math.sin(i*1.26)*.09],r:[Math.sin(i*1.26)*.75,0,-Math.cos(i*1.26)*.75]});blok(AX,AZ,.95,.95,0,{t:Y+.40,y1:undefined,perabot:1});LAMPU.push([AX,Y+1.0,AZ]);
-  const AP=new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,toneMapped:false});AP.onBeforeCompile=s=>{s.uniforms.uR=U.rinci;s.uniforms.uW=U.waktu;s.vertexShader='varying vec2 vQ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=uv;');s.fragmentShader='varying vec2 vQ;uniform sampler2D uR;uniform float uW;\n'+s.fragmentShader.replace('#include <color_fragment>','float n=texture2D(uR,vec2(vQ.x*.35,vQ.y*.30-uW*.55)).b*.6+texture2D(uR,vec2(vQ.x*.8+.3,vQ.y*.55-uW*.9)).g*.4;float e=(1.-pow(abs(vQ.x*2.-1.),1.6))*1.25-vQ.y*1.05+(n-.5)*1.25;float a=smoothstep(.18,.62,e);diffuseColor=vec4(mix(vec3(1.,.22,.03),vec3(1.,.78,.30),smoothstep(.45,1.05,e)),a*.9);')};AP.customProgramCacheKey=()=>'api';for(let i=0;i<3;i++){const m=new T.Mesh(new T.PlaneGeometry(.62,.85),AP);m.position.set(AX,Y+.76,AZ);m.rotation.y=i*PI/3;m.renderOrder=8;g.add(m)}
+  const AP=bahanApi();for(let i=0;i<3;i++){const m=new T.Mesh(new T.PlaneGeometry(.62,.85),AP);m.position.set(AX,Y+.76,AZ);m.rotation.y=i*PI/3;m.renderOrder=8;g.add(m)}
   // sofa luar ruangan: dudukan kayu dan bantal tebal
   const sofa=(a,b,r,n)=>{t.dalam(a,Y,b,r,()=>{t.isi(kotakB(n*.72+.16,.20,.80,.03),'#6b4a30',{p:[0,.17,0]});t.isi(kotakB(n*.72+.16,.44,.10,.03),'#6b4a30',{p:[0,.48,-.37]});for(let i=0;i<n;i++){const u=(i-(n-1)/2)*.72;t.isi(kotakB(.70,.17,.70,.06),'#e8e0d0',{p:[u,.345,.03]});t.isi(kotakB(.66,.40,.15,.06),'#dcd2bf',{p:[u,.60,-.26],r:[-.16,0,0]})}t.isi(kotakB(.36,.34,.12,.05),'#c9683c',{p:[-(n-1)*.36,.58,-.10],r:[-.3,.2,0]})});blok(a,b,n*.72+.1,.8,0,{ry:r,t:Y+.44,y1:undefined,perabot:1});for(let i=0;i<n;i++){const u=(i-(n-1)/2)*.72;KURSI.push([a+u*Math.cos(r)+.08*Math.sin(r),b-u*Math.sin(r)+.08*Math.cos(r),r,Y+.46,undefined,undefined,0])}};
   sofa(-61.45,18.4,-PI/2,3);sofa(-63.1,20.75,PI,2);sofa(-63.1,16.05,0,2);
