@@ -12,7 +12,7 @@ export class Bunyi{
  constructor(set){this.kv=1;this.set={musik:1,suara:1,bicara:1,ngaji:1,...set};this.t={}}
  // dipanggil dari ketukan pertama, karena HP melarang suara sebelum layar disentuh
  nyala(){if(!AC)return;if(!this.c)try{this.pasang()}catch{return}if(this.c.state!=='running'&&!document.hidden)this.c.resume?.().catch(()=>{})}
- pasang(){const c=this.c=new AC,g=v=>{const q=c.createGain();q.gain.value=v;return q},K=c.createDynamicsCompressor();K.threshold.value=-16;K.ratio.value=4;K.connect(c.destination);this.induk=g(.9);this.induk.connect(K);this.musik=g(0);this.efek=g(1);this.alam=g(1);
+ pasang(){const c=this.c=window.konteksSuara||new AC,g=v=>{const q=c.createGain();q.gain.value=v;return q},K=c.createDynamicsCompressor();K.threshold.value=-16;K.ratio.value=4;K.connect(c.destination);this.induk=g(.9);this.induk.connect(K);this.musik=g(0);this.efek=g(1);this.alam=g(1);
   const n=c.sampleRate*2,b=this.desis=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=acak()*2-1;
   // gema ruang
   const L=c.sampleRate*2.2|0,ir=c.createBuffer(2,L,c.sampleRate);for(let k=0;k<2;k++){const q=ir.getChannelData(k);let s=0;for(let i=0;i<L;i++){s+=((acak()*2-1)-s)*.45;q[i]=s*(1-i/L)**3.2}}const R=this.gema=c.createConvolver();R.buffer=ir;const rg=g(.55);R.connect(rg);rg.connect(this.musik);

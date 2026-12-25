@@ -1,11 +1,11 @@
 // Bangunan dan alam kampung menurut denah: gambar tanah, lereng pantai, perbukitan jauh, balai desa, mushola, kios, lahan perumahan, dan hutan tepi.
-import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT} from './alat.js?v=cebf1e00';
-import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=cebf1e00';
-import {bahan,jadiU} from './istana.js?v=cebf1e00';
-import {genteng,atapG} from './rumah.js?v=cebf1e00';
-import {buatMobil} from './mobil.js?v=cebf1e00';
-import {buatMotor} from './motor.js?v=cebf1e00';
-import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,KEBUNBUNGA,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=cebf1e00';
+import {RINGAN,T,Tumpuk,TANAHLIAT,bola,tabung,donat,kotak,kotakB,putar,kapsul,DEKAT} from './alat.js?v=b892f8d5';
+import {U,tanahNyata,DAUNJ,PELEPAHJ,pohonJ,kelapaJ,tajukJ} from './nyata.js?v=b892f8d5';
+import {bahan,jadiU} from './istana.js?v=b892f8d5';
+import {genteng,atapG} from './rumah.js?v=b892f8d5';
+import {buatMobil} from './mobil.js?v=b892f8d5';
+import {buatMotor} from './motor.js?v=b892f8d5';
+import {IR,JALUR,SETAPAK,PAVING,CADANGAN,LADANG,KEBUNBUNGA,HIJAU,hijauT,dLaut,dSungai,pantai,garisPantai,dalam,diAlun,diSawit,jarakJalan,jarakSetapak,titikJalan,PUTAR,JEMBATAN,TEMPAT,LAHAN,KIOS,diKios,SUNGAI,UNDAK,tepiUndak,diUndak} from './denah.js?v=b892f8d5';
 const PI=Math.PI,LAMPUW='#fff0b8',acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(2027),hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const LB=IR.x1-IR.x0,DL=IR.z1-IR.z0;let PETAR=null;const NR=900;
 export const rumputDi=(x,z)=>{const i=Math.floor((x-IR.x0)/LB*NR),j=Math.floor((z-IR.z0)/DL*NR);return PETAR&&i>=0&&j>=0&&i<NR&&j<NR?PETAR[j*NR+i]:0};
@@ -41,7 +41,7 @@ export const buatTanah=({lubang,kolam,halamanVila})=>{
 // ---- perbukitan dan gunung di luar kampung. Timur tetap laut
 const h1=x=>{const f=Math.sin(x*127.1)*43758.5453;return f-Math.floor(f)},ns=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=t=>t*t*(3-2*t),q=(a,b)=>h1(a+b*57.31);return(q(i,j)*(1-s(u))+q(i+1,j)*s(u))*(1-s(v))+(q(i,j+1)*(1-s(u))+q(i+1,j+1)*s(u))*s(v)};
 export const GUNUNG={x:50,z:338,r:198,h:166};
-import {DAKI,dekatJejak,KEBUN,jarakKebun} from './denah.js?v=cebf1e00';
+import {DAKI,dekatJejak,KEBUN,jarakKebun} from './denah.js?v=b892f8d5';
 // punggung bukit di jalur pendakian: x, z, jari-jari, tinggi
 const GUNDUK=[[45,172,60,34],[50,208,34,-15],[17,126,17,8],[67,147,19,12],[36,137,10,-2],[57,155,9,-2.5]];
 export const luarT=(x,z)=>{const e=Math.max(IR.x0+3-x,IR.z0+3-z,z-IR.z1+3,0);if(e&&x>KEBUN.x0+12&&x<-99&&z>KEBUN.z0+12&&z<KEBUN.z1-12)return -9;if(e&&x>DAKI.x0+12&&x<DAKI.x1-12&&z<DAKI.z1-12&&z>107)return -9;if(!e)return Math.min(x-IR.x0,z-IR.z0,IR.z1-z)>12||pantai(x,z)>-9?-6:-.4;return alamT(x,z)};
@@ -99,8 +99,12 @@ export const mushola=({g,t,blok,bulat,RUANG,LAMPU,papan,tanam,LANTAI})=>{const[X
  const bulanS=(x,y,z,e)=>{o.q('logam',tabung(.03*e,.05*e,.7*e,10),EM,[x,y+.3*e,z]);for(const h of[.15,.42])o.q('logam',bola(12,9),EM,[x,y+h*e,z],0,.10*e);const s=new T.Shape;s.absarc(0,0,.24*e,PI*.70,PI*2.30,false);s.absarc(.0,.09*e,.19*e,PI*2.22,PI*.78,true);const f=new T.ExtrudeGeometry(s,{depth:.05*e,bevelEnabled:false,curveSegments:16});o.q('logam',f,EM,[x,y+.92*e,z-.025*e])};bulanS(0,YA+4.10,-.6,1.1);for(const s of[-1,1])for(const v of[-d,d]){o.q('luar',bola(16,11),'#1c8a52',[s*(a-.1),YA+.62,v*.98],0,[.52,.58,.52]);o.q('logam',tabung(.012,.03,.34,8),EM,[s*(a-.1),YA+1.32,v*.98])}
  // menara
  {const u=-a-1.5,v=-d+.4;o.kb('luarcat',u,1.9,v,1.7,3.8,1.7,'#fbfaf5',.04);o.q('luarcat',tabung(.62,.76,6.2,24),'#fbfaf5',[u,6.8,v]);for(const y of[3.85,6.6,9.6])o.q('luar',donat(y>9?.74:.76,.09),HJ,[u,y,v],[PI/2,0,0]);o.q('luarcat',tabung(1.12,.80,.34,24),'#fbfaf5',[u,9.95,v]);for(let i=0;i<14;i++){const c=i/14*PI*2;o.kt('luar',u+Math.cos(c)*1.05,10.38,v+Math.sin(c)*1.05,.05,.52,.05,EM)}o.q('luar',donat(1.05,.04),EM,[u,10.64,v],[PI/2,0,0]);for(let i=0;i<6;i++){const c=i/6*PI*2;o.q('luarcat',tabung(.09,.09,1.7,10),'#fbfaf5',[u+Math.cos(c)*.52,10.95,v+Math.sin(c)*.52])}o.q('luarcat',tabung(.80,.72,.16,24),'#fbfaf5',[u,11.85,v]);o.q('luar',bola(22,16),'#1c8a52',[u,12.25,v],0,[.70,.85,.70]);bulanS(u,13.05,v,.8);blok(X+u,Z+v,1.7,1.7);o.kt('nyala',u,10.6,v,.3,.3,.3,'#ffe2ac')}
+ // sekat di tengah: kiri untuk laki-laki, kanan untuk perempuan
+ {const z0=-2.35,z1=3.55,n=5,l=(z1-z0)/n;for(let i=0;i<=n;i++){const v=z0+i*l;o.kb('kayu',0,FL+.80,v,.07,1.60,.07,'#8a5a34',.012);o.kb('kayu',0,FL+.03,v,.42,.05,.09,'#8a5a34',.012)}for(let i=0;i<n;i++){const v=z0+(i+.5)*l;for(const y of[.20,1.52])o.kt('kayu',0,FL+y,v,.045,.06,l,'#8a5a34');for(let j=0;j<8;j++)o.kt('kain',(j%2?.012:-.012),FL+.86,v-l/2+.05+(j+.5)*(l-.1)/8,.022,1.27,(l-.1)/8+.004,j%2?'#e9e0c8':'#f4eedd')}blok(X,Z+(z0+z1)/2,.16,z1-z0)}
+ for(const[u,n,w]of[[-3.4,'LAKI-LAKI','#1f4f8a'],[3.4,'PEREMPUAN','#8a2f5f']]){const p=papan(n,1.7,.34,w,'#ffffff');p.position.set(u,FL+3.32,d+2.665);G.add(p)}
+ o.q('logam',tabung(.012,.012,1.45,8),'#8d9299',[-2.3,FL+.72,-3.95]);o.q('logam',tabung(.13,.15,.03,16),'#33363c',[-2.3,FL+.02,-3.95]);o.q('polos',bola(10,8),'#22252b',[-2.3,FL+1.48,-3.93],0,.045);
  // tempat wudu
- {const u=a+1.9,v=-1.2;o.kt('luarcat',u+.75,1.35,v,.18,2.5,4.4,'#fbfaf5');o.kt('luarbatu',u,.12,v,1.7,.24,4.4,'#cfd6d6');for(let i=0;i<4;i++){o.q('logam',tabung(.025,.025,.2,8),'#c9ccd0',[u+.58,1.05,v-1.5+i],[0,0,PI/2]);o.kb('luarbatu',u-.25,.42,v-1.5+i,.40,.36,.40,'#b7b0a2',.02)}o.kt('luar',u,2.66,v,2.3,.09,4.9,HJ);blok(X+u+.75,Z+v,.2,4.4)}
+ for(const[s,v]of[[1,-1.2],[-1,1.6]]){const u=s*(a+1.9);o.kt('luarcat',u+s*.75,1.35,v,.18,2.5,4.4,'#fbfaf5');o.kt('luarbatu',u,.12,v,1.7,.24,4.4,'#cfd6d6');o.kb('luarbatu',u+s*.46,.40,v,.30,.34,4.3,'#b7b0a2',.03);for(let i=0;i<4;i++){o.q('logam',tabung(.025,.025,.2,8),'#c9ccd0',[u+s*.58,1.12,v-1.5+i],[0,0,PI/2]);o.q('logam',tabung(.022,.022,.07,8),'#c9ccd0',[u+s*.48,1.09,v-1.5+i])}o.kt('luar',u,2.66,v,2.3,.09,4.9,HJ);blok(X+u+s*.62,Z+v,.5,4.4);LANTAI.push([X+u-s*.12,Z+v,1.46,4.4,.24])}
  {const p=papan('MUSHOLA',3.4,.52,'#1f7a4a','#ffffff');p.position.set(0,FL+3.42,d+2.665);G.add(p)}for(const u of[-3.4,0,3.4]){o.q('nyala',bola(12,9),'#fff0cf',[u,FL+3.0,.6],0,.13);o.q('logam',tabung(.008,.008,.8,6),EM,[u,FL+3.45,.6])}LAMPU.push([X-3,3.4,Z],[X+3,3.4,Z],[X,3.2,Z+d+2]);
  o.jadi(G);const P=(...q)=>pagarHalaman({t,blok},...q,1.0,'#fbfaf5');P(38,-90,62,-90);P(38,-90,38,-74);P(62,-90,62,-70);P(47,-70,62,-70);for(let i=0;i<11;i++)tanam('semak',39.2+i*2.1,-88.9,.62);for(let i=0;i<8;i++){tanam('bunga',61,-88+i*2.2,.9);tanam('semak',48+i*1.8,-70.9,.55)}};
 const padatS=(blok,x,z,w,d)=>blok(x,z,w,d);
