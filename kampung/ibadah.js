@@ -1,26 +1,27 @@
 // Adzan, langkah wudhu, wirid, dan doa sesudah sholat. Adzan: rekaman Mishary Rashid Alafasy dari koleksi github.com/Kiwifu/adhan-mp3.
 // Zikir: rekaman mNamaz. Ayat Kursi dan doa dari Al-Qur'an: qari Mishary Rashid Alafasy (QuranHub/quran-audio-hafs-alafasy).
-import {QURAN} from './quran.js?v=6054b1b7';import {SENDI,IBADAH} from './pose.js?v=6054b1b7';
+import {QURAN} from './quran.js?v=4d020dc4';import {SENDI,IBADAH} from './pose.js?v=4d020dc4';
 // [arab, latin, detik, rekaman, nama]
 const TB=['اَللهُ أَكْبَرُ، اَللهُ أَكْبَرُ','Allāhu akbar, Allāhu akbar'],S1=['أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ','Asyhadu allā ilāha illallāh'],S2=['أَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللهِ','Asyhadu anna Muḥammadar rasūlullāh'],H1=['حَيَّ عَلَى الصَّلَاةِ','Ḥayya ‘alaṣ-ṣalāh'],H2=['حَيَّ عَلَى الْفَلَاحِ','Ḥayya ‘alal-falāḥ'],KN=['اَلصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ','Aṣ-ṣalātu khairum minan-naum'],LA=['لَا إِلٰهَ إِلَّا اللهُ','Lā ilāha illallāh'];
 const rangkai=(n,L,D)=>L.map(([a,l],i)=>[a,l,D[i],`${n}-${i+1}`,'']);
 export const ADZAN=[rangkai('adzan',[TB,TB,S1,S1,S2,S2,H1,H1,H2,H2,TB,LA],[18.7,20,22.4,19.5,20.5,23.9,18.1,19.7,11.9,20.4,21,18.4]),rangkai('subuh',[TB,TB,S1,S1,S2,S2,H1,H1,H2,H2,KN,KN,TB,LA],[20.4,19.5,23.5,17.6,21.6,20.6,18.7,20.4,19.7,16.1,16.3,18.2,14.4,15.5])];
 export const lamaAdzan=n=>ADZAN[n===0?1:0].reduce((a,q)=>a+q[2]+.35,0);
-const teks=(a,l,d)=>[a,l,d,0,''],BIS=[...QURAN[1][2][0],1,''];
+// tanpa rekaman: dibacakan suara Arab bawaan HP. c: ejaan sederhana untuk HP yang cuma punya suara Indonesia
+const teks=(a,l,d,c)=>[a,l,d,0,'',c],BIS=[...QURAN[1][2][0],1,''];
 // [nama, pose, paling cepat (detik), bacaan, kena air]
 export const WUDHU=[
  ['Baca basmalah','berdiri',1.5,[BIS],0],
  ['Basuh telapak tangan, 3 kali','telapak',5.5,null,1],
  ['Berkumur, 3 kali','mulut',5,null,1],
  ['Bersihkan hidung, 3 kali','mulut',5,null,1],
- ['Niat, lalu basuh muka, 3 kali','muka',7,[teks('نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالَى','Nawaitul-wuḍū’a liraf‘il-ḥadaṡil-aṣgari farḍal lillāhi ta‘ālā',7)],1],
+ ['Niat, lalu basuh muka, 3 kali','muka',7,[teks('نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالَى','Nawaitul-wuḍū’a liraf‘il-ḥadaṡil-aṣgari farḍal lillāhi ta‘ālā',8,'nawaitul wudhu a, lirof il hadatsil ashghori, fardhol lillaahi ta aalaa')],1],
  ['Basuh tangan kanan sampai siku, 3 kali','sikuR',5.5,null,1],
  ['Basuh tangan kiri sampai siku, 3 kali','sikuL',5.5,null,1],
  ['Usap sebagian kepala','kepala',4.5,null,0],
  ['Usap kedua telinga','telinga',4.5,null,0],
  ['Basuh kaki kanan sampai mata kaki, 3 kali','kakiR',5.5,null,1],
  ['Basuh kaki kiri sampai mata kaki, 3 kali','kakiL',5.5,null,1],
- ['Doa sesudah wudhu','doa',2,[teks('أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ','Asyhadu allā ilāha illallāhu waḥdahū lā syarīka lah, wa asyhadu anna Muḥammadan ‘abduhū wa rasūluh',9),teks('اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ','Allāhummaj‘alnī minat-tawwābīna waj‘alnī minal-mutaṭahhirīn',7)],0]];
+ ['Doa sesudah wudhu','doa',2,[teks('أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ','Asyhadu allā ilāha illallāhu waḥdahū lā syarīka lah, wa asyhadu anna Muḥammadan ‘abduhū wa rasūluh',11,'asyhadu al laa ilaaha illallooh, wahdahu laa syariikalah, wa asyhadu anna muhammadan, abduhu wa rosuuluh'),teks('اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ','Allāhummaj‘alnī minat-tawwābīna waj‘alnī minal-mutaṭahhirīn',9,'alloohummaj alnii minat tawwaabiin, waj alnii minal mutathohhiriin')],0]];
 const z=(f,a,l,d,n='')=>[a,l,d,'zikir-'+f,n],kali=(q,n)=>Array.from({length:n},()=>q);
 // [nama, bacaan, berapa kali]
 export const WIRID=[
