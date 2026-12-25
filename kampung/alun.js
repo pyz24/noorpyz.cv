@@ -1,7 +1,7 @@
 // Alun-alun: lantai batu berpola, air mancur bertingkat dengan ikan koi, pagar batu, pilar gerbang, dan tiang bendera.
-import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=f248ccbb';
-import {tanahNyata,U} from './nyata.js?v=f248ccbb';
-import {dalam} from './denah.js?v=f248ccbb';
+import {T,Tumpuk,tabung,donat,kotakB,putar,bola} from './alat.js?v=cebf1e00';
+import {tanahNyata,U} from './nyata.js?v=cebf1e00';
+import {dalam} from './denah.js?v=cebf1e00';
 const PI=Math.PI,acak=(b=>()=>((b=Math.imul(b^b>>>15,1|b)+0x6D2B79F5|0)>>>0)/4294967296)(23),BT='#cfc6b6',BT2='#b7ad9b',BG='#8f8676',EM='#b8893a';
 // lantai belah ketupat. Titik lokal: a ke timur laut, b ke tenggara. Sisi timur laut dan barat laut berpaving untuk kios
 const lantai=()=>{const N=2048,S=43,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),k=N/S,P=v=>N/2+v*k,lk=(r,w)=>{x.fillStyle=w;x.beginPath();x.arc(P(0),P(0),r*k,0,7);x.fill()},jl=(a,b,e,f,w)=>{x.fillStyle=w;x.fillRect(P(a),P(b),(e-a)*k,(f-b)*k)};x.fillStyle='#8a8273';x.fillRect(0,0,N,N);
@@ -59,5 +59,5 @@ export const buatAlun=({t,g,tanam,LAMPU,KURSI,blok,bulat,papan,pohon})=>{const[F
  // tiang bendera di sisi utara plaza
  bulat(FX,FZ,.9);for(let i=0;i<3;i++)t.isi(tabung(1.05-i*.24,1.10-i*.24,.16,8),i%2?BT2:BT,{p:[FX,.08+i*.16,FZ]});t.isi(tabung(.035,.06,9,14),'#d9dde1',{p:[FX,4.9,FZ]});t.isi(bola(16,12),EM,{p:[FX,9.45,FZ],s:.10});
  const bd=new T.PlaneGeometry(2.4,1.6,24,10);bd.translate(1.2,0,0);{const C=[],p=bd.attributes.position;for(let i=0;i<p.count;i++)C.push(...(p.getY(i)>.001?[.62,.02,.03]:[.92,.92,.92]));bd.setAttribute('color',new T.Float32BufferAttribute(C,3))}const BM=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.8});BM.onBeforeCompile=s=>{s.uniforms.uW=U.waktu;s.vertexShader='uniform float uW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{float a=position.x/2.4;transformed.z+=sin(position.x*3.1-uW*4.2+position.y)*.17*a;transformed.y-=a*a*.22+sin(position.x*2.2-uW*3.)*.04*a;}')};const bh=new T.Mesh(bd,BM);bh.position.set(FX+.04,8.4,FZ);bh.castShadow=true;g.add(bh);
- return w=>{for(let i=0;i<150;i++){const u=(w*.85+i*.61803)%1,a=i*2.39996,k=i%3;let r,y;if(k===0){r=.05+u*.62;y=4.62+u*1.5-u*u*2.0}else if(k===1){r=2.42+u*.5;y=.70+u*.62-u*u*.66}else{r=1.58+u*.36;y=2.24+u*.5-u*u*.55}M.makeTranslation(Math.cos(a)*r,y,Math.sin(a)*r);TT.setMatrixAt(i,M)}TT.instanceMatrix.needsUpdate=true;
+ return(w,kp)=>{const jauh=kp&&Math.hypot(kp.x,kp.z)>75;TT.visible=!jauh;for(const f of IK)f.m.visible=!jauh;if(jauh)return;for(let i=0;i<150;i++){const u=(w*.85+i*.61803)%1,a=i*2.39996,k=i%3;let r,y;if(k===0){r=.05+u*.62;y=4.62+u*1.5-u*u*2.0}else if(k===1){r=2.42+u*.5;y=.70+u*.62-u*u*.66}else{r=1.58+u*.36;y=2.24+u*.5-u*u*.55}M.makeTranslation(Math.cos(a)*r,y,Math.sin(a)*r);TT.setMatrixAt(i,M)}TT.instanceMatrix.needsUpdate=true;
   for(const f of IK){const a=f.a+w*f.v*2.2/f.r,r=f.r+Math.sin(w*.23+f.f)*.32,x=Math.cos(a)*r,z=Math.sin(a)*r,d=f.v>0?-a:-a+PI;M.compose(V.set(x,f.y+Math.sin(w*.5+f.f)*.05,z),Q.setFromEuler(E.set(Math.sin(w*.5+f.f)*.06,d+Math.sin(w*.23+f.f)*.12,0)),S.setScalar(f.s));f.m.setMatrixAt(f.i,M)}for(const f of IK)if(!f.i)f.m.instanceMatrix.needsUpdate=true}};

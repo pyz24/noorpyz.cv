@@ -3,7 +3,7 @@ const PI=Math.PI,hal=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*
 export const IR={x0:-98,x1:128,z0:-102,z1:108};// daerah yang tanahnya digambar rinci
 // ---- garis lengkung halus dari titik-titik, satu titik tiap jarak d
 export const haluskan=(P,d=1)=>{const q=(a,b,c,e,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-e)*t*t+(3*b-a-3*c+e)*t*t*t),L=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||[2*P[0][0]-P[1][0],2*P[0][1]-P[1][1]],b=P[i],c=P[i+1],e=P[i+2]||[2*c[0]-b[0],2*c[1]-b[1]],n=Math.max(2,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/d));for(let k=0;k<n;k++)L.push([q(a[0],b[0],c[0],e[0],k/n),q(a[1],b[1],c[1],e[1],k/n)])}L.push(P[P.length-1]);return L};
-const jarakGaris=(L,x,z)=>{let d=1e9;for(let i=1;i<L.length;i++){const[a,b]=L[i-1],e=L[i][0]-a,f=L[i][1]-b,u=Math.max(0,Math.min(1,((x-a)*e+(z-b)*f)/(e*e+f*f||1)));d=Math.min(d,Math.hypot(x-a-e*u,z-b-f*u))}return d};
+export const jarakGaris=(L,x,z)=>{let d=1e9;for(let i=1;i<L.length;i++){const[a,b]=L[i-1],e=L[i][0]-a,f=L[i][1]-b,u=Math.max(0,Math.min(1,((x-a)*e+(z-b)*f)/(e*e+f*f||1)));d=Math.min(d,Math.hypot(x-a-e*u,z-b-f*u))}return d};
 // ---- pantai di timur dan sungai besar yang bermuara ke laut
 const PT=[[-320,70],[-120,80],[-100,84],[-80,87],[-60,92],[-40,98],[-25,105],[-15,110],[-8,106],[-2,101],[8,101],[22,105],[40,110],[60,115],[72,117.5],[90,120],[120,124],[320,150]];
 export const garisPantai=z=>{let i=0;while(i<PT.length-2&&z>PT[i+1][0])i++;const[a,p]=PT[i],[b,q]=PT[i+1];return p+(q-p)*Math.max(0,Math.min(1,(z-a)/(b-a)))};
@@ -18,10 +18,10 @@ export const tahanPantai=(p,m=4)=>{if(p.x<-93)return tahanKebun(p);p.z=Math.max(
 const bulatkan=(P,r=6)=>{const L=[];P.forEach((b,i)=>{const a=P[(i+P.length-1)%P.length],c=P[(i+1)%P.length],u=v=>{const l=Math.hypot(v[0]-b[0],v[1]-b[1]);return[b[0]+(v[0]-b[0])/l*r,b[1]+(v[1]-b[1])/l*r]},A=u(a),B=u(c);for(let k=0;k<=8;k++){const t=k/8;L.push([(1-t)*(1-t)*A[0]+2*t*(1-t)*b[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*t*(1-t)*b[1]+t*t*B[1]])}});L.push(L[0]);return L};
 const J=35.5;
 export const JALUR=[
- {n:'Jalan Utama',p:[...haluskan([[-150,-111],[-147,-101.5],[-133,-93],[-112,-77.5],[-88,-53],[-62,-26.5],[-J,0]],2),...haluskan([[-J,0],[-18,17.7],[-2,33.6],[6.5,43.6],[11.4,54],[12.8,66],[8.6,79],[-3,91],[-21,100],[-46,110],[-90,128]],2)],w:5.4,g:1},
+ {n:'Jalan Raya SOSMED',p:[...haluskan([[-150,-111],[-147,-101.5],[-133,-93],[-112,-77.5],[-88,-53],[-62,-26.5],[-J,0]],2),...haluskan([[-J,0],[-18,17.7],[-2,33.6],[6.5,43.6],[11.4,54],[12.8,66],[8.6,79],[-3,91],[-21,100],[-46,110],[-90,128]],2)],w:5.4,g:1},
  {n:'Jalan Alun-Alun',p:bulatkan([[-J,0],[0,-J],[J,0],[0,J]]),w:5.2,g:1},
  {n:'Jalan Mushola',p:haluskan([[0,-J],[3.5,-43],[14,-52.5],[26,-61.5],[36,-69],[43,-73]],2),w:4.6,g:1},
- {n:'Jalan Perumahan',p:[[J-1,0],[91,0]],w:4.8,g:1},{n:'Blok A',p:[[46,0],[46,80]],w:4.6},{n:'Blok B',p:[[91,0],[91,46.5]],w:4.6},{n:'Blok C',p:[[46,23],[91,23]],w:4.6},{n:'Blok D',p:[[46,46.5],[106,46.5]],w:4.8}];
+ {n:'Jalan Perumahan',p:[[J-1,0],[91,0]],w:4.8,g:1},{n:'Jalan Melati',b:'Blok A',p:[[46,0],[46,80]],w:4.6},{n:'Jalan Kenanga',b:'Blok B',p:[[91,0],[91,46.5]],w:4.6},{n:'Jalan Mawar',b:'Blok C',p:[[46,23],[91,23]],w:4.6},{n:'Jalan Anggrek',b:'Blok D',p:[[46,46.5],[106,46.5]],w:4.8}];
 // jalan setapak
 export const SETAPAK=[haluskan([[-54.6,-20],[-57.2,-29],[-57.4,-42],[-57.4,-56]],2),haluskan([[30,-66],[24,-75],[13,-84],[9,-93],[12,-104]],2),haluskan([[52,-45],[58,-40],[62,-38]],2),haluskan([[73,-38],[78,-38]],2),haluskan([[-42,-10],[-52,2],[-62,14],[-67.3,22]],2),[[-67.3,20],[-67.3,64]],[[-86,62.8],[-46,62.8]],haluskan([[-46,62.8],[-40,58],[-33,52]],2),haluskan([[44,62.6],[40,64.4],[34,68],[29,74],[25.5,80],[27.5,87],[33,92],[35,99],[36,110]],2)];
 export const jarakJalan=(x,z)=>{let d=99;for(const j of JALUR)d=Math.min(d,jarakGaris(j.p,x,z)-j.w/2);return d},jarakSetapak=(x,z)=>{let d=99;for(const L of SETAPAK)d=Math.min(d,jarakGaris(L,x,z)-.95);return d};
