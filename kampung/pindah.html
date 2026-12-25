@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Pindah</title><script>
+// memberikan simpanan game ke alamat barunya, dan hanya ke alamat itu
+const B='https://kampung-sosmed.noorpyz.cv';
+const semua=n=>new Promise(y=>{const r=indexedDB.open('kampungfoto',2);r.onupgradeneeded=()=>{for(const k of['foto','besar'])if(!r.result.objectStoreNames.contains(k))r.result.createObjectStore(k,{keyPath:'id'})};r.onerror=()=>y([]);r.onsuccess=()=>{const b=r.result;try{const q=b.transaction(n).objectStore(n).getAll();q.onsuccess=()=>{b.close();y(q.result||[])};q.onerror=()=>{b.close();y([])}}catch{b.close();y([])}}});
+addEventListener('message',async e=>{if(e.origin!==B||e.source!==parent||e.data?.t!=='minta')return;const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^kampung[a-z0-9]*$/.test(k)&&k!=='kampungpindah'&&k!=='kampungakun')ls[k]=localStorage.getItem(k)}}catch{}parent.postMessage({t:'isi',ls,foto:await semua('foto'),besar:await semua('besar')},B)});
+if(parent!==window)parent.postMessage({t:'siap'},B);
+</script>
